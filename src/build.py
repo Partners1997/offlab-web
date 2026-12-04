@@ -758,7 +758,7 @@ def tempo():
 {variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", "Pred tréningom na rozohriatie, po ňom na uvoľnenie. Silnejší model do fitness centra aj domov.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
 {variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", "Malá a ľahká, zmestí sa do tašky na tréning.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
 <section class="detail-band" style="padding-bottom:0">
-  <div class="l"><p class="statement">Po tréningu nohy hore<span class="dot">.</span> <span class="grey">Rovnaký záver, aký robia klienti v štúdiu po poslednom kole chladu.</span></p></div>
+  <div class="l"><p class="statement">Ľahneš si, zapneš a oddychuješ<span class="dot">.</span> <span class="grey">Nohavice ti premasírujú nohy, kým pozeráš seriál alebo scrolluješ mobil.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
 </section>
 {cta_band()}
