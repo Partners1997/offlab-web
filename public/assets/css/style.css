@@ -739,10 +739,10 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .seo-intro p{color:#D6D6D6;line-height:1.75;margin:0}
 @media (max-width:900px){.seo-block{grid-template-columns:1fr}}
 /* hero: fotka je štvorec na celú výšku/šírku slidu (celý produkt viditeľný), okraje splývajú s pozadím */
-.hero-slide.hero-fit{container-type:size;background:radial-gradient(ellipse at 50% 48%,#93603f 0%,#7d4f35 50%,#6a4029 100%)}
+.hero-slide.hero-fit{container-type:size;background:radial-gradient(ellipse at 50% 48%,#a06f53 0%,#946449 55%,#835639 100%)}
 .hero-slide.hero-fit picture.photo{inset:auto;top:50%;left:50%;width:min(100cqw,90cqh);height:min(100cqw,90cqh);transform:translate(-50%,-50%)}
 .hero-slide.hero-fit picture.photo img{object-fit:cover;object-position:center;width:100%;height:100%;
-  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+  -webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent 100%);mask-image:radial-gradient(closest-side,#000 60%,transparent 100%)}
 @media (max-width:900px){.hero-slide.hero-fit picture.photo{inset:auto;top:46%;left:50%;width:min(100cqw,80cqh);height:min(100cqw,80cqh)}}
 /* karty radov na mobile: kresba pod textom, nezasahuje do nadpisu */
 .line-card .top{z-index:1}
