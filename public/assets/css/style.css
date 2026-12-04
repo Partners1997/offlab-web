@@ -734,3 +734,7 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .about-company p{color:#BDBDBD;line-height:1.7;margin:0}
 @media (max-width:900px){.about-hero{grid-template-columns:1fr}.post-cta{grid-template-columns:1fr}}
 .post-cta .btn{color:var(--black);text-decoration:none}
+.seo-block{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:64px var(--pad)}
+.seo-intro{display:flex;flex-direction:column;gap:16px}
+.seo-intro p{color:#D6D6D6;line-height:1.75;margin:0}
+@media (max-width:900px){.seo-block{grid-template-columns:1fr}}

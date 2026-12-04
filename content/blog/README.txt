@@ -4,13 +4,13 @@ Blog OFF. Lab: pravidlá pre nové články
 - Formát: ## a ### nadpisy, odseky, zoznamy "- " a "1. ", **tučné**, [odkaz](url). Interné odkazy bez lomky (frostbox.html, ruby-rl-pro-600.html).
 - Kontrola: python3 src/build.py musí prejsť; nepoužívať tvrdenia o OFF. Studio, ktoré nie sú v tomto webe.
 Fronta tém:
-1. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox)
-2. Kontrastná terapia: sauna a chlad, protokol (frostbox)
-3. Kompresné nohavice po tréningu: fungujú? (tempo)
-4. Masážna pištoľ: ako a kedy ju použiť (tempo)
-5. Ako vybrať veľkosť red light panelu (ruby)
-6. Red light na pleť: maska vs. panel (ruby)
-7. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox)
+1. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox) – hlavné kľúčové slovo: ochladzovacia vaňa, ochladzovacia vaňa s chladičom, cena; odkaz na frostbox.html
+2. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox)
+3. Kontrastná terapia: sauna a chlad, protokol (frostbox)
+4. Kompresné nohavice po tréningu: fungujú? (tempo)
+5. Masážna pištoľ: ako a kedy ju použiť (tempo)
+6. Ako vybrať veľkosť red light panelu (ruby)
+7. Red light na pleť: maska vs. panel (ruby)
 8. Otužovanie a spánok (frostbox)
 9. Regenerácia vo futbale: čo robia kluby (tempo)
 10. Red light pred tréningom: výkon a únava (ruby)

@@ -326,6 +326,9 @@ def _abs(url):
     return base + "/" + clean_path(p) + q + (("#" + frag) if frag else "")
 
 
+FEED = {}
+
+
 def _product(name, desc, price=None, url="", photo=None, sku=None):
     d = {"@type": "Product", "name": name, "description": desc, "brand": {"@type": "Brand", "name": "OFF. Lab"}}
     if url:
@@ -335,9 +338,21 @@ def _product(name, desc, price=None, url="", photo=None, sku=None):
     if sku:
         d["sku"] = sku
     if price:
+        dlv = SHOP["products"].get(sku, {}).get("delivery", "parcel")
+        ship_price = "0.00" if dlv == "install" else f'{SHOP["shipping"]["packeta-point"]["price"] / 100:.2f}'
         d["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
                        "itemCondition": "https://schema.org/NewCondition", "url": _abs(url),
-                       "seller": {"@type": "Organization", "name": SITE.get("company", "OFF. Lab")}}
+                       "seller": {"@type": "Organization", "name": SITE.get("company", "OFF. Lab")},
+                       "shippingDetails": {"@type": "OfferShippingDetails",
+                                           "shippingRate": {"@type": "MonetaryAmount", "value": ship_price, "currency": "EUR"},
+                                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SK"}},
+                       "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "SK",
+                                                   "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+                                                   "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail",
+                                                   "returnFees": "https://schema.org/ReturnShippingFees"}}
+    if sku and sku not in FEED:
+        FEED[sku] = {"name": name, "desc": desc, "price": price, "url": _abs(url), "image": d.get("image"),
+                     "delivery": SHOP["products"].get(sku, {}).get("delivery", "parcel")}
     return d
 
 
@@ -429,6 +444,8 @@ def from_blog(product):
     return f'<section class="from-blog"><div style="padding:0 var(--pad)"><span class="label muted">Z blogu</span></div><div class="post-list">{links}</div></section>\n'
 
 
+FAQ_FROSTBOX_LD = '<script type="application/ld+json">' + '{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ako vybrať ochladzovaciu vaňu domov?", "acceptedAnswer": {"@type": "Answer", "text": "Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití."}}, {"@type": "Question", "name": "Aký je rozdiel medzi modelmi frostbox.?", "acceptedAnswer": {"@type": "Answer", "text": "frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery každého modelu nájdeš vyššie pri výbere."}}, {"@type": "Question", "name": "Potrebujem na vaňu niečo špeciálne?", "acceptedAnswer": {"@type": "Answer", "text": "Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene."}}, {"@type": "Question", "name": "Aká teplota je na otužovanie najlepšia?", "acceptedAnswer": {"@type": "Answer", "text": "Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku Ako začať s ľadovou vaňou."}}, {"@type": "Question", "name": "Aká je záruka a dá sa vaňa vyskúšať?", "acceptedAnswer": {"@type": "Answer", "text": "Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň."}}]}' + '</script>\n'
+
 def frostbox():
     models_js = []
     for m in FROSTBOX_MODELS:
@@ -455,7 +472,7 @@ def frostbox():
   <div class="pdp-info">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="produkty.html?rad=frostbox">Chlad</a></div>
-      <h1 class="pdp-title"><span data-m-name>{dot("frostbox.")}</span><span class="h1-kw">Ochladzovacia vaňa na otužovanie</span></h1>
+      <h1 class="pdp-title"><span data-m-name>{dot("frostbox.")}</span><span class="h1-kw">Ochladzovacia vaňa s chladičom</span></h1>
       <div class="pdp-tags label"><span>3–40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
       <div class="price-row"><span class="price" data-m-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
     </div>
@@ -527,11 +544,19 @@ def frostbox():
     <a class="p-card" href="ruby.html"><div class="img">{art("panel")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span></span><span class="d">Red light panel · teplá časť protokolu</span><span class="pr">od 439 € s DPH</span></div></a>
   </div>
 </section>
+<section class="seo-block">
+  <div class="seo-intro">
+    <span class="label muted">Ochladzovacia vaňa</span>
+    <h2 class="h2-xl">Ochladzovacia vaňa s chladičom domov<span class="dot">.</span></h2>
+    <p>Ochladzovacia vaňa je vaňa na otužovanie, v ktorej sa ponoríš po krk do studenej vody. Rozdiel medzi lacným sudom a vaňou na roky robí chladič. Bez neho voda v lete hreje a v zime zamŕza a ty nosíš ľad. frostbox. drží nastavenú teplotu od 3 do 40 °C celý rok, vodu čistí filter a ozón a vaňa je pripravená vždy, keď prídeš. Rovnaké vane používame v OFF. Studio a stoja aj pri slovenskej futbalovej a hokejovej reprezentácii.</p>
+  </div>
+  <div class="acc"><details><summary>Ako vybrať ochladzovaciu vaňu domov?<span class="pm">{PLUS}</span></summary><p>Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití.</p></details><details><summary>Aký je rozdiel medzi modelmi frostbox.?<span class="pm">{PLUS}</span></summary><p>frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery každého modelu nájdeš vyššie pri výbere.</p></details><details><summary>Potrebujem na vaňu niečo špeciálne?<span class="pm">{PLUS}</span></summary><p>Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene.</p></details><details><summary>Aká teplota je na otužovanie najlepšia?<span class="pm">{PLUS}</span></summary><p>Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku <a href="ako-zacat-s-ladovou-vanou.html">Ako začať s ľadovou vaňou</a>.</p></details><details><summary>Aká je záruka a dá sa vaňa vyskúšať?<span class="pm">{PLUS}</span></summary><p>Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň.</p></details></div>
+</section>
 {from_blog("frostbox")}{cta_band()}
 '''
-    return page("frostbox. ochladzovacia vaňa na otužovanie | OFF. Lab",
+    return page("Ochladzovacia vaňa s chladičom frostbox. | OFF. Lab",
                 "frostbox. drží 3 °C aj v lete. Ochladzovacia vaňa s chladičom, filtráciou a ozónom. 4 modely. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.",
-                "frostbox.html", "frostbox", body, data_script + FROSTBOX_LD)
+                "frostbox.html", "frostbox", body, data_script + FROSTBOX_LD + FAQ_FROSTBOX_LD)
 
 
 # ---------------------------------------------------------------- rad (ruby., tempo.)
@@ -1175,6 +1200,37 @@ def about():
                 "o-nas.html", "", body, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n")
 
 
+def feeds():
+    """Produktové feedy: Google Merchant Center (google-feed.xml) a Heureka (heureka.xml)."""
+    from xml.sax.saxutils import escape as x
+    cat_g = {"frostbox": "Sporting Goods > Exercise & Fitness", "ruby": "Health & Beauty > Personal Care", "tempo": "Health & Beauty > Personal Care > Massage & Relaxation"}
+    cat_h = {"frostbox": "Šport | Fitness | Regenerácia", "ruby": "Zdravie a krása | Kozmetické prístroje", "tempo": "Šport | Fitness | Regenerácia"}
+    def line(sku): return "frostbox" if sku.startswith(("frostbox", "chiller", "drops")) else "ruby" if sku.startswith(("rl-", "ms-", "ruby")) else "tempo"
+    g = ['<?xml version="1.0" encoding="UTF-8"?>', '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0"><channel>',
+         f"<title>OFF. Lab</title><link>{SITE['url']}</link><description>Produkty OFF. Lab</description>"]
+    h = ['<?xml version="1.0" encoding="utf-8"?>', "<SHOP>"]
+    ship_parcel = SHOP["shipping"]["packeta-point"]["price"] / 100
+    for sku, it in FEED.items():
+        if not it["image"] or not it["price"]: continue
+        ship = 0 if it["delivery"] == "install" else ship_parcel
+        ln = line(sku)
+        g.append("<item>" + f"<g:id>{x(sku)}</g:id><g:title>{x(it['name'])}</g:title><g:description>{x(it['desc'])}</g:description>"
+                 f"<g:link>{x(it['url'])}</g:link><g:image_link>{x(it['image'])}</g:image_link><g:availability>in_stock</g:availability>"
+                 f"<g:price>{it['price']} EUR</g:price><g:brand>OFF. Lab</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>"
+                 f"<g:google_product_category>{x(cat_g[ln])}</g:google_product_category>"
+                 f"<g:shipping><g:country>SK</g:country><g:price>{ship:.2f} EUR</g:price></g:shipping></item>")
+        h.append("<SHOPITEM>" + f"<ITEM_ID>{x(sku)}</ITEM_ID><PRODUCTNAME>{x(it['name'])}</PRODUCTNAME><PRODUCT>{x(it['name'])}</PRODUCT>"
+                 f"<DESCRIPTION>{x(it['desc'])}</DESCRIPTION><URL>{x(it['url'])}</URL><IMGURL>{x(it['image'])}</IMGURL>"
+                 f"<PRICE_VAT>{it['price']}</PRICE_VAT><MANUFACTURER>OFF. Lab</MANUFACTURER><CATEGORYTEXT>{x(cat_h[ln])}</CATEGORYTEXT>"
+                 f"<DELIVERY_DATE>{0 if it['delivery'] == 'parcel' else 14}</DELIVERY_DATE>"
+                 + ("<DELIVERY><DELIVERY_ID>VLASTNA_PREPRAVA</DELIVERY_ID><DELIVERY_PRICE>0</DELIVERY_PRICE></DELIVERY>" if it["delivery"] == "install"
+                    else f"<DELIVERY><DELIVERY_ID>ZASIELKOVNA</DELIVERY_ID><DELIVERY_PRICE>{ship_parcel:.2f}</DELIVERY_PRICE></DELIVERY>")
+                 + "</SHOPITEM>")
+    g.append("</channel></rss>"); h.append("</SHOP>")
+    write("google-feed.xml", "\n".join(g) + "\n")
+    write("heureka.xml", "\n".join(h) + "\n")
+
+
 def extras():
     urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
@@ -1223,5 +1279,6 @@ if __name__ == "__main__":
     write("obchodne-podmienky.html", terms())
     write("reklamacny-poriadok.html", complaints())
     write("odstupenie-od-zmluvy.html", withdrawal())
+    feeds()
     extras()
     print("Hotovo.")
