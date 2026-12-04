@@ -198,7 +198,7 @@ RUBY_SPECS = {
     "rl-pro-600":  {"leds": 432,  "watt": 720,  "kg": "15,3", "dims": "92 × 42 × 7 cm",    "irr": 140,
                     "for": "Celý trup alebo obe nohy naraz. Najčastejšia voľba do domácnosti, ktorá chce svietiť pravidelne a nechce čakať na otáčanie po malých častiach.",
                     "how": "15 až 30 cm od panelu, 10 až 15 minút na prednú a 10 až 15 minút na zadnú stranu. Na stojane MS 300 ho dáš aj vodorovne nad posteľ.",
-                    "why": "432 LED a 720 W v paneli s rozmermi 92 × 42 cm, teda dvojnásobná plocha oproti RL PRO 300 pri rovnakej výške. Pokryje celý trup alebo obe nohy naraz, a pritom sa zmestí na dvere, stenu aj stojan. Najlepší pomer ceny a výkonu v rade."},
+                    "why": "432 LED a 720 W v paneli s rozmermi 92 × 42 cm, teda dvojnásobná plocha oproti RL PRO 300 pri rovnakej výške. Pokryje celý trup alebo obe nohy naraz, na stene alebo na stojane. Rovnakých 8 vlnových dĺžok ako veľké panely, za 1 100 € menej než RL PRO 1000."},
     "rl-pro-1000": {"leds": 720,  "watt": 1200, "kg": "28",   "dims": "153 × 42 × 6,5 cm", "irr": 140,
                     "for": "Takmer celé telo naraz, postojačky aj poležiačky. Pre športovca, ktorý chce regeneráciu doma bez cesty do štúdia, alebo pre menšie fitko.",
                     "how": "Postav sa 20 až 40 cm od panelu. Za 10 až 15 minút na stranu máš hotovo, bez presúvania panelu po častiach.",
