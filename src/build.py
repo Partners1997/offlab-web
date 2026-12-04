@@ -16,9 +16,9 @@ OUT = os.path.join(ROOT, "public")
 
 
 
-def photo(name, alt, sizes="(max-width: 760px) 100vw, 50vw", cls="photo", eager=False, priority=False, ext="jpg"):
+def photo(name, alt, sizes="(max-width: 760px) 100vw, 50vw", cls="photo", eager=False, priority=False):
     return (f'<picture class="{cls}"><source type="image/webp" srcset="assets/img/{name}-700.webp 700w, assets/img/{name}-1200.webp 1200w" sizes="{sizes}">'
-            f'<img src="assets/img/{name}-1200.{ext}" srcset="assets/img/{name}-700.{ext} 700w, assets/img/{name}-1200.{ext} 1200w" sizes="{sizes}" alt="{alt}" width="1200" height="1200"'
+            f'<img src="assets/img/{name}-1200.jpg" srcset="assets/img/{name}-700.jpg 700w, assets/img/{name}-1200.jpg 1200w" sizes="{sizes}" alt="{alt}" width="1200" height="1200"'
             f'{" fetchpriority=\"high\"" if priority else ""}{"" if eager else " loading=\"lazy\""} decoding="async"></picture>')
 
 
@@ -125,17 +125,17 @@ def home():
   </div>
   <div class="hero-vis" data-hero-rotator>
     <a class="hero-slide is-on has-photo hero-fit" href="ruby-rl-pro-2000.html" aria-label="ruby. RL PRO 2000 red light panel">
-      {photo("ruby-rl-pro-2000-cut", "ruby. RL PRO 2000, čierny red light panel na celé telo", sizes="(max-width: 900px) 100vw, 55vw", ext="png", eager=True, priority=True)}
+      {photo("ruby-rl-pro-2000", "ruby. RL PRO 2000, čierny red light panel na celé telo", sizes="(max-width: 900px) 100vw, 55vw", eager=True, priority=True)}
       <div class="temp"><b>8</b><span>vlnových dĺžok</span></div>
       <div class="cap"><b>ruby<span class="dot">.</span> RL PRO 2000</b><span>Red light panel na celé telo</span></div>
     </a>
     <a class="hero-slide has-photo hero-fit" href="frostbox.html?model=frostbox-pro" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true">
-      {photo("frostbox-pro-cut", "frostbox. pro, biela ochladzovacia vaňa s integrovaným chladičom", sizes="(max-width: 900px) 100vw, 55vw", ext="png")}
+      {photo("frostbox-pro", "frostbox. pro, biela ochladzovacia vaňa s integrovaným chladičom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>3&nbsp;°C</b><span>aj v lete</span></div>
       <div class="cap"><b>frostbox<span class="dot">.</span> pro</b><span>Ochladzovacia vaňa s integrovaným chladičom</span></div>
     </a>
     <a class="hero-slide has-photo hero-fit" href="tempo.html#air" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true">
-      {photo("tempo-air-cut", "tempo. air, bezdrôtové kompresné nohavice s ovládačom", sizes="(max-width: 900px) 100vw, 55vw", ext="png")}
+      {photo("tempo-air", "tempo. air, bezdrôtové kompresné nohavice s ovládačom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>Bez</b><span>káblov</span></div>
       <div class="cap"><b>tempo<span class="dot">.</span> air</b><span>Bezdrôtové kompresné nohavice</span></div>
     </a>
