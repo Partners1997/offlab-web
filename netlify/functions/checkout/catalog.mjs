@@ -52,7 +52,7 @@ export default {
   },
   "rl-pro-100": {
    "name": "ruby. RL PRO 100",
-   "price": 43900,
+   "price": 29600,
    "delivery": "parcel",
    "url": "ruby-rl-pro-100.html"
   },
@@ -70,19 +70,19 @@ export default {
   },
   "rl-pro-1000": {
    "name": "ruby. RL PRO 1000",
-   "price": 309000,
+   "price": 269000,
    "delivery": "install",
    "url": "ruby-rl-pro-1000.html"
   },
   "rl-pro-1200": {
    "name": "ruby. RL PRO 1200",
-   "price": 369000,
+   "price": 299000,
    "delivery": "install",
    "url": "ruby-rl-pro-1200.html"
   },
   "rl-pro-2000": {
    "name": "ruby. RL PRO 2000",
-   "price": 439000,
+   "price": 332900,
    "delivery": "install",
    "url": "ruby-rl-pro-2000.html"
   },

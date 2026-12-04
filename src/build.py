@@ -378,9 +378,9 @@ FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "h
 ]}, ensure_ascii=False) + '</script>\n'
 
 RUBY_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-    _product("ruby. RL PRO 100", "Red light panel 32 × 23 cm", "439.00", "ruby-rl-pro-100.html", photo="ruby-rl-pro-100", sku="rl-pro-100"),
+    _product("ruby. RL PRO 100", "Red light panel 32 × 23 cm", "296.00", "ruby-rl-pro-100.html", photo="ruby-rl-pro-100", sku="rl-pro-100"),
     _product("ruby. RL PRO 600", "Red light panel 92 × 42 cm", "1590.00", "ruby-rl-pro-600.html", photo="ruby-rl-pro-600", sku="rl-pro-600"),
-    _product("ruby. RL PRO 2000", "Red light panel na celé telo 189 × 58 cm", "4390.00", "ruby-rl-pro-2000.html", photo="ruby-rl-pro-2000", sku="rl-pro-2000"),
+    _product("ruby. RL PRO 2000", "Red light panel na celé telo 189 × 58 cm", "3329.00", "ruby-rl-pro-2000.html", photo="ruby-rl-pro-2000", sku="rl-pro-2000"),
     _product("ruby. glow", "Red light maska na tvár", "299.00", "ruby-glow.html", photo="ruby-glow", sku="ruby-glow"),
 ]}, ensure_ascii=False) + '</script>\n'
 
@@ -541,7 +541,7 @@ def frostbox():
   <div class="grid-products" style="padding:0">
     <div class="p-card"><div class="img has-photo">{photo("chiller-ultra", "Chladič Chiller Ultra k ochladzovacej vani", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Chladič</span><span class="d">Chiller Ultra · samostatne alebo ako náhradný · z 20 na 3 °C za 3,5 h</span><span class="pr">2 490 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="chiller-ultra"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
     <div class="p-card"><div class="img has-photo">{photo("drops", "Podložka drops. pod vaňu", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Podložka drops<span class="dot">.</span></span><span class="d">Protišmyková, voda z nej rýchlo odteká · 126 × 56 cm</span><span class="pr">309 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="drops"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
-    <a class="p-card" href="ruby.html"><div class="img">{art("panel")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span></span><span class="d">Red light panel · teplá časť protokolu</span><span class="pr">od 439 € s DPH</span></div></a>
+    <a class="p-card" href="ruby.html"><div class="img">{art("panel")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span></span><span class="d">Red light panel · teplá časť protokolu</span><span class="pr">od 296 € s DPH</span></div></a>
   </div>
 </section>
 <section class="seo-block">
@@ -675,9 +675,9 @@ GLOW_MODES = '''<div class="modes">
 
 
 def ruby():
-    panels = [("RL PRO 100", "32 × 23 cm", "439 €"), ("RL PRO 300", "92 × 23 cm", "959 €"),
-              ("RL PRO 600", "92 × 42 cm", "1 590 €"), ("RL PRO 1000", "153 × 42 cm", "3 090 €"), ("RL PRO 1200", "184 × 42 cm", "3 690 €"),
-              ("RL PRO 2000", "189 × 58 cm", "4 390 €"), ("Stojan MS 300", "pre 100 až 600", "289 €"), ("Stojan MS 300 PRO", "pre 1000 až 2000, elektrická výška", "739 €")]
+    panels = [("RL PRO 100", "32 × 23 cm", "296 €"), ("RL PRO 300", "92 × 23 cm", "959 €"),
+              ("RL PRO 600", "92 × 42 cm", "1 590 €"), ("RL PRO 1000", "153 × 42 cm", "2 690 €"), ("RL PRO 1200", "184 × 42 cm", "2 990 €"),
+              ("RL PRO 2000", "189 × 58 cm", "3 329 €"), ("Stojan MS 300", "pre 100 až 600", "289 €"), ("Stojan MS 300 PRO", "pre 1000 až 2000, elektrická výška", "739 €")]
     plist = "".join(f'<li><span>{n} <span style="color:#8A8A8A">· {s}</span></span><span style="white-space:nowrap">{p}</span></li>' for n, s, p in panels)
     sizes = '<p class="size-note" style="margin:0">Sedem veľkostí, od panelu na stenu po panel na celé telo. Ceny s DPH.</p><ul>' + plist + '</ul>'
     body = f'''<section class="line-hero">
