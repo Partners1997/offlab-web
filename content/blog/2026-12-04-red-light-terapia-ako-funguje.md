@@ -56,7 +56,7 @@ Výsledky na pleti sa v štúdiách merali po zhruba 15 týždňoch pri dvoch se
 
 Veľkosť rozhoduje o tom, akú plochu tela osvietiš naraz, a teda koľko času strávíš pred panelom.
 
-- **Tvár, krk, jedna partia:** [ruby. RL PRO 100](ruby-rl-pro-100.html) (32 × 23 cm) alebo maska na tvár [ruby. glow](ruby.html#glow).
+- **Tvár, krk, jedna partia:** [ruby. RL PRO 100](ruby-rl-pro-100.html) (32 × 23 cm) alebo maska na tvár [ruby. glow](ruby-glow.html).
 - **Trup alebo nohy:** [RL PRO 300](ruby-rl-pro-300.html) a [RL PRO 600](ruby-rl-pro-600.html) (92 cm na výšku).
 - **Väčšia časť tela naraz:** [RL PRO 1000](ruby-rl-pro-1000.html) a [RL PRO 1200](ruby-rl-pro-1200.html).
 - **Celé telo bez otáčania:** [RL PRO 2000](ruby-rl-pro-2000.html) (189 × 58 cm).

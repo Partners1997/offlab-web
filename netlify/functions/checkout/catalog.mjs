@@ -102,7 +102,7 @@ export default {
    "name": "ruby. glow",
    "price": 29900,
    "delivery": "parcel",
-   "url": "ruby.html#glow"
+   "url": "ruby-glow.html"
   },
   "tempo-pro": {
    "name": "tempo. pro",

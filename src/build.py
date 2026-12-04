@@ -381,7 +381,7 @@ RUBY_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https
     _product("ruby. RL PRO 100", "Red light panel 32 × 23 cm", "439.00", "ruby-rl-pro-100.html", photo="ruby-rl-pro-100", sku="rl-pro-100"),
     _product("ruby. RL PRO 600", "Red light panel 92 × 42 cm", "1590.00", "ruby-rl-pro-600.html", photo="ruby-rl-pro-600", sku="rl-pro-600"),
     _product("ruby. RL PRO 2000", "Red light panel na celé telo 189 × 58 cm", "4390.00", "ruby-rl-pro-2000.html", photo="ruby-rl-pro-2000", sku="rl-pro-2000"),
-    _product("ruby. glow", "Red light maska na tvár", "299.00", "ruby.html#glow", photo="ruby-glow", sku="ruby-glow"),
+    _product("ruby. glow", "Red light maska na tvár", "299.00", "ruby-glow.html", photo="ruby-glow", sku="ruby-glow"),
 ]}, ensure_ascii=False) + '</script>\n'
 
 JSONLD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
@@ -671,7 +671,18 @@ def ruby():
     {ruby_cards("stand")}
   </div>
 </section>
-{variant("glow", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", "Maska na tvár. Nasadíš, zapneš a oddychuješ. Výrobca odporúča 10 minút štyrikrát do týždňa.", [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
+<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
+    <h2 class="h2">ruby<span class="dot">.</span> glow</h2>
+    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light maska na tvár. Nasadíš, zapneš a oddychuješ.</p>
+  </div>
+  <div class="grid-products" style="padding:0">
+    <a class="p-card" href="ruby-glow.html">
+      <div class="img has-photo">{photo("ruby-glow", "ruby. glow red light maska na tvár", sizes="(max-width: 760px) 100vw, 33vw")}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> glow</span><span class="d">Red light maska · 4 vlnové dĺžky</span><span class="pr">299 € s DPH</span></div>
+    </a>
+  </div>
+</section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
@@ -681,6 +692,29 @@ def ruby():
     return page("ruby. red light panel a maska na tvár | OFF. Lab",
                 "ruby. red light panely a maska ruby. glow. Červené svetlo ako súčasť dennej rutiny, rovnaké ako v OFF. Studio.",
                 "ruby.html", "ruby", body, RUBY_LD)
+
+
+def glow_page():
+    body = f'''<section class="line-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. glow</div>
+    <h1 class="h1">ruby<span class="dot">.</span> glow<span class="h1-kw">Red light maska na tvár</span></h1>
+  </div>
+</section>
+{variant("detail", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", "Maska na tvár. Nasadíš, zapneš a oddychuješ. Výrobca odporúča 10 minút štyrikrát do týždňa.", [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
+<section class="variant"><div class="ruby-chips"><span class="label muted">Panely ruby.</span><div>{"".join(f'<a class="chip" href="{x["slug"]}">{x["name"]}</a>' for x in RUBY_ITEMS if x["kind"] == "panel")}</div></div></section>
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
+</section>
+{from_blog("ruby")}{cta_band()}
+'''
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+        _product("ruby. glow", "Red light maska na tvár so 4 vlnovými dĺžkami", "299.00", "ruby-glow.html", photo="ruby-glow", sku="ruby-glow"),
+        breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), ("ruby. glow", "ruby-glow.html")])]}, ensure_ascii=False) + '</script>\n'
+    return page("ruby. glow red light maska na tvár | OFF. Lab",
+                "Red light maska ruby. glow: 236 diód, 4 vlnové dĺžky, režimy Glow Boost a Clear Skin, batéria na 40 minút. Cena 299 € s DPH.",
+                "ruby-glow.html", "ruby", body, ld)
 
 
 def tempo():
@@ -714,9 +748,9 @@ def compare():
     rows = [
         ("Ráno, naštartovať deň", [a("frostbox.html", "frostbox."), a("ruby.html#panely", "ruby.")], None),
         ("Po tréningu", [a("frostbox.html", "frostbox."), "–", a("tempo.html#pro", "tempo. pro") + a("tempo.html#beat", "tempo. beat")], None),
-        ("Večer, vypnúť", ["–", a("ruby.html#panely", "ruby.") + a("ruby.html#glow", "ruby. glow"), a("tempo.html#pro", "tempo. pro")], None),
-        ("Na cestách", ["–", a("ruby.html#glow", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat-mini", "tempo. beat mini")], None),
-        ("Málo miesta doma", ["–", a("ruby.html#panely", "ruby.") + a("ruby.html#glow", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat", "tempo. beat")], None),
+        ("Večer, vypnúť", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo.html#pro", "tempo. pro")], None),
+        ("Na cestách", ["–", a("ruby-glow.html", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat-mini", "tempo. beat mini")], None),
+        ("Málo miesta doma", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat", "tempo. beat")], None),
     ]
     trs = ""
     for label, cells, _ in rows:
@@ -1232,7 +1266,7 @@ def feeds():
 
 
 def extras():
-    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     today = __import__("datetime").date.today().isoformat()
@@ -1258,6 +1292,7 @@ if __name__ == "__main__":
     write("ruby.html", ruby())
     for it in RUBY_ITEMS:
         write(it["slug"], ruby_item(it))
+    write("ruby-glow.html", glow_page())
     write("tempo.html", tempo())
     write("co-je-pre-mna.html", compare())
     write("objednavka.html", order())
