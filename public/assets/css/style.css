@@ -750,3 +750,13 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
   .line-card{min-height:520px}
   .line-card .art{width:auto;height:54%;max-width:72%;right:-4px;bottom:0}
 }
+/* panel: rozšírený popis a technické parametre */
+.panel-more{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;padding:64px var(--pad)}
+.pm-text p{color:#D6D6D6;line-height:1.75;margin:0 0 16px}
+.pm-text h3,.pm-spec h3{font-family:var(--display);font-weight:700;font-size:20px;margin:28px 0 10px}
+.pm-spec h3{margin-top:0}
+.spec-table{width:100%;border-collapse:collapse;font-size:15px}
+.spec-table th,.spec-table td{text-align:left;vertical-align:top;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+.spec-table th{color:#8A8A8A;font-weight:500;width:42%;padding-right:16px}
+.spec-table td{color:#F2F2F2}
+@media (max-width:900px){.panel-more{grid-template-columns:1fr;gap:32px;padding:48px var(--pad)}}

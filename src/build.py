@@ -6,7 +6,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from data import REALIZACIE, REALIZACIE_KAT, RUBY_ITEMS, SITE, PRODUCTS, FROSTBOX_MODELS, ORDER_OPTIONS, art, LINE_ART, SHOP, VAT_RATE  # noqa: E402
+from data import RUBY_SPECS, RUBY_COMMON, REALIZACIE, REALIZACIE_KAT, RUBY_ITEMS, SITE, PRODUCTS, FROSTBOX_MODELS, ORDER_OPTIONS, art, LINE_ART, SHOP, VAT_RATE  # noqa: E402
 from legal import terms_html, complaints_html, withdrawal_html  # noqa: E402
 from blog import load_posts, blog_index, blog_post  # noqa: E402
 from layout import (clean_path, _v, page, cta_band, insta, dot, ARROW, PLUS, ICON_CHECK, ICON_PIN, ICON_CLOCK)  # noqa: E402
@@ -604,12 +604,40 @@ def ruby_cards(kind):
     return out
 
 
+def panel_details(it):
+    sp = RUBY_SPECS[it["sku"]]
+    leds = f'{sp["leds"]:,}'.replace(",", " ")
+    rows = [("Model", "RL PRO " + it["name"].split()[-1]), ("Rozmery (v × š × h)", sp["dims"]), ("Počet LED", leds),
+            ("Intenzita svetla", f'≥ {sp["irr"]} mW/cm² na 15 cm (údaj výrobcu, celé spektrum)'), ("Skutočný príkon", f'{sp["watt"]} W'),
+            ("Hmotnosť", f'približne {sp["kg"]} kg')] + RUBY_COMMON + [("Záruka", "2 roky")]
+    trs = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
+    return f'''<section class="panel-more">
+  <div class="pm-text">
+    <h2 class="h2">Pre koho je {it["name"]}<span class="dot">.</span></h2>
+    <p>{sp["for"]}</p>
+    <h3>Ako ho používať</h3>
+    <p>{sp["how"]} Panel má časovač, takže sa vypne sám. Väčšina ľudí svieti tri- až päťkrát do týždňa, pravidelnosť je dôležitejšia než dĺžka jedného sedenia.</p>
+    <h3>Prečo práve tento</h3>
+    <p>{sp["why"]}</p>
+    <h3>8 vlnových dĺžok v jednom paneli</h3>
+    <p>Červené svetlo (630 až 670 nm) pôsobí hlavne v koži, blízke infračervené (810 až 1060 nm) preniká hlbšie, do svalov a kĺbov. Každú vlnovú dĺžku zapneš, vypneš alebo stlmíš zvlášť, takže si nastavíš len červené, len infračervené alebo kombináciu. Viac v článku <a href="red-light-terapia-ako-funguje.html">Red light terapia: ako funguje</a>.</p>
+  </div>
+  <div class="pm-spec">
+    <h3>Technické parametre</h3>
+    <table class="spec-table">{trs}</table>
+    <p class="muted" style="font-size:13px;margin:12px 0 0">Intenzita je údaj výrobcu pri meraní celého spektra vo vzdialenosti 15 cm. Pri väčšej vzdialenosti klesá.</p>
+  </div>
+</section>
+'''
+
+
 def ruby_item(it):
     sku = it["sku"]
     install = SHOP["products"][sku]["delivery"] == "install"
     delivery = "Dovoz a inštalácia v cene" if install else "Packeta alebo osobný odber v Banskej Bystrici"
     if it["kind"] == "panel":
-        rows = [("Rozmer", it["size"]), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "dotykový displej a mobilná appka"), ("Časovač", "áno"), ("Záruka", "2 roky"), ("Doručenie", delivery)]
+        sp = RUBY_SPECS[sku]
+        rows = [("Rozmer", sp["dims"]), ("Počet LED", f'{sp["leds"]:,}'.replace(",", " ")), ("Intenzita", f'≥ {sp["irr"]} mW/cm² na 15 cm'), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "displej, appka, ovládač"), ("Záruka", "2 roky"), ("Doručenie", delivery)]
         st = next(x for x in RUBY_ITEMS if x["sku"] == it["stand"])
         extra = f'<p style="margin:0;color:#BDBDBD">Stojan k tomuto panelu: <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]} s DPH)</p>'
         tag = "Red light panel"
@@ -626,6 +654,7 @@ def ruby_item(it):
   </div>
 </section>
 {variant("detail", it["kind"], _ruby_name(it), tag, it["use"], rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
+{panel_details(it) if it["kind"] == "panel" else ""}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie veľkosti</span><div>{others}</div></div></section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>

@@ -183,3 +183,43 @@ REALIZACIE = [
      "co": "frostbox. a podložka drops.", "href": "frostbox.html", "photo": "realizacia-ilava", "portrait": True,
      "text": "Vaňa v drevenom domčeku v záhrade, s potlačou s logom majiteľa. Z vane rovno na trávnik."},
 ]
+
+
+# Technické údaje panelov ruby. podľa ponuky výrobcu (Shenzhen Idea Light, RL PRO, 8 vlnových dĺžok)
+RUBY_SPECS = {
+    "rl-pro-100":  {"leds": 72,   "watt": 120,  "kg": "3,9",  "dims": "32 × 23 × 6,5 cm",  "irr": 130,
+                    "for": "Tvár, krk, ruky alebo jedna partia, napríklad koleno či rameno. Postavíš ho na stôl, kým pracuješ alebo čítaš, alebo ho zavesíš na stenu.",
+                    "how": "Sadni si 15 až 30 cm od panelu a nastav časovač na 10 minút na jednu partiu. Pri tvári zavri oči alebo použi okuliare z balenia.",
+                    "why": "Najmenší panel v rade má rovnakých 8 vlnových dĺžok ako veľké modely. Hodí sa ako prvý red light domov alebo ako doplnok k veľkému panelu na cielené miesta."},
+    "rl-pro-300":  {"leds": 216,  "watt": 360,  "kg": "8,5",  "dims": "92 × 23 × 6,5 cm",  "irr": 140,
+                    "for": "Chrbát, nohy alebo trup jednou stranou. Úzky tvar sa zmestí aj do menšej spálne či kúpeľne, na stenu vedľa zrkadla alebo na stojan MS 300.",
+                    "how": "Postav sa alebo si ľahni 15 až 30 cm od panelu, 10 až 15 minút na jednu stranu. Celé telo prejdeš po častiach, panel stačí otočiť.",
+                    "why": "Vysoký a úzky panel pokryje dĺžku chrbta alebo nôh naraz, no zaberie len 23 cm na šírku. Dobrý kompromis medzi cenou a plochou."},
+    "rl-pro-600":  {"leds": 432,  "watt": 720,  "kg": "15,3", "dims": "92 × 42 × 7 cm",    "irr": 140,
+                    "for": "Celý trup alebo obe nohy naraz. Najčastejšia voľba do domácnosti, ktorá chce svietiť pravidelne a nechce čakať na otáčanie po malých častiach.",
+                    "how": "15 až 30 cm od panelu, 10 až 15 minút na prednú a 10 až 15 minút na zadnú stranu. Na stojane MS 300 ho dáš aj vodorovne nad posteľ.",
+                    "why": "Dvojnásobná plocha oproti RL PRO 300 pri rovnakej výške. Takto ho používa domácnosť v Lučenci: vodorovne na stojane nad posteľou."},
+    "rl-pro-1000": {"leds": 720,  "watt": 1200, "kg": "28",   "dims": "153 × 42 × 6,5 cm", "irr": 140,
+                    "for": "Takmer celé telo naraz, postojačky aj poležiačky. Pre športovca, ktorý chce regeneráciu doma bez cesty do štúdia, alebo pre menšie fitko.",
+                    "how": "Postav sa 20 až 40 cm od panelu. Za 10 až 15 minút na stranu máš hotovo, bez presúvania panelu po častiach.",
+                    "why": "Prvý panel v rade na celé telo. Používa ho Adrián Guľa doma v obývačke na elektrickom stojane MS 300 PRO."},
+    "rl-pro-1200": {"leds": 864,  "watt": 1440, "kg": "29,4", "dims": "184 × 42 × 6,5 cm", "irr": 140,
+                    "for": "Celé telo od hlavy po päty aj pre vysokých ľudí. Do domácnosti, kde ho bude používať viac ľudí, alebo do fitka a štúdia.",
+                    "how": "Postav sa 20 až 40 cm od panelu, 10 až 15 minút na prednú a zadnú stranu. Na stojane MS 300 PRO nastavíš výšku elektricky.",
+                    "why": "Výška 184 cm pokryje aj vyššiu postavu bez dvíhania panelu. Takto ho má doma Dalibor Dvorský v spálni."},
+    "rl-pro-2000": {"leds": 1152, "watt": 1650, "kg": "44",   "dims": "189 × 58 × 6,5 cm", "irr": 140,
+                    "for": "Celé telo vrátane rúk po stranách, pre štúdiá, fitness centrá, kluby a domácnosti, ktoré chcú to najväčšie.",
+                    "how": "Postav sa 30 až 50 cm od panelu. Široká plocha zasvieti celé telo naraz, 10 až 15 minút na stranu.",
+                    "why": "Najväčší a najsilnejší panel v rade: 1 152 LED a šírka 58 cm. Na stojane MS 300 PRO s elektrickou výškou ho nastavíš pre každého, kto pred ním stojí."},
+}
+RUBY_COMMON = [
+    ("Vlnové dĺžky", "8: 630, 650, 660, 670, 810, 830, 850 a 1060 nm"),
+    ("LED", "dvojčipové (dual chip)"),
+    ("Uhol šošovky", "30° alebo 60°"),
+    ("Nastavenie jasu", "1 až 100 % pre každú vlnovú dĺžku zvlášť"),
+    ("Pulzný režim", "1 až 10 000 Hz pre každú vlnovú dĺžku"),
+    ("Ovládanie", "dotykový displej, mobilná appka cez Bluetooth, diaľkový ovládač"),
+    ("Časovač", "áno"),
+    ("Napätie", "100 až 240 V, bežná zásuvka"),
+    ("V balení", "panel, napájací kábel, ochranné okuliare, návod"),
+]
