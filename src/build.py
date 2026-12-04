@@ -124,17 +124,17 @@ def home():
     </div>
   </div>
   <div class="hero-vis" data-hero-rotator>
-    <a class="hero-slide is-on has-photo hero-fit" href="ruby-rl-pro-2000.html" aria-label="ruby. RL PRO 2000 red light panel">
+    <a class="hero-slide is-on has-photo hero-fit" href="ruby-rl-pro-2000.html" aria-label="ruby. RL PRO 2000 red light panel" style="--bg:url(assets/img/ruby-rl-pro-2000-700.jpg)">
       {photo("ruby-rl-pro-2000", "ruby. RL PRO 2000, čierny red light panel na celé telo", sizes="(max-width: 900px) 100vw, 55vw", eager=True, priority=True)}
       <div class="temp"><b>8</b><span>vlnových dĺžok</span></div>
       <div class="cap"><b>ruby<span class="dot">.</span> RL PRO 2000</b><span>Red light panel na celé telo</span></div>
     </a>
-    <a class="hero-slide has-photo hero-fit" href="frostbox.html?model=frostbox-pro" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true">
+    <a class="hero-slide has-photo hero-fit" href="frostbox.html?model=frostbox-pro" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true" style="--bg:url(assets/img/frostbox-pro-700.jpg)">
       {photo("frostbox-pro", "frostbox. pro, biela ochladzovacia vaňa s integrovaným chladičom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>3&nbsp;°C</b><span>aj v lete</span></div>
       <div class="cap"><b>frostbox<span class="dot">.</span> pro</b><span>Ochladzovacia vaňa s integrovaným chladičom</span></div>
     </a>
-    <a class="hero-slide has-photo hero-fit" href="tempo.html#air" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true">
+    <a class="hero-slide has-photo hero-fit" href="tempo.html#air" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true" style="--bg:url(assets/img/tempo-air-700.jpg)">
       {photo("tempo-air", "tempo. air, bezdrôtové kompresné nohavice s ovládačom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>Bez</b><span>káblov</span></div>
       <div class="cap"><b>tempo<span class="dot">.</span> air</b><span>Bezdrôtové kompresné nohavice</span></div>
