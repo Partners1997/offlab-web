@@ -158,7 +158,7 @@ def home():
 {line_cards()}
 
 <section class="big-line">
-  <p>Najprv v štúdiu. <span style="color:#8A8A8A">Potom doma</span><span class="dot">.</span></p>
+  <p>Najprv v štúdiu.<br><span style="color:#8A8A8A">Potom doma</span><span class="dot">.</span></p>
 </section>
 
 <section class="helper">
