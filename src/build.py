@@ -254,7 +254,6 @@ def realizacie():
     kat = dict(REALIZACIE_KAT)
     feat = next(r for r in REALIZACIE if r.get("featured"))
     rest = sorted((r for r in REALIZACIE if r is not feat), key=lambda r: not r.get("photo"))
-    n_sport = sum(1 for r in REALIZACIE if r["kat"] == "sport")
     chips = '<button type="button" class="chip" aria-pressed="true" data-ref-filter="all">Všetko <small>' + str(len(REALIZACIE)) + '</small></button>' + "".join(
         f'<button type="button" class="chip" aria-pressed="false" data-ref-filter="{k}">{v} <small>{sum(1 for r in REALIZACIE if r["kat"] == k)}</small></button>'
         for k, v in REALIZACIE_KAT if any(r["kat"] == k for r in REALIZACIE))
@@ -277,9 +276,8 @@ def realizacie():
     <p>Reprezentácie, kluby, fitká, štúdiá aj domáce wellness. Miesta, kde naše vane a svetlá fungujú každý deň.</p>
   </div>
   <div class="ref-stats">
-    <div><b>{len(REALIZACIE)}</b><span>realizácií na webe</span></div>
-    <div><b>{n_sport}</b><span>športové tímy</span></div>
-    <div><b>2</b><span>národné reprezentácie</span></div>
+    <div><b>2</b><span>národné reprezentácie, futbal a hokej</span></div>
+    <div><b>NHL</b><span>Dalibor Dvorský, St. Louis Blues</span></div>
   </div>
 </section>
 

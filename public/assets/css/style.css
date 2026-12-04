@@ -616,7 +616,7 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ref-hero{padding:96px var(--pad) 64px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:end;border-bottom:1px solid var(--line)}
 .ref-hero-txt{display:flex;flex-direction:column;gap:24px}
 .ref-hero-txt p{margin:0;max-width:520px;font-size:18px;color:var(--muted)}
-.ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.ref-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
 .ref-stats div{padding:20px 16px 0 0;display:flex;flex-direction:column;gap:6px}
 .ref-stats div+div{padding-left:16px;border-left:1px solid var(--line)}
 .ref-stats b{font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,64px);line-height:1;color:var(--white)}
