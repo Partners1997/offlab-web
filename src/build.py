@@ -1,0 +1,1227 @@
+#!/usr/bin/env python3
+"""Zostaví web OFF. Lab do priečinka public/.  Spusti: python3 src/build.py"""
+import json
+import re
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from data import REALIZACIE, REALIZACIE_KAT, RUBY_ITEMS, SITE, PRODUCTS, FROSTBOX_MODELS, ORDER_OPTIONS, art, LINE_ART, SHOP, VAT_RATE  # noqa: E402
+from legal import terms_html, complaints_html, withdrawal_html  # noqa: E402
+from blog import load_posts, blog_index, blog_post  # noqa: E402
+from layout import (clean_path, _v, page, cta_band, insta, dot, ARROW, PLUS, ICON_CHECK, ICON_PIN, ICON_CLOCK)  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "public")
+
+
+
+def photo(name, alt, sizes="(max-width: 760px) 100vw, 50vw", cls="photo", eager=False, priority=False):
+    return (f'<picture class="{cls}"><source type="image/webp" srcset="assets/img/{name}-700.webp 700w, assets/img/{name}-1200.webp 1200w" sizes="{sizes}">'
+            f'<img src="assets/img/{name}-1200.jpg" srcset="assets/img/{name}-700.jpg 700w, assets/img/{name}-1200.jpg 1200w" sizes="{sizes}" alt="{alt}" width="1200" height="1200"'
+            f'{" fetchpriority=\"high\"" if priority else ""}{"" if eager else " loading=\"lazy\""} decoding="async"></picture>')
+
+
+def eur(cents):
+    s = f"{cents / 100:,.2f}".replace(",", " ").replace(".", ",")
+    return (s[:-3] if s.endswith(",00") else s) + " €"
+
+
+def buy_block(sku=None, choices=None, label="Do košíka"):
+    """Výber variantu + tlačidlo Do košíka. sku = jeden produkt, choices = zoznam SKU na výber."""
+    sel = ""
+    if choices:
+        opts = "".join(f'<option value="{c}">{SHOP["products"][c]["name"].replace("ruby. ", "")} · {eur(SHOP["products"][c]["price"])}</option>' for c in choices)
+        sel += f'<label class="field buy-field"><span class="label">Model</span><select data-sku>{opts}</select></label>'
+        prod = SHOP["products"][choices[0]]
+    else:
+        prod = SHOP["products"][sku]
+    for oname, values in prod.get("options", {}).items():
+        o = "".join(f'<option value="{v}">{v}</option>' for v in values)
+        sel += f'<label class="field buy-field"><span class="label">{oname.capitalize()}</span><select data-opt="{oname}">{o}</select></label>'
+    attr = f' data-sku="{sku}"' if sku else ""
+    return f'''<div class="buy" data-buy{attr}>
+        {('<div class="buy-fields">' + sel + '</div>') if sel else ''}
+        <div class="actions"><button class="btn btn-white" type="button" data-add>{label}</button><a class="btn btn-outline" href="{SITE["studio_url"]}">Vyskúšať v štúdiu</a></div>
+        <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
+      </div>'''
+
+
+def shop_data():
+    """Jeden zdroj cien pre web (shop-data.js) aj pre platobnú funkciu (catalog.mjs)."""
+    data = {
+        "vat_rate": VAT_RATE,
+        "products": {k: {kk: vv for kk, vv in v.items()} for k, v in SHOP["products"].items()},
+        "shipping": SHOP["shipping"],
+        "pickup_address": SHOP["pickup_address"],
+        "packeta_api_key": SHOP["packeta_api_key"],
+        "seller": {"company": SITE["company"], "address": SITE["address"], "ids": SITE["ids"], "register": SITE["register"], "phone": SITE["phone"]},
+    }
+    js = json.dumps(data, ensure_ascii=False)
+    write("assets/js/shop-data.js", "window.OFFLAB_SHOP=" + js + ";\n")
+    fn_dir = os.path.join(ROOT, "netlify", "functions", "checkout")
+    os.makedirs(fn_dir, exist_ok=True)
+    with open(os.path.join(fn_dir, "catalog.mjs"), "w", encoding="utf-8") as f:
+        f.write("// Generované zo src/data.py – needitovať ručne.\nexport default " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+
+
+_HREF = re.compile(r'href="(?!https?:|mailto:|tel:|#|/|assets/|dokumenty/)([a-z0-9-]+)\.html([?#][^"]*)?"')
+
+
+def clean_links(html):
+    def sub(m):
+        name, rest = m.group(1), m.group(2) or ""
+        return f'href="{"/" if name == "index" else name}{rest}"'
+    return _HREF.sub(sub, html)
+
+
+def write(name, html):
+    if name.endswith(".html"):
+        html = clean_links(html)
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
+        f.write(html)
+    print("  ", name)
+
+
+def feature(photo, icon, title, text):
+    return f'''<div class="feature">
+        <div class="ph" aria-hidden="true"></div>
+        <div class="feature-row"><div class="icon-ring">{icon}</div><div style="flex:1;min-width:0"><h3>{title}</h3><p>{text}</p></div></div>
+      </div>'''
+
+
+def line_cards():
+    return f'''<section class="lines-grid" aria-label="Produktové rady">
+  <a class="line-card lc-white" href="frostbox.html">
+    {LINE_ART["tub"]}
+    <div class="top"><span class="name">frostbox<span class="dot">.</span></span><span class="meta"><span>Chlad</span><span style="color:#5C5C5C">Ochladzovacie vane · 4 modely</span></span></div>
+    <span class="round">{ARROW}</span>
+  </a>
+  <a class="line-card lc-beige" href="ruby.html">
+    {LINE_ART["panel"]}
+    <div class="top"><span class="name">ruby.</span><span class="meta"><span>Svetlo</span><span style="font-weight:500">Red light panely a maska</span></span></div>
+    <span class="round">{ARROW}</span>
+  </a>
+  <a class="line-card lc-dark" href="tempo.html">
+    {LINE_ART["pants"]}
+    <div class="top"><span class="name">tempo<span class="dot">.</span></span><span class="meta"><span style="color:#C9B39E">Regenerácia</span><span style="color:#BDBDBD">Kompresné nohavice a masážne pištole</span></span></div>
+    <span class="round">{ARROW}</span>
+  </a>
+</section>
+'''
+
+
+# ---------------------------------------------------------------- domov
+def home():
+    body = f'''<section class="hero-split">
+  <div class="hero-txt">
+    <h1 class="h1">Buď OFF<span class="dot">.</span><br><span style="color:var(--beige)">aj doma.</span></h1>
+    <p>Ochladzovacie vane, červené svetlo a regenerácia. To isté vybavenie, ktoré nájdeš v OFF. Studio. Pre tvoj domov, fitko alebo hotel.</p>
+    <div class="hero-actions"><a class="btn btn-white btn-lg" href="produkty.html">Pozrieť produkty</a><a class="btn btn-outline btn-lg" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a></div>
+    <div class="hero-proof">
+      <span class="hero-proof-lead">OFF<span class="dot">.</span> Lab spolupracuje s</span>
+      <div class="hero-proof-names"><span>Slovenskou futbalovou reprezentáciou</span><span>Slovenskou hokejovou reprezentáciou</span></div>
+    </div>
+  </div>
+  <div class="hero-vis" data-hero-rotator>
+    <a class="hero-slide is-on has-photo hero-fit" href="ruby-rl-pro-2000.html" aria-label="ruby. RL PRO 2000 red light panel">
+      {photo("ruby-rl-pro-2000", "ruby. RL PRO 2000, čierny red light panel na celé telo", sizes="(max-width: 900px) 100vw, 55vw", eager=True, priority=True)}
+      <div class="temp"><b>8</b><span>vlnových dĺžok</span></div>
+      <div class="cap"><b>ruby<span class="dot">.</span> RL PRO 2000</b><span>Red light panel na celé telo</span></div>
+    </a>
+    <a class="hero-slide has-photo" href="frostbox.html?model=frostbox-pro" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true">
+      {photo("frostbox-pro", "frostbox. pro, biela ochladzovacia vaňa s integrovaným chladičom", sizes="(max-width: 900px) 100vw, 55vw")}
+      <div class="temp"><b>3&nbsp;°C</b><span>aj v lete</span></div>
+      <div class="cap"><b>frostbox<span class="dot">.</span> pro</b><span>Ochladzovacia vaňa s integrovaným chladičom</span></div>
+    </a>
+    <a class="hero-slide has-photo" href="tempo.html#air" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true">
+      {photo("tempo-air", "tempo. air, bezdrôtové kompresné nohavice s ovládačom", sizes="(max-width: 900px) 100vw, 55vw")}
+      <div class="temp"><b>Bez</b><span>káblov</span></div>
+      <div class="cap"><b>tempo<span class="dot">.</span> air</b><span>Bezdrôtové kompresné nohavice</span></div>
+    </a>
+    <div class="hero-dots" role="tablist" aria-label="Produkty">
+      <button type="button" class="is-on" aria-label="ruby." aria-selected="true"></button>
+      <button type="button" aria-label="frostbox." aria-selected="false"></button>
+      <button type="button" aria-label="tempo." aria-selected="false"></button>
+    </div>
+    <div class="hero-arrows">
+      <button type="button" data-hero-prev aria-label="Predchádzajúca fotka"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" data-hero-next aria-label="Ďalšia fotka"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="intro">
+  <p class="statement"><span class="tag">OFF. LAB</span>Svet je stále ON. Tvoje telo potrebuje chvíľu OFF<span class="dot">.</span> <span class="grey">Chlad, svetlo a tlak sú tri jednoduché podnety, ktoré v štúdiu používame každý deň. OFF. Lab ich prináša k tebe.</span></p>
+</section>
+
+{line_cards()}
+
+<section class="big-line">
+  <p>Najprv v štúdiu. <span style="color:#8A8A8A">Potom doma</span><span class="dot">.</span></p>
+</section>
+
+<section class="helper">
+  <div class="helper-box" style="min-height:0;padding:clamp(16px,4vw,64px)">
+    <div class="helper-card">
+      <div class="txt">
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <h2 class="h2">Čo je pre mňa?</h2>
+          <p>Nemusíš mať všetko. Začni tým, kedy chceš byť OFF: ráno, po tréningu alebo večer. Ukážeme ti, čo k tomu sedí.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <a class="btn btn-black" href="co-je-pre-mna.html">Nájsť, čo je pre mňa</a>
+        </div>
+      </div>
+      <div class="ph ph-light" style="min-height:380px;justify-content:center;align-items:center;gap:8px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:32px">{art("tub")}{art("panel")}{art("pants")}</div>
+    </div>
+  </div>
+</section>
+
+<section class="duo" id="firmy" style="padding-top:120px">
+  <a class="duo-card dark" href="{SITE["studio_url"]}">
+    <span class="label" style="color:#C9B39E">OFF. Studio</span>
+    <div class="bottom">
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="t">Vyskúšaj predtým, než kúpiš<span class="dot">.</span></span><span style="color:#BDBDBD">Banská Bystrica · Bratislava čoskoro</span></div>
+      <span class="round">{ARROW}</span>
+    </div>
+  </a>
+  <a class="duo-card light" href="objednavka.html?produkt=firma">
+    <span class="label" style="color:#5C5C5C">Pre firmy</span>
+    <div class="bottom">
+      <div style="display:flex;flex-direction:column;gap:8px"><span class="t">Fitness centrá, športové kluby, hotely a wellness<span class="dot">.</span></span><span style="color:#5C5C5C">Recovery zóna na kľúč: návrh, dovoz, inštalácia a servis</span></div>
+      <span class="round">{ARROW}</span>
+    </div>
+  </a>
+</section>
+
+<section class="proof">
+  <h2 class="h2">Kde nás už nájdeš<span class="dot">.</span></h2>
+  <div class="proof-list">
+    <div><b>Slovenská futbalová reprezentácia</b><span>A mužstvo</span></div>
+    <div><b>Slovenská hokejová reprezentácia</b><span>Do 17 rokov</span></div>
+    <div><b>HKM Zvolen</b><span>Hokej</span></div>
+    <div><b>OFF. Studio</b><span>Banská Bystrica</span></div>
+    <div><b>BB GYM 11</b><span>Fitness centrum</span></div>
+    <div><b>Dracula Gym</b><span>Fitness centrum</span></div>
+    <div><b>Adrián Guľa</b><span>Domáce wellness</span></div>
+    <div><b>Dalibor Dvorský</b><span>Domáce wellness</span></div>
+  </div>
+  <a class="btn btn-outline" href="realizacie.html">Pozrieť realizácie</a>
+</section>
+
+<section class="story">
+  <div class="txt">
+    <h2 class="h2">Začalo to v štúdiu<span class="dot">.</span></h2>
+    <p>OFF. je prvé štúdio kontrastnej terapie na Slovensku. V jednej súkromnej miestnosti spájame chlad, teplo a červené svetlo. Všetko, čo predávame, najprv prešlo prevádzkou štúdia.</p>
+    <a class="btn btn-outline" href="{SITE["studio_url"]}">Spoznať OFF. Studio</a>
+  </div>
+  <div class="story-photo"><picture><source type="image/webp" srcset="assets/img/studio-900.webp 900w, assets/img/studio-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 50vw"><img src="assets/img/studio-1600.jpg" srcset="assets/img/studio-900.jpg 900w, assets/img/studio-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 50vw" alt="OFF. Studio v Banskej Bystrici: ochladzovacia vaňa frostbox. a infrasauna v červenom svetle" width="1600" height="1067" loading="lazy" decoding="async"></picture></div>
+</section>
+
+{cta_band()}
+'''
+    return page("Ochladzovacie vane, red light a regenerácia | OFF. Lab",
+                "Ochladzovacie vane na otužovanie, red light panely a maska, kompresné nohavice a masážne pištole. Vybavenie z OFF. Studio pre domov, fitness centrá, športové kluby, hotely a wellness.",
+                "index.html", "home", body, JSONLD)
+
+
+
+def esc(s):
+    import html
+    return html.escape(s, quote=True)
+
+
+def bdot(s):
+    return re.sub(r"\b(frostbox|ruby|tempo|drops|OFF)\.", r'\1<span class="dot">.</span>', esc(s))
+
+
+def _ref_media(r, sizes, eager=False):
+    if r.get("photo"):
+        n = r["photo"]
+        lazy = "" if eager else ' loading="lazy"'
+        return (f'<picture class="ref-photo"><source type="image/webp" srcset="assets/img/{n}-900.webp 900w, assets/img/{n}-1600.webp 1600w" sizes="{sizes}">'
+                f'<img src="assets/img/{n}-1600.jpg" srcset="assets/img/{n}-900.jpg 900w, assets/img/{n}-1600.jpg 1600w" sizes="{sizes}" '
+                f'alt="{esc(r["pre"])}: {esc(r["co"])}" width="{768 if r.get("portrait") else 1600}" height="{1024 if r.get("portrait") else 1067}"{lazy} decoding="async"></picture>')
+    if r.get("mono"):
+        return f'<div class="ref-ph" aria-hidden="true"><span class="ref-mono">{esc(r["mono"])}</span></div>'
+    words = [w for w in re.sub(r"[^\wÁ-ž ]", " ", r["pre"]).split() if w[0].isupper() or w[0].isdigit()]
+    mono = "".join(w[0] for w in words[:3]) or r["pre"][:2]
+    return f'<div class="ref-ph" aria-hidden="true"><span class="ref-mono">{esc(mono)}</span></div>'
+
+
+def realizacie():
+    kat = dict(REALIZACIE_KAT)
+    feat = next(r for r in REALIZACIE if r.get("featured"))
+    rest = sorted((r for r in REALIZACIE if r is not feat), key=lambda r: not r.get("photo"))
+    n_sport = sum(1 for r in REALIZACIE if r["kat"] == "sport")
+    chips = '<button type="button" class="chip" aria-pressed="true" data-ref-filter="all">Všetko <small>' + str(len(REALIZACIE)) + '</small></button>' + "".join(
+        f'<button type="button" class="chip" aria-pressed="false" data-ref-filter="{k}">{v} <small>{sum(1 for r in REALIZACIE if r["kat"] == k)}</small></button>'
+        for k, v in REALIZACIE_KAT if any(r["kat"] == k for r in REALIZACIE))
+    cards = ""
+    for i, r in enumerate(rest):
+        cards += f'''<article class="ref-card{" ref-wide" if i % 5 == 1 and not r.get("portrait") else ""}{" ref-portrait" if r.get("portrait") else ""}" data-kat="{r["kat"]}">
+  <a class="ref-media" href="{r["href"]}" tabindex="-1" aria-hidden="true">{_ref_media(r, "(max-width: 760px) 100vw, 50vw")}</a>
+  <div class="ref-body">
+    <span class="label">{kat[r["kat"]]} · {esc(r["kde"])}</span>
+    <h3 class="ref-title"><a href="{r["href"]}">{esc(r["pre"])}</a></h3>
+    <p>{bdot(r["text"])}</p>
+    <dl class="ref-meta"><div><dt>Čo</dt><dd>{bdot(r["co"])}</dd></div></dl>
+  </div>
+</article>
+'''
+    body = f'''<section class="ref-hero">
+  <div class="ref-hero-txt">
+    <span class="label" style="color:var(--beige-light)">Realizácie</span>
+    <h1 class="h1">Kde nás už nájdeš<span class="dot">.</span></h1>
+    <p>Reprezentácie, kluby, fitká, štúdiá aj domáce wellness. Miesta, kde naše vane a svetlá fungujú každý deň.</p>
+  </div>
+  <div class="ref-stats">
+    <div><b>{len(REALIZACIE)}</b><span>realizácií na webe</span></div>
+    <div><b>{n_sport}</b><span>športové tímy</span></div>
+    <div><b>2</b><span>národné reprezentácie</span></div>
+  </div>
+</section>
+
+<section class="ref-feature" data-ref-kat="{feat["kat"]}">
+  <a class="ref-feature-media" href="{feat["href"]}" tabindex="-1" aria-hidden="true">{_ref_media(feat, "100vw", eager=True)}</a>
+  <div class="ref-feature-card">
+    <span class="label">{kat[feat["kat"]]} · {esc(feat["kde"])}</span>
+    <h2 class="h2">{esc(feat["pre"])}<span class="dot">.</span></h2>
+    <p>{bdot(feat["text"])}</p>
+    <dl class="ref-meta"><div><dt>Čo</dt><dd>{bdot(feat["co"])}</dd></div><div><dt>Kde</dt><dd>{esc(feat["kde"])}</dd></div></dl>
+    <a class="btn btn-white" href="{SITE["studio_url"]}">Spoznať OFF. Studio</a>
+  </div>
+</section>
+
+{"" if not feat.get("gallery") else '<section class="ref-gallery" data-ref-kat="' + feat["kat"] + '">' + "".join(
+    f'<figure class="ref-g{" ref-g-tall" if h > w else ""}"><picture><source type="image/webp" srcset="assets/img/{n}-900.webp"><img src="assets/img/{n}-900.jpg" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture></figure>'
+    for n, alt, w, h in feat["gallery"]) + '</section>'}
+
+<section class="ref-list">
+  <div class="ref-filter" role="group" aria-label="Filtrovať realizácie">{chips}</div>
+  <div class="ref-grid" data-ref-grid>
+{cards}  </div>
+</section>
+
+<section class="ref-cta">
+  <div>
+    <h2 class="h2-xl">Ďalšia realizácia môže byť tvoja<span class="dot">.</span></h2>
+    <p>Pre klub, fitko, hotel aj domov. Povedz nám, čo plánuješ, a navrhneme riešenie aj s dovozom a inštaláciou.</p>
+  </div>
+  <a class="btn btn-white btn-lg" href="objednavka.html">Povedz nám tvoju predstavu</a>
+</section>
+'''
+    return page("Realizácie | OFF. Lab",
+                "Kde stoja ochladzovacie vane frostbox. a red light ruby.: slovenská futbalová a hokejová reprezentácia, kluby, fitness centrá, OFF. Studio aj domáce wellness.",
+                "realizacie.html", "realizacie", body)
+
+def _abs(url):
+    base = SITE["url"].rstrip("/")
+    p, frag = (url.split("#", 1) + [""])[:2]
+    q = ""
+    if "?" in p:
+        p, q = p.split("?", 1)
+        q = "?" + q
+    return base + "/" + clean_path(p) + q + (("#" + frag) if frag else "")
+
+
+def _product(name, desc, price=None, url="", photo=None, sku=None):
+    d = {"@type": "Product", "name": name, "description": desc, "brand": {"@type": "Brand", "name": "OFF. Lab"}}
+    if url:
+        d["url"] = _abs(url)
+    if photo:
+        d["image"] = SITE["url"].rstrip("/") + f"/assets/img/{photo}-1200.jpg"
+    if sku:
+        d["sku"] = sku
+    if price:
+        d["offers"] = {"@type": "Offer", "price": price, "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+                       "itemCondition": "https://schema.org/NewCondition", "url": _abs(url),
+                       "seller": {"@type": "Organization", "name": SITE.get("company", "OFF. Lab")}}
+    return d
+
+
+def breadcrumb(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": _abs(u)} for i, (n, u) in enumerate(items)]}
+
+
+TEMPO_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    _product("tempo. pro", "Kompresné nohavice s jednou riadiacou jednotkou a 8 komorami", "619.00", "tempo.html#pro", photo="tempo-pro", sku="tempo-pro"),
+    _product("tempo. air", "Bezdrôtové kompresné nohavice s dvoma samostatnými jednotkami", "549.00", "tempo.html#air", photo="tempo-air", sku="tempo-air"),
+    _product("tempo. beat", "Masážna pištoľ, väčší model", "219.00", "tempo.html#beat", sku="tempo-beat"),
+    _product("tempo. beat mini", "Masážna pištoľ, menší model", "119.00", "tempo.html#beat-mini", photo="tempo-beat-mini", sku="tempo-beat-mini"),
+]}, ensure_ascii=False) + '</script>\n'
+
+FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    _product("frostbox.", "Kompozitná ochladzovacia vaňa s chladičom Chiller Ultra", "4290.00", "frostbox.html", photo="frostbox", sku="frostbox"),
+    _product("frostbox. pro", "Kompozitná ochladzovacia vaňa s integrovaným chladičom", "7390.00", "frostbox.html?model=frostbox-pro", photo="frostbox-pro", sku="frostbox-pro"),
+    _product("frostbox. steel", "Nerezová ochladzovacia vaňa s chladičom Chiller Ultra", "4890.00", "frostbox.html?model=frostbox-steel", photo="frostbox-steel", sku="frostbox-steel"),
+    _product("frostbox. steel pro", "Nerezová ochladzovacia vaňa s integrovaným chladičom", "6090.00", "frostbox.html?model=frostbox-steel-pro", photo="frostbox-steel-pro", sku="frostbox-steel-pro"),
+    _product("Chiller Ultra", "Chladič k ochladzovacím vaniam frostbox.", "2490.00", "frostbox.html#prislusenstvo", photo="chiller-ultra", sku="chiller-ultra"),
+    _product("podložka drops.", "Protišmyková podložka pod vaňu alebo saunu", "309.00", "frostbox.html#prislusenstvo", photo="drops", sku="drops"),
+]}, ensure_ascii=False) + '</script>\n'
+
+RUBY_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    _product("ruby. RL PRO 100", "Red light panel 32 × 23 cm", "439.00", "ruby-rl-pro-100.html", photo="ruby-rl-pro-100", sku="rl-pro-100"),
+    _product("ruby. RL PRO 600", "Red light panel 92 × 42 cm", "1590.00", "ruby-rl-pro-600.html", photo="ruby-rl-pro-600", sku="rl-pro-600"),
+    _product("ruby. RL PRO 2000", "Red light panel na celé telo 189 × 58 cm", "4390.00", "ruby-rl-pro-2000.html", photo="ruby-rl-pro-2000", sku="rl-pro-2000"),
+    _product("ruby. glow", "Red light maska na tvár", "299.00", "ruby.html#glow", photo="ruby-glow", sku="ruby-glow"),
+]}, ensure_ascii=False) + '</script>\n'
+
+JSONLD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": SITE["url"].rstrip("/") + "/#org", "name": "OFF. Lab", "foundingDate": "2023", "legalName": SITE["company"],
+     "url": SITE["url"].rstrip("/") + "/", "logo": {"@type": "ImageObject", "url": SITE["url"].rstrip("/") + "/assets/img/og-image.png"},
+     "telephone": "+" + SITE["phone_href"].lstrip("+"),
+     "address": {"@type": "PostalAddress", "streetAddress": "Sládkovičova 14016/27A", "postalCode": "974 05", "addressLocality": "Banská Bystrica", "addressRegion": "Banskobystrický kraj", "addressCountry": "SK"},
+     "email": SITE["email"], "vatID": "SK2123020306", "sameAs": [SITE["studio_url"]] + ([SITE["instagram"]] if SITE["instagram"] else [])},
+    {"@type": "WebSite", "@id": SITE["url"].rstrip("/") + "/#web", "url": SITE["url"].rstrip("/") + "/", "name": "OFF. Lab", "inLanguage": "sk-SK", "publisher": {"@id": SITE["url"].rstrip("/") + "/#org"}},
+]}, ensure_ascii=False) + '</script>\n'
+
+
+
+# ---------------------------------------------------------------- všetky produkty
+def catalog():
+    counts = {"frostbox": 0, "ruby": 0, "tempo": 0}
+    for p in PRODUCTS:
+        counts[p["line"]] += 1
+    cards = ""
+    for p in PRODUCTS:
+        cards += f'''<a class="p-card" href="{p["href"]}" data-line="{p["line"]}">
+      <div class="img{' has-photo' if p.get('photo') else ''}">{photo(p["photo"], p["name"].replace('<span class="dot">.</span>', '.') + " " + p["desc"].split(" · ")[0].lower(), sizes="(max-width: 760px) 100vw, 33vw") if p.get("photo") else art(p["art"])}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">{p["name"]}</span><span class="d">{p["desc"]}</span><span class="pr">{p["price"]}</span></div>
+    </a>
+    '''
+    body = f'''<section class="catalog-head">
+  <h1 class="sr-only">Všetky produkty</h1>
+  <div class="filter" role="group" aria-label="Filter produktov" data-filter>
+    <button type="button" data-value="all" aria-pressed="true">Všetko<sup>{len(PRODUCTS)}</sup></button>
+    <button type="button" data-value="frostbox" aria-pressed="false">frostbox.<sup>{counts["frostbox"]}</sup></button>
+    <button type="button" data-value="ruby" aria-pressed="false">ruby.<sup>{counts["ruby"]}</sup></button>
+    <button type="button" data-value="tempo" aria-pressed="false">tempo.<sup>{counts["tempo"]}</sup></button>
+  </div>
+  <div class="catalog-meta label"><span data-count aria-live="polite">{len(PRODUCTS)} produktov</span><span>Čo je pre mňa? <a href="co-je-pre-mna.html">Začni tu</a></span></div>
+</section>
+
+<section class="grid-products">
+    {cards}
+    <div class="promo" style="background:#9C7759;color:#000">
+      <span class="label">Sprievodca</span>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px"><span class="t">Nevieš, čo je pre teba?</span><a class="btn btn-black" href="co-je-pre-mna.html">Porovnať produkty</a></div>
+    </div>
+    <div class="promo" style="background:#1A1A1A">
+      <span class="label" style="color:#C9B39E">Pre firmy</span>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:22px"><span class="t">Fitness centrá, športové kluby, hotely a wellness<span class="dot">.</span></span><span class="muted" style="max-width:320px">Navrhneme recovery zónu, dovezieme ju, nainštalujeme a postaráme sa o servis.</span><a class="btn btn-outline" href="objednavka.html?produkt=firma">Dopyt pre firmu</a></div>
+    </div>
+</section>
+{cta_band()}
+'''
+    return page("Produkty: vane, red light, kompresia | OFF. Lab",
+                "frostbox., ruby. a tempo. Ochladzovacie vane, red light panely a maska, kompresné nohavice a masážne pištole.",
+                "produkty.html", "", body)
+
+
+# ---------------------------------------------------------------- frostbox.
+def from_blog(product):
+    ps = [x for x in POSTS if x.get("product") == product][:2]
+    if not ps: return ""
+    links = "".join(f'<a class="post-card" href="{x["file"]}"><span class="label muted">{x.get("category","")}</span><h2>{x["title"]}</h2><p>{x["description"]}</p></a>' for x in ps)
+    return f'<section class="from-blog"><div style="padding:0 var(--pad)"><span class="label muted">Z blogu</span></div><div class="post-list">{links}</div></section>\n'
+
+
+def frostbox():
+    models_js = []
+    for m in FROSTBOX_MODELS:
+        d = dict(m)
+        d["nameHtml"] = dot(m["name"].split(" ")[0]) + ("" if " " not in m["name"] else " " + m["name"].split(" ", 1)[1])
+        d["artSvg"] = photo(m["photo"], m["name"] + " ochladzovacia vaňa", cls="photo", eager=True, priority=True) if m.get("photo") else art(m["art"])
+        models_js.append(d)
+    m0 = FROSTBOX_MODELS[0]
+    model_btns = ""
+    for i, m in enumerate(FROSTBOX_MODELS):
+        model_btns += f'''<button type="button" class="model-btn" data-model="{m["id"]}" aria-pressed="{"true" if i == 0 else "false"}"><span class="box{" has-thumb" if m.get("photo") else ""}">{('<img src="assets/img/' + m["photo"] + '-700.webp" alt="" width="96" height="96" loading="lazy" decoding="async">') if m.get("photo") else art(m["art"], width="7")}</span>{m["short"]}</button>'''
+    data_script = f'<script>window.OFFLAB_MODELS={json.dumps(models_js, ensure_ascii=False)};</script>\n'
+    body = f'''<section class="pdp">
+  <div class="pdp-gallery">
+    <div class="pdp-main{' has-photo' if m0.get('photo') else ''}">
+      <div data-m-art style="width:54%">{models_js[0]["artSvg"]}</div>
+    </div>
+    <div class="ph" aria-hidden="true"></div>
+    <div class="ph" aria-hidden="true"></div>
+    <div class="ph" aria-hidden="true"></div>
+    <div class="ph" aria-hidden="true"></div>
+  </div>
+
+  <div class="pdp-info">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="produkty.html?rad=frostbox">Chlad</a></div>
+      <h1 class="pdp-title"><span data-m-name>{dot("frostbox.")}</span><span class="h1-kw">Ochladzovacia vaňa na otužovanie</span></h1>
+      <div class="pdp-tags label"><span>3–40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
+      <div class="price-row"><span class="price" data-m-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <p style="font-size:17px">Tri minúty v trojstupňovej vode. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
+      <p class="muted" data-m-desc>{m0["desc"]}</p>
+    </div>
+    <fieldset>
+      <legend class="label">Rad frostbox.</legend>
+      <div class="swatches">{model_btns}</div>
+    </fieldset>
+    <fieldset data-color-field>
+      <legend class="label">Farba — <span data-color-name>Biela</span></legend>
+      <div class="swatches" style="gap:8px">
+        <button type="button" class="chip" data-color="biela" aria-pressed="true"><span class="sw" style="background:#fff;color:#000" aria-hidden="true"></span>Biela</button>
+        <button type="button" class="chip" data-color="cierna" aria-pressed="false"><span class="sw" style="background:#000" aria-hidden="true"></span>Čierna</button>
+      </div>
+    </fieldset>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="buy" data-buy data-sku="frostbox" data-frostbox-buy style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-white btn-lg btn-block" type="button" data-add>Do košíka</button>
+        <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
+      </div>
+      <a class="btn btn-beige btn-lg btn-block" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a>
+      <p class="cta-note">Dovoz a inštalácia sú v cene. Termín dohodneme po objednávke telefonicky.</p>
+    </div>
+    <div class="spec-tiles">
+      <div class="spec-tile"><b>3 °C</b><span>Najnižšia teplota</span></div>
+      <div class="spec-tile"><b data-m-cool_val>{m0["cool_val"]}</b><span data-m-cool_lbl>{m0["cool_lbl"]}</span></div>
+      <div class="spec-tile"><b>20 µm + ozón</b><span>Filtrácia</span></div>
+      <div class="spec-tile"><b data-m-dims>{m0["dims"]}</b><span>Rozmery v cm</span></div>
+    </div>
+    <div class="acc">
+      <details open><summary>Teplota<span class="pm">{PLUS}</span></summary><p data-m-temp_text>{m0["temp_text"]}</p></details>
+      <details><summary>Materiál a farba<span class="pm">{PLUS}</span></summary><p><span data-m-material>{m0["material"]}</span>. <span data-m-color_text>{m0["color_text"]}</span>.</p></details>
+      <details><summary>Filtrácia<span class="pm">{PLUS}</span></summary><p>Papierový filter 20 µm, nerezový predfilter, ktorý chráni čerpadlo, a ozón.</p></details>
+      <details><summary>Doručenie a inštalácia<span class="pm">{PLUS}</span></summary><p>Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Termín dohodneme pri objednávke podľa toho, či je model skladom.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="detail-band">
+  <div class="l">
+    <p class="statement">Chlad bez príprav<span class="dot">.</span> <span class="grey">Chladič drží nastavenú teplotu sám, ty len vojdeš do vody. Po troch minútach máš čistú hlavu.</span></p>
+    <p class="warn">Pri ochoreniach srdca, vysokom tlaku alebo v tehotenstve sa pred použitím poraď s lekárom. Produkty nie sú zdravotnícke pomôcky.</p>
+  </div>
+  <div class="r">
+    <div class="fact"><span>Materiál</span><b data-m-material>{m0["material"]}</b></div>
+    <div class="fact"><span>Farba</span><b data-m-color_text>{m0["color_text"]}</b></div>
+    <div class="fact"><span>Ovládanie</span><b>Displej a mobilná appka</b></div>
+    <div class="fact"><span>Inštalácia</span><b>Dovezieme a zapojíme</b></div>
+  </div>
+</section>
+
+<section class="features" style="padding-top:0">
+  <div class="ph sticky"></div>
+  <div class="list" style="padding-top:0">
+    <h2 class="h2" style="width:100%;max-width:500px">Stavaný na každý deň<span class="dot">.</span></h2>
+    {feature("FOTO: frostbox. v OFF. Studio.", ICON_CHECK, "Overené v štúdiu", "To isté vybavenie používame v OFF. Studio každý deň.")}
+    {feature("FOTO: vaňa na terase, večer.", ICON_PIN, "Dovezieme a nainštalujeme", "Doručenie, inštalácia a servis zo Slovenska. Ty riešiš len to, kde bude stáť.")}
+  </div>
+</section>
+
+<section id="prislusenstvo" style="padding:24px var(--pad) 0;display:flex;flex-direction:column;gap:28px">
+  <h2 class="label muted" style="margin:0">Príslušenstvo k frostbox.</h2>
+  <div class="grid-products" style="padding:0">
+    <div class="p-card"><div class="img has-photo">{photo("chiller-ultra", "Chladič Chiller Ultra k ochladzovacej vani", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Chladič</span><span class="d">Chiller Ultra · samostatne alebo ako náhradný · z 20 na 3 °C za 3,5 h</span><span class="pr">2 490 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="chiller-ultra"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
+    <div class="p-card"><div class="img has-photo">{photo("drops", "Podložka drops. pod vaňu", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Podložka drops<span class="dot">.</span></span><span class="d">Protišmyková, voda z nej rýchlo odteká · 126 × 56 cm</span><span class="pr">309 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="drops"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
+    <a class="p-card" href="ruby.html"><div class="img">{art("panel")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span></span><span class="d">Red light panel · teplá časť protokolu</span><span class="pr">od 439 € s DPH</span></div></a>
+  </div>
+</section>
+{from_blog("frostbox")}{cta_band()}
+'''
+    return page("frostbox. ochladzovacia vaňa na otužovanie | OFF. Lab",
+                "frostbox. drží 3 °C aj v lete. Ochladzovacia vaňa s chladičom, filtráciou a ozónom. 4 modely. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.",
+                "frostbox.html", "frostbox", body, data_script + FROSTBOX_LD)
+
+
+# ---------------------------------------------------------------- rad (ruby., tempo.)
+def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, extra="", choices=None, img_photo=None):
+    rows = [(k, v) for k, v in rows if "[" not in v]
+    lis = "".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in rows)
+    if "[" in price:
+        price = "Cena na dopyt"
+    img = f'<div class="img">{art(kind)}</div>' if not dark_img else f'<div class="img" style="background:#1A1A1A">{art(kind, stroke="#FFFFFF", fill="#1A1A1A")}</div>'
+    if img_photo:
+        img = f'<div class="img has-photo">{photo(img_photo, re.sub("<[^>]+>", "", name) + " " + tag.lower(), sizes="(max-width: 900px) 100vw, 60vw")}</div>'
+    return f'''<section class="variant" id="{vid}">
+  <div class="variant-in">
+    {img}
+    <div class="variant-txt">
+      <span class="label" style="color:#C9B39E">{tag}</span>
+      <h2 class="n">{name}</h2>
+      <p style="margin:0;color:#D6D6D6">{text}</p>
+      {extra}
+      {"<ul>" + lis + "</ul>" if lis else ""}
+      <div class="price-row"><span class="price">{price}</span></div>
+      {buy_block(sku=None if choices else order_key, choices=choices)}
+    </div>
+  </div>
+</section>
+'''
+
+
+def _ruby_name(it):
+    return ('ruby<span class="dot">.</span> ' + it["name"]) if it["kind"] == "panel" else it["name"]
+
+
+def ruby_cards(kind):
+    out = ""
+    for it in RUBY_ITEMS:
+        if it["kind"] != kind:
+            continue
+        d = ("Red light panel · " if kind == "panel" else "") + it["size"]
+        img = photo(it["photo"], "ruby. " + it["name"] + " red light panel", sizes="(max-width: 760px) 100vw, 33vw") if it.get("photo") else art(it["kind"])
+        out += f'''<a class="p-card" href="{it["slug"]}">
+      <div class="img{' has-photo' if it.get('photo') else ''}">{img}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">{_ruby_name(it)}</span><span class="d">{d}</span><span class="pr">{it["price"]} s DPH</span></div>
+    </a>
+    '''
+    return out
+
+
+def ruby_item(it):
+    sku = it["sku"]
+    install = SHOP["products"][sku]["delivery"] == "install"
+    delivery = "Dovoz a inštalácia v cene" if install else "Packeta alebo osobný odber v Banskej Bystrici"
+    if it["kind"] == "panel":
+        rows = [("Rozmer", it["size"]), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "dotykový displej a mobilná appka"), ("Časovač", "áno"), ("Záruka", "2 roky"), ("Doručenie", delivery)]
+        st = next(x for x in RUBY_ITEMS if x["sku"] == it["stand"])
+        extra = f'<p style="margin:0;color:#BDBDBD">Stojan k tomuto panelu: <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]} s DPH)</p>'
+        tag = "Red light panel"
+    else:
+        rows = [("Určený", it["size"]), ("Doručenie", delivery)]
+        extra = ""
+        tag = "Stojan na panel"
+    cur = ' aria-current="page"'
+    others = "".join(f'<a class="chip" href="{x["slug"]}"{cur if x is it else ""}>{x["name"]}</a>' for x in RUBY_ITEMS)
+    body = f'''<section class="line-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / {it["name"]}</div>
+    <h1 class="h1">{_ruby_name(it)}</h1>
+  </div>
+</section>
+{variant("detail", it["kind"], _ruby_name(it), tag, it["use"], rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
+<section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie veľkosti</span><div>{others}</div></div></section>
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
+</section>
+{cta_band()}
+'''
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [_product(("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"], tag + " " + it["size"], f'{SHOP["products"][sku]["price"]/100:.2f}', it["slug"], photo=it.get("photo"), sku=sku),
+        breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), (it["name"], it["slug"])])]}, ensure_ascii=False) + '</script>\n'
+    plain = ("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"]
+    title = f'{plain} · {it["size"]} | OFF. Lab'
+    return page(title, f'{tag} {it["name"]}, {it["size"]}. {it["use"]} Cena {it["price"]} s DPH.', it["slug"], "ruby", body, ld)
+
+
+GLOW_MODES = '''<div class="modes">
+        <div class="mode"><b>Glow Boost</b><span class="label muted">červené + blízke infračervené svetlo</span><p>Na rozjasnenie pleti a jej odpočinutý, pevnejší vzhľad. Hodí sa ako večerná rutina, keď chceš vypnúť.</p></div>
+        <div class="mode"><b>Clear Skin</b><span class="label muted">modré + blízke infračervené svetlo</span><p>Pre pleť so sklonom k nečistotám a mastnote. Pomáha jej k čistejšiemu a vyrovnanejšiemu vzhľadu.</p></div>
+      </div>'''
+
+
+def ruby():
+    panels = [("RL PRO 100", "32 × 23 cm", "439 €"), ("RL PRO 300", "92 × 23 cm", "959 €"),
+              ("RL PRO 600", "92 × 42 cm", "1 590 €"), ("RL PRO 1000", "153 × 42 cm", "3 090 €"), ("RL PRO 1200", "184 × 42 cm", "3 690 €"),
+              ("RL PRO 2000", "189 × 58 cm", "4 390 €"), ("Stojan MS 300", "pre 100 až 600", "289 €"), ("Stojan MS 300 PRO", "pre 1000 až 2000, elektrická výška", "739 €")]
+    plist = "".join(f'<li><span>{n} <span style="color:#8A8A8A">· {s}</span></span><span style="white-space:nowrap">{p}</span></li>' for n, s, p in panels)
+    sizes = '<p class="size-note" style="margin:0">Sedem veľkostí, od panelu na stenu po panel na celé telo. Ceny s DPH.</p><ul>' + plist + '</ul>'
+    body = f'''<section class="line-hero">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / Svetlo</div>
+    <h1 class="h1">ruby<span class="dot">.</span><span class="h1-kw">Red light panely a maska</span></h1>
+  </div>
+  <p>Červené svetlo ako súčasť tvojej dennej rutiny. Ráno pri káve, po tréningu alebo večer pri čítaní. To isté svetlo, aké poznáš z OFF. Studio.</p>
+</section>
+<section class="variant" id="panely" style="padding-bottom:56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
+    <h2 class="h2">ruby<span class="dot">.</span> panely</h2>
+    <p style="margin:0;max-width:520px;color:#D6D6D6">Panel na stenu alebo stojan. Postavíš sa pred neho a necháš svetlo pracovať, časovač ho vypne sám. Všetky veľkosti majú 8 vlnových dĺžok od 630 do 1060 nm, dotykový displej, mobilnú appku a 2 roky záruku.</p>
+  </div>
+  <div class="grid-products" style="padding:0">
+    {ruby_cards("panel")}
+  </div>
+  <h3 class="label muted" style="margin:48px 0 28px">Stojany</h3>
+  <div class="grid-products" style="padding:0">
+    {ruby_cards("stand")}
+  </div>
+</section>
+{variant("glow", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", "Maska na tvár. Nasadíš, zapneš a oddychuješ. Výrobca odporúča 10 minút štyrikrát do týždňa.", [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
+</section>
+{from_blog("ruby")}{cta_band()}
+'''
+    return page("ruby. red light panel a maska na tvár | OFF. Lab",
+                "ruby. red light panely a maska ruby. glow. Červené svetlo ako súčasť dennej rutiny, rovnaké ako v OFF. Studio.",
+                "ruby.html", "ruby", body, RUBY_LD)
+
+
+def tempo():
+    sizes = '<p class="size-note" style="margin:0">Veľkosti: M do 180 cm · L nad 180 cm. V balení taška na prenášanie.</p>'
+    body = f'''<section class="line-hero">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / Regenerácia</div>
+    <h1 class="h1">tempo<span class="dot">.</span><span class="h1-kw">Kompresné nohavice a masážne pištole</span></h1>
+  </div>
+  <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
+</section>
+{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", "Jedna riadiaca jednotka pre obe nohy a 8 komôr, ktoré sa postupne stláčajú. Ľahneš si, zapneš program a necháš nohy oddychovať.", [("Komory", "8"), ("Ovládanie", "jedna jednotka pre obe nohy"), ("Batéria", "[X] sedení po 15 min [DOPLNIŤ]"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
+{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", "Bez káblov. Každá noha má vlastnú malú jednotku, takže sa môžeš voľne hýbať, aj na gauči alebo na cestách.", [("Ovládanie", "dve samostatné jednotky"), ("Komory", "[DOPLNIŤ]"), ("Batéria", "[X] sedení po 15 min [DOPLNIŤ]"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
+{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", "Pred tréningom na rozohriatie, po ňom na uvoľnenie. Silnejší model do fitness centra aj domov.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
+{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", "Malá a ľahká, zmestí sa do tašky na tréning.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Po tréningu nohy hore<span class="dot">.</span> <span class="grey">Rovnaký záver, aký robia klienti v štúdiu po poslednom kole chladu.</span></p></div>
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
+</section>
+{cta_band()}
+'''
+    return page("Kompresné nohavice a masážne pištole tempo. | OFF. Lab",
+                "Kompresné nohavice tempo. pro (619 €) a tempo. air (549 €), masážne pištole tempo. beat od 119 €. Regenerácia po tréningu doma, vyskúšaj v OFF. Studio.",
+                "tempo.html", "tempo", body, TEMPO_LD)
+
+
+# ---------------------------------------------------------------- čo je pre mňa
+def compare():
+    def a(href, t):
+        return f'<a href="{href}">{t}</a>'
+    rows = [
+        ("Ráno, naštartovať deň", [a("frostbox.html", "frostbox."), a("ruby.html#panely", "ruby.")], None),
+        ("Po tréningu", [a("frostbox.html", "frostbox."), "–", a("tempo.html#pro", "tempo. pro") + a("tempo.html#beat", "tempo. beat")], None),
+        ("Večer, vypnúť", ["–", a("ruby.html#panely", "ruby.") + a("ruby.html#glow", "ruby. glow"), a("tempo.html#pro", "tempo. pro")], None),
+        ("Na cestách", ["–", a("ruby.html#glow", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat-mini", "tempo. beat mini")], None),
+        ("Málo miesta doma", ["–", a("ruby.html#panely", "ruby.") + a("ruby.html#glow", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat", "tempo. beat")], None),
+    ]
+    trs = ""
+    for label, cells, _ in rows:
+        if len(cells) == 2:
+            cells = cells + ["–"]
+        tds = "".join(f"<td>{c}</td>" for c in cells)
+        trs += f'<tr><th scope="row">{label}</th>{tds}</tr>'
+    trs += f'<tr><th scope="row">Fitness centrá, športové kluby, hotely a wellness</th><td colspan="3" class="zone">{a("objednavka.html?produkt=firma", "Zóna na mieru")} Navrhneme ju, dovezieme a nainštalujeme.</td></tr>'
+    body = f'''<section class="compare">
+  <div class="compare-head">
+    <h1 class="h2-xl">Čo je pre mňa?</h1>
+    <p>Začni tým, kedy chceš byť OFF. V riadku nájdeš svoj moment. V stĺpci produkt, ktorý k nemu sedí.</p>
+  </div>
+  <div class="table-wrap">
+    <table class="cmp">
+      <thead><tr>
+        <th scope="col"><span class="label">Kedy</span></th>
+        <th scope="col"><span class="label">Chlad</span><span class="display">frostbox<span class="dot">.</span></span></th>
+        <th scope="col"><span class="label">Svetlo</span><span class="display">ruby<span class="dot">.</span></span></th>
+        <th scope="col"><span class="label">Regenerácia</span><span class="display">tempo<span class="dot">.</span></span></th>
+      </tr></thead>
+      <tbody>{trs}</tbody>
+    </table>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+    <p class="muted" style="margin:0;font-size:14px">Nevieš sa rozhodnúť? Vyskúšaj si to v štúdiu.</p>
+    <a class="btn btn-beige" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a>
+  </div>
+</section>
+{cta_band()}
+'''
+    return page("Čo je pre mňa? Porovnanie produktov | OFF. Lab",
+                "Ráno, po tréningu, večer alebo na cestách. Nájdi produkt OFF. Lab, ktorý sedí k tvojej rutine.",
+                "co-je-pre-mna.html", "", body)
+
+
+# ---------------------------------------------------------------- objednávka
+def order():
+    checks = "".join(f'<label class="check"><input type="checkbox" name="zaujem" value="{v}"><span>{t}</span></label>' for v, t in ORDER_OPTIONS)
+    body = f'''<section class="order">
+  <div class="order-l">
+    <span class="label" style="color:#C9B39E">Objednávka</span>
+    <h1 class="h2-xl">Povedz nám tvoju predstavu<span class="dot">.</span></h1>
+    <p class="lead">Vyplň formulár a ozveme sa čo najskôr. Spolu dohodneme model, termín a doručenie. Nič neplatíš vopred.</p>
+    <form class="form" name="objednavka" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="firma-web" data-order-form data-phone="{SITE["phone"]}" novalidate>
+      <input type="hidden" name="form-name" value="objednavka">
+      <p hidden><label>Nevypĺňaj: <input name="firma-web"></label></p>
+      <fieldset>
+        <legend class="label" style="color:#fff;margin-bottom:12px">Mám záujem o</legend>
+        <div class="checks">{checks}</div>
+      </fieldset>
+      <div class="grid">
+        <label class="field"><span class="label">Meno</span><input type="text" name="meno" autocomplete="name"></label>
+        <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
+        <label class="field"><span class="label">Telefón</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel"></label>
+        <label class="field"><span class="label">Mesto</span><input type="text" name="mesto" autocomplete="address-level2"></label>
+      </div>
+      <label class="field"><span class="label">Poznámka <span class="opt">napríklad model, farba, kam to bude</span></span><textarea name="poznamka" rows="3"></textarea></label>
+      <label class="consent"><input type="checkbox" name="suhlas" value="ano" required><span>Súhlasím so spracovaním údajov na účel odpovede na dopyt. <a href="ochrana-sukromia.html">Ochrana súkromia</a></span></label>
+      <p class="form-error" role="alert" hidden data-form-error></p>
+      <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start">Chcem nezáväznú ponuku</button>
+    </form>
+  </div>
+  <div class="contact-card" id="kontakt">
+    <span class="label" style="color:#5C5C5C">Kontakt</span>
+    <picture class="contact-photo"><source srcset="assets/img/david-daniel-postava.webp" type="image/webp"><img src="assets/img/david-daniel-postava.jpg" width="280" height="419" alt="Dávid Daniel, spoluzakladateľ OFF. Lab, opretý o frostbox" loading="lazy" decoding="async"></picture>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span class="display" style="font-weight:700;font-size:32px;line-height:1.1">{SITE["owner"]}</span>
+      <span style="color:#5C5C5C">Spoluzakladateľ OFF. Lab a OFF. Studio</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;font-size:18px;font-weight:500">
+      {f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else ""}
+      <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>
+    </div>
+    <div class="co">{SITE["company"]}<br>{SITE["address"]}<br>{SITE["ids"]}<br>{SITE["register"]}</div>
+  </div>
+</section>
+'''
+    return page("Objednávka a kontakt | OFF. Lab",
+                "Napíš nám, o čo máš záujem. Ozveme sa, dohodneme model, termín, doručenie a inštaláciu.",
+                "objednavka.html", "", body)
+
+
+def thanks():
+    body = '''<section class="prose" style="padding-bottom:40px">
+  <span class="label" style="color:#C9B39E">Odoslané</span>
+  <h1 class="h2-xl" style="margin-top:20px">Ďakujeme. Ozveme sa<span class="dot">.</span></h1>
+  <p style="font-size:17px">Tvoj dopyt máme. Ozveme sa čo najskôr a dohodneme ďalší postup.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px"><a class="btn btn-white" href="index.html">Späť na úvod</a><a class="btn btn-outline" href="https://www.offstudio.sk">Medzitým do OFF. Studio</a></p>
+</section>
+'''
+    return page("Ďakujeme — OFF. Lab", "Dopyt sme prijali.", "dakujeme.html", "", body, '<meta name="robots" content="noindex">\n')
+
+
+def not_found():
+    body = '''<section class="prose" style="padding-bottom:40px">
+  <span class="label" style="color:#C9B39E">404</span>
+  <h1 class="h2-xl" style="margin-top:20px">Táto stránka je OFF<span class="dot">.</span></h1>
+  <p style="font-size:17px">Nenašli sme ju. Skús začať odznova.</p>
+  <p style="margin-top:32px"><a class="btn btn-white" href="index.html">Na úvod</a></p>
+</section>
+'''
+    return page("Stránka nenájdená — OFF. Lab", "Stránka neexistuje.", "404.html", "", body, '<meta name="robots" content="noindex">\n')
+
+
+def privacy():
+    body = f'''<section class="prose">
+  <p class="note-box">Návrh textu. Pred spustením predaja ho skontroluje právnik.</p>
+  <h1 class="h2-xl">Ochrana súkromia<span class="dot">.</span></h1>
+  <p>Tu vysvetľujeme, ako spracúvame osobné údaje, ktoré nám dáš pri nákupe alebo cez formulár na tomto webe.</p>
+  <h2>Kto údaje spracúva</h2>
+  <p>{SITE["company"]}, {SITE["address"]}, {SITE["ids"]}, {SITE["register"][0].lower() + SITE["register"][1:]}. Kontakt: {SITE["email"]}, {SITE["phone"]}.</p>
+  <h2>Nákup v e-shope</h2>
+  <p>Meno, e-mail, telefón, adresa, prípadne údaje firmy a poznámka k objednávke. Potrebujeme ich na vybavenie objednávky, doručenie, faktúru a reklamácie. Právny základ je plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR) a plnenie zákonných povinností (písm. c). Účtovné doklady uchovávame 10 rokov, ako to vyžaduje zákon o účtovníctve.</p>
+  <p>Pri kúpe darčekového poukazu spracúvame meno, e-mail a telefón kupujúceho a nepovinne meno obdarovaného a venovanie, ktoré vytlačíme na poukaz. Kód poukazu posielame e-mailom cez Brevo. Právny základ a doba uchovávania sú rovnaké ako pri objednávke.</p>
+  <h2>Dopyt cez formulár</h2>
+  <p>Meno, e-mail, telefón, mesto a text poznámky. Používame ich len na odpoveď na tvoj dopyt. Ak sa nedohodneme na kúpe, údaje vymažeme najneskôr do 12 mesiacov.</p>
+  <h2>Kto sa k údajom dostane</h2>
+  <ul>
+    <li>Stripe Payments Europe, Limited (Írsko) – spracúva platby a posiela potvrdenia a faktúry. Údaje o karte vidí len Stripe, my nie.</li>
+    <li>Packeta Slovakia s. r. o. – ak zvolíš doručenie cez Packetu, dostane meno, telefón, e-mail a adresu alebo výdajné miesto.</li>
+    <li>Sendinblue SAS / Brevo (Francúzsko) – posiela e-maily k objednávke (potvrdenie, zmena stavu, odoslanie), kódy darčekových poukazov a potvrdenie o odstúpení od zmluvy.</li>
+    <li>Netlify, Inc. (USA) – prevádzkuje web a ukladá záznamy objednávok, dopytov a odstúpení od zmluvy. Prenos do USA prebieha na základe rámca ochrany osobných údajov EÚ – USA a štandardných zmluvných doložiek.</li>
+  </ul>
+  <p>Údaje nepredávame a nepoužívame na reklamu.</p>
+  <h2>Tvoje práva</h2>
+  <p>Máš právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Napíš nám na {SITE["email"]}. Sťažnosť môžeš podať na Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava.</p>
+  <h2>Cookies a košík</h2>
+  <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
+</section>
+'''
+    return page("Ochrana súkromia — OFF. Lab", "Ako OFF. Lab spracúva osobné údaje pri nákupe, platbe a z kontaktného formulára. Tvoje práva a kontakt.", "ochrana-sukromia.html", "", body)
+
+
+NOINDEX = '<meta name="robots" content="noindex">\n'
+
+
+def cart_page():
+    body = '''<section class="shop-wrap">
+  <div class="label crumbs"><a href="produkty.html">Produkty</a> / Košík</div>
+  <h1 class="h2-xl">Košík<span class="dot">.</span></h1>
+  <div class="cart" data-cart-page>
+    <p class="muted" data-cart-empty hidden>Košík je prázdny. <a href="produkty.html">Pozri si produkty</a>.</p>
+    <ul class="cart-list" data-cart-list></ul>
+    <div class="cart-sum" data-cart-sum hidden>
+      <div class="sum-row"><span>Medzisúčet s DPH</span><b data-cart-subtotal></b></div>
+      <p class="muted" style="margin:0;font-size:14px" data-cart-ship-note></p>
+      <a class="btn btn-white btn-lg" href="pokladna.html">Pokračovať k pokladni</a>
+    </div>
+  </div>
+</section>
+'''
+    return page("Košík | OFF. Lab", "Tvoj košík v OFF. Lab.", "kosik.html", "", body, NOINDEX)
+
+
+def checkout_page():
+    pk = SHOP["packeta_api_key"]
+    packeta_js = '<script src="https://widget.packeta.com/v6/www/js/library.js" defer></script>\n' if pk else ""
+    body = f'''<section class="shop-wrap">
+  <div class="label crumbs"><a href="kosik.html">Košík</a> / Pokladňa</div>
+  <h1 class="h2-xl">Pokladňa<span class="dot">.</span></h1>
+  <p class="form-error" role="alert" data-cancel-msg hidden>Platba nebola dokončená. Objednávka zostala v košíku, môžeš to skúsiť znova.</p>
+  <div class="checkout" data-checkout>
+    <form class="form checkout-form" novalidate data-checkout-form>
+      <fieldset class="co-step">
+        <legend class="label">1. Kontakt</legend>
+        <div class="grid">
+          <label class="field"><span class="label">Meno a priezvisko</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field"><span class="label">Telefón</span><input type="tel" name="phone" autocomplete="tel" required></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">2. Adresa</legend>
+        <div class="grid">
+          <label class="field"><span class="label">Ulica a číslo</span><input name="street" autocomplete="street-address" required></label>
+          <label class="field"><span class="label">Mesto</span><input name="city" autocomplete="address-level2" required></label>
+          <label class="field"><span class="label">PSČ</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+        </div>
+        <p class="size-note" style="margin:0">Doručujeme na Slovensko. Na túto adresu vystavíme faktúru a pri dovoze a inštalácii k tebe prídeme.</p>
+        <label class="consent"><input type="checkbox" data-company-toggle><span>Nakupujem na firmu</span></label>
+        <div class="grid" data-company hidden>
+          <label class="field"><span class="label">Názov firmy</span><input name="company" autocomplete="organization"></label>
+          <label class="field"><span class="label">IČO</span><input name="ico" inputmode="numeric"></label>
+          <label class="field"><span class="label">DIČ</span><input name="dic"></label>
+          <label class="field"><span class="label">IČ DPH <span class="opt">ak si platiteľ</span></span><input name="icdph"></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">3. Doručenie</legend>
+        <div class="radio-list" data-ship-options></div>
+        <div class="packeta-pick" data-packeta hidden>
+          <button class="btn btn-outline" type="button" data-packeta-btn>Vybrať výdajné miesto</button>
+          <p class="muted" style="margin:0;font-size:14px" data-packeta-name>Výdajné miesto zatiaľ nie je vybrané.</p>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">4. Platba</legend>
+        <div class="radio-list">
+          <label class="radio-card"><input type="radio" name="method" value="card" checked><span><b>Kartou, Apple Pay alebo Google Pay</b><small>Zaplatíš na zabezpečenej stránke Stripe. Objednávku vybavíme hneď.</small></span></label>
+          <label class="radio-card"><input type="radio" name="method" value="transfer"><span><b>Bankovým prevodom</b><small>Stripe ti ukáže a pošle e-mailom údaje na platbu. Tovar odošleme po pripísaní platby, zvyčajne do 1 – 2 pracovných dní.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">5. Poznámka</legend>
+        <label class="field"><span class="label">Poznámka <span class="opt">nepovinné, napríklad kam bude vaňa stáť</span></span><textarea name="note" rows="3"></textarea></label>
+      </fieldset>
+      <p class="size-note" style="margin:0">Na tovar máš zákonnú zodpovednosť predávajúceho za vady 2 roky. Od zmluvy môžeš ako spotrebiteľ odstúpiť do 14 dní od prevzatia, okrem výnimiek v obchodných podmienkach (tovar s logom na mieru, hygienicky balený tovar po otvorení).</p>
+      <label class="consent"><input type="checkbox" name="terms" required><span>Súhlasím s <a href="obchodne-podmienky.html">obchodnými podmienkami</a> a beriem na vedomie <a href="ochrana-sukromia.html">ochranu súkromia</a>.</span></label>
+      <p class="form-error" role="alert" data-co-error hidden></p>
+      <p class="size-note" style="margin:0">Máš <a href="poukazy.html">darčekový poukaz</a>? Kód zadáš na ďalšej, platobnej stránke cez „Pridať propagačný kód“.</p>
+      <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start" data-co-submit>Objednať s povinnosťou platby</button>
+      <p class="size-note" style="margin:0">Po kliknutí ťa presmerujeme na platbu cez Stripe. Údaje o karte nevidíme ani neukladáme.</p>
+    </form>
+    <aside class="co-summary" aria-label="Zhrnutie objednávky">
+      <span class="label muted">Tvoja objednávka</span>
+      <ul class="co-items" data-co-items></ul>
+      <div class="sum-row"><span>Doprava</span><b data-co-ship>—</b></div>
+      <div class="sum-row sum-total"><span>Spolu s DPH</span><b data-co-total></b></div>
+      <div class="sum-row muted" style="font-size:13px"><span>z toho DPH {VAT_RATE} %</span><span data-co-vat></span></div>
+      <a class="link" href="kosik.html" style="font-size:14px">Upraviť košík</a>
+    </aside>
+  </div>
+</section>
+<form name="eshop-objednavka" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="objednavka"><input name="meno"><input name="email"><input name="telefon"><input name="adresa"><input name="firma"><input name="polozky"><input name="doprava"><input name="platba"><input name="spolu"><textarea name="poznamka"></textarea>
+</form>
+'''
+    return page("Pokladňa | OFF. Lab", "Dokončenie objednávky v OFF. Lab.", "pokladna.html", "", body, NOINDEX + packeta_js)
+
+
+def order_done():
+    body = '''<section class="prose" style="padding-bottom:40px" data-order-done>
+  <span class="label" style="color:#C9B39E">Objednávka prijatá</span>
+  <h1 class="h2-xl" style="margin-top:20px">Ďakujeme<span class="dot">.</span></h1>
+  <p style="font-size:17px">Číslo objednávky: <b data-order-no>—</b></p>
+  <p>Potvrdenie objednávky ti práve posielame e-mailom spolu s obchodnými podmienkami a formulárom na odstúpenie. Ak platíš prevodom, nájdeš v ňom aj údaje na platbu. Tovar odošleme po pripísaní platby.</p>
+  <p>Pri vaniach a veľkých paneloch ti zavoláme a dohodneme termín dovozu a inštalácie.</p>
+  <p class="size-note">Od zmluvy môžeš odstúpiť do 14 dní od prevzatia tovaru: <a href="odstupenie-od-zmluvy.html">Odstúpiť od zmluvy tu</a>. Obchodné podmienky platné pre túto objednávku: <a href="obchodne-podmienky.html">obchodné podmienky</a>.</p>
+  <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px"><a class="btn btn-white" href="index.html">Späť na úvod</a><a class="btn btn-outline" href="https://www.offstudio.sk">Medzitým do OFF. Studio</a></p>
+</section>
+'''
+    return page("Objednávka prijatá — OFF. Lab", "Objednávku sme prijali.", "dakujeme-objednavka.html", "", body, NOINDEX)
+
+
+
+# ---------------------------------------------------------------- darčekové poukazy
+VOUCHER_AMOUNTS = [50, 100, 200, 500]
+
+
+def voucher_card(amount="100", extra=""):
+    return f'''<div class="voucher-card" {extra}>
+      <div class="vc-top"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"><span class="label">Darčekový poukaz</span></div>
+      <div class="vc-amount"><b data-vc-amount>{amount}</b><span>€</span></div>
+      <div class="vc-for" data-vc-for hidden><span class="label">Pre</span><b data-vc-recipient></b></div>
+      <p class="vc-msg" data-vc-msg hidden></p>
+      <div class="vc-bottom"><span data-vc-code>Kód dostaneš po zaplatení</span><span data-vc-until>Platí 12 mesiacov</span></div>
+    </div>'''
+
+
+def vouchers():
+    chips = "".join(f'<button type="button" class="amt" data-amount="{a}" aria-pressed="{"true" if a == 100 else "false"}">{a} €</button>' for a in VOUCHER_AMOUNTS)
+    body = f'''<section class="v-hero">
+  <div class="v-hero-txt">
+    <span class="label" style="color:#C9B39E">Darčekový poukaz</span>
+    <h1 class="h1">Daruj OFF<span class="dot">.</span></h1>
+    <p>Chlad, svetlo alebo regenerácia. Ty vyberieš hodnotu, obdarovaný si vyberie produkt. Kód dostaneš hneď po zaplatení aj e-mailom, s poukazom na tlač.</p>
+    <a class="btn btn-white btn-lg" href="#kupit" style="align-self:flex-start">Vybrať hodnotu</a>
+  </div>
+  <div class="v-hero-vis">{voucher_card("100", "data-vc")}</div>
+</section>
+
+<section class="v-buy" id="kupit">
+  <form class="form v-form" novalidate data-voucher-form>
+    <p class="form-error" role="alert" data-voucher-cancel hidden>Platba nebola dokončená. Môžeš to skúsiť znova.</p>
+    <fieldset class="co-step">
+      <legend class="label">1. Hodnota poukazu</legend>
+      <div class="amts" role="group" aria-label="Hodnota poukazu">{chips}<button type="button" class="amt" data-amount="custom" aria-pressed="false">Iná suma</button></div>
+      <label class="field" data-custom hidden><span class="label">Suma v celých eurách <span class="opt">od 20 do 5 000 €</span></span><input name="custom" type="number" inputmode="numeric" min="20" max="5000" step="1" placeholder="napríklad 300"></label>
+    </fieldset>
+    <fieldset class="co-step">
+      <legend class="label">2. Tvoje údaje</legend>
+      <div class="grid">
+        <label class="field"><span class="label">Meno a priezvisko</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span class="label">E-mail <span class="opt">sem príde kód</span></span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="field"><span class="label">Telefón</span><input type="tel" name="phone" autocomplete="tel" required></label>
+      </div>
+    </fieldset>
+    <fieldset class="co-step">
+      <legend class="label">3. Pre koho <span class="opt">nepovinné, objaví sa na poukaze</span></legend>
+      <div class="grid">
+        <label class="field"><span class="label">Meno obdarovaného</span><input name="recipient" maxlength="60" data-vc-input="recipient"></label>
+        <label class="field v-wide"><span class="label">Venovanie <span class="opt">max. 200 znakov</span></span><textarea name="message" rows="2" maxlength="200" data-vc-input="message"></textarea></label>
+      </div>
+    </fieldset>
+    <label class="consent"><input type="checkbox" name="consent" required><span>Súhlasím s <a href="obchodne-podmienky.html#poukazy">obchodnými podmienkami</a> vrátane podmienok poukazov a beriem na vedomie <a href="ochrana-sukromia.html">spracovanie osobných údajov</a>.</span></label>
+    <p class="form-error" role="alert" data-voucher-error hidden></p>
+    <div class="v-pay">
+      <button class="btn btn-white btn-lg" type="submit" data-voucher-submit>Zaplatiť <span data-pay-amount>100</span> €</button>
+      <span class="size-note">Kartou, Apple Pay alebo Google Pay. Platbu bezpečne spracuje Stripe.</span>
+    </div>
+  </form>
+  <aside class="v-side" aria-label="Náhľad poukazu">{voucher_card("100", "data-vc")}<p class="size-note">Takto bude vyzerať poukaz na tlač. Kód doplníme po zaplatení.</p></aside>
+</section>
+
+<section class="steps v-steps">
+  <h2 class="h2-xl">Ako to funguje<span class="dot">.</span></h2>
+  <div class="steps-grid">
+    <div class="step"><span class="no">1</span><h3>Vyberieš hodnotu</h3><p>Od 20 do 5 000 €. Pridáš meno obdarovaného a venovanie, ak chceš.</p></div>
+    <div class="step"><span class="no">2</span><h3>Zaplatíš kartou</h3><p>Kód sa ti ukáže hneď po platbe a príde aj e-mailom s poukazom na tlač. Odovzdáš ho osobne alebo prepošleš.</p></div>
+    <div class="step"><span class="no">3</span><h3>Obdarovaný si vyberie</h3><p>Vloží produkty do košíka a na platobnej stránke klikne na „Pridať propagačný kód“. Tam zadá kód.</p></div>
+  </div>
+</section>
+
+<section class="prose v-know">
+  <h2 class="h2">Čo by si mal vedieť<span class="dot">.</span></h2>
+  <ul>
+    <li>Poukaz platí 12 mesiacov od kúpy. Dátum je na poukaze.</li>
+    <li>Je jednorazový a uplatní sa pri jednom nákupe na offlab.sk.</li>
+    <li>Ak je nákup drahší, rozdiel doplatíš kartou alebo prevodom. Ak je lacnejší, zvyšok prepadá.</li>
+    <li>Použiť ho môže ktokoľvek, kto má kód. Nedá sa vymeniť za hotovosť.</li>
+    <li>Nepoužitý poukaz môžeš vrátiť do 14 dní od kúpy a vrátime ti peniaze.</li>
+    <li>Platia <a href="obchodne-podmienky.html#poukazy">obchodné podmienky</a>. S otázkami <a href="objednavka.html#kontakt">nám napíš</a>.</li>
+  </ul>
+</section>
+<form name="poukaz" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="objednavka"><input name="hodnota"><input name="meno"><input name="email"><input name="telefon"><input name="pre"><textarea name="venovanie"></textarea></form>
+{cta_band()}
+'''
+    return page("Darčekový poukaz | OFF. Lab", "Daruj OFF. Darčekový poukaz na ochladzovacie vane, červené svetlo a regeneráciu. Hodnotu vyberieš ty, kód príde hneď e-mailom.", "poukazy.html", "poukazy", body)
+
+
+def voucher_done():
+    body = f'''<section class="v-hero" data-voucher-done>
+  <div class="v-hero-txt">
+    <span class="label" style="color:#C9B39E">Darčekový poukaz</span>
+    <h1 class="h2-xl">Ďakujeme<span class="dot">.</span></h1>
+    <p data-vd-state>Overujeme platbu…</p>
+    <div class="v-code" data-vd-code-box hidden><span class="label">Kód poukazu</span><b data-vd-code></b><button type="button" class="btn btn-outline" data-vd-copy>Kopírovať kód</button></div>
+    <p class="size-note" data-vd-note hidden>Kód sme poslali aj na tvoj e-mail spolu s poukazom na tlač. Ak e-mail neprišiel, pozri spam alebo nám zavolaj na <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>.</p>
+    <p style="display:flex;flex-wrap:wrap;gap:10px;margin:0"><a class="btn btn-white" href="poukaz.html" data-vd-print hidden>Otvoriť poukaz na tlač</a><a class="btn btn-outline" href="index.html">Späť na úvod</a></p>
+  </div>
+  <div class="v-hero-vis">{voucher_card("—", "data-vc")}</div>
+</section>
+'''
+    return page("Poukaz zaplatený — OFF. Lab", "Darčekový poukaz OFF. Lab.", "dakujeme-poukaz.html", "", body, NOINDEX)
+
+
+def voucher_print():
+    body = f'''<section class="v-print" data-voucher-print>
+  {voucher_card("—", "data-vc")}
+  <div class="v-print-how">
+    <h2 class="h2">Ako poukaz použiť<span class="dot">.</span></h2>
+    <p>Na offlab.sk vlož produkty do košíka a prejdi do pokladne. Na platobnej stránke klikni na „Pridať propagačný kód“ a zadaj kód z poukazu. Poukaz je jednorazový, ak je nákup lacnejší, zvyšok prepadá.</p>
+    <p class="size-note">{SITE["company"]} · {SITE["phone"]} · offlab.sk</p>
+    <p class="no-print"><button type="button" class="btn btn-white" data-print>Vytlačiť</button></p>
+  </div>
+</section>
+'''
+    return page("Darčekový poukaz OFF. Lab", "Darčekový poukaz OFF. Lab na tlač.", "poukaz.html", "", body, NOINDEX)
+
+
+def admin_page():
+    return f'''<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Objednávky — OFF. Lab</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="stylesheet" href="assets/css/style.css?v={_v("css/style.css")}">
+<link rel="stylesheet" href="assets/css/admin.css?v={_v("css/admin.css")}">
+</head>
+<body class="adm">
+<div id="adm"></div>
+<script src="assets/js/admin.js?v={_v("js/admin.js")}"></script>
+</body>
+</html>
+'''
+
+
+def _legal(title, path, desc, inner, note=True):
+    nb = '<p class="note-box">Návrh na kontrolu advokátom.</p>' if note else ''
+    body = f'''<section class="prose legal">
+  {nb}
+  <h1 class="h2-xl">{title}<span class="dot">.</span></h1>
+{inner}
+</section>
+'''
+    return page(f"{title} — OFF. Lab", desc, path, "", body)
+
+
+def seller_line():
+    return f'{SITE["company"]}, {SITE["address"]}, {SITE["ids"]}, {SITE["register"][0].lower() + SITE["register"][1:]}'
+
+
+def terms():
+    return _legal("Obchodné podmienky", "obchodne-podmienky.html", "Obchodné podmienky e-shopu OFF. Lab: objednávka, ceny, platba, doprava, záruka 2 roky a odstúpenie do 14 dní.", terms_html())
+
+
+def complaints():
+    return _legal("Reklamačný poriadok", "reklamacny-poriadok.html", "Ako reklamovať tovar z OFF. Lab: lehoty, postup, kontakt a vybavenie reklamácie do 30 dní.", complaints_html())
+
+
+def withdrawal():
+    return _legal("Odstúpenie od zmluvy", "odstupenie-od-zmluvy.html", "Odstúpiť od zmluvy online, poučenie a vzorový formulár OFF. Lab.", withdrawal_html(), note=False)
+
+
+NETLIFY_TOML = """[build]
+  command = "python3 src/build.py"
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/admin.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+"""
+
+
+
+def about():
+    team = [
+        ("Dávid Daniel", "Spoluzakladateľ", "Bývalý profesionálny futbalista. Vie, aký rozdiel robí regenerácia medzi dvoma zápasmi v týždni."),
+        ("Dávid Donoval", "Spoluzakladateľ", "Pochádza z futbalového prostredia. Stará sa o to, aby štúdiá a vybavenie fungovali pre športovcov aj pre ľudí, ktorí s chladom len začínajú."),
+        ("Michal Daniel", "Spoluzakladateľ", "Tiež z futbalu. Rieši, aby sa produkt z e-shopu dostal domov, do gymu či klubu a fungoval tam roky."),
+    ]
+    cards = "".join(f'<div class="team-card"><span class="label muted">{r}</span><h3>{n}</h3><p>{d}</p></div>' for n, r, d in team)
+    body = f"""<section class="about-hero">
+  <div class="about-text">
+    <span class="label muted">O nás</span>
+    <h1 class="h2-xl">Najprv štúdio. Potom domov<span class="dot">.</span></h1>
+    <p>Na Slovensku sme rozbehli sieť štúdií kontrastnej terapie OFF. Ľudia k nám chodili na chlad, teplo a svetlo a čoraz častejšie sa pýtali, či sa to dá mať aj doma. Chceli to robiť pravidelne, nie len keď sa im podarí prísť.</p>
+    <p>Tak vznikol OFF. Lab. Od roku 2023 predávame to isté vybavenie, ktoré používame v štúdiách každý deň: ochladzovacie vane frostbox., red light panely ruby. a regeneráciu tempo. Nič, čo by sme sami neskúsili na sebe a na klientoch.</p>
+  </div>
+  <div class="about-photo"><picture class="photo"><source type="image/webp" srcset="assets/img/studio-900.webp 900w, assets/img/studio-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 45vw"><img src="assets/img/studio-1600.jpg" srcset="assets/img/studio-900.jpg 900w, assets/img/studio-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 45vw" alt="Interiér OFF. Studio" width="1600" height="1067" fetchpriority="high" decoding="async"></picture></div>
+</section>
+<section class="about-block">
+  <span class="label muted">Kto za tým stojí</span>
+  <h2 class="h2-xl">Športovci, nie predajcovia<span class="dot">.</span></h2>
+  <p class="muted" style="max-width:640px">Všetci traja sme vyrástli vo futbale. Regenerácia pre nás nebola wellness trend, ale súčasť práce. Dnes sa štúdiám aj OFF. Lab venujeme všetci aktívne a rovnaký prístup dávame do všetkého, čo predávame.</p>
+  <div class="team-grid">{cards}</div>
+</section>
+<section class="about-block">
+  <span class="label muted">Ako pracujeme</span>
+  <div class="about-points">
+    <div><h3>Overené v štúdiu</h3><p>Každý produkt najprv beží v OFF. Studio pod dennou záťažou. Až potom ho ponúkneme domov.</p></div>
+    <div><h3>Vyskúšaj pred kúpou</h3><p>Vaňu aj red light si môžeš vyskúšať v štúdiu. Poradíme ti s modelom, veľkosťou aj miestom.</p></div>
+    <div><h3>Pre domov aj kluby</h3><p>Naše vybavenie používajú domácnosti, fitness centrá, kluby aj slovenská futbalová a hokejová reprezentácia. <a href="realizacie.html">Pozri realizácie</a>.</p></div>
+    <div><h3>Vysvetľujeme podľa štúdií</h3><p>Na <a href="blog.html">blogu</a> píšeme, čo hovorí výskum a čo vidíme v praxi. Bez sľubov, ktoré veda nepodporuje.</p></div>
+  </div>
+</section>
+<section class="about-block about-company">
+  <span class="label muted">Firma</span>
+  <p>{SITE["company"]}<br>{SITE["address"]}<br>{SITE["ids"]}<br>{SITE["register"]}</p>
+  <p><a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a> · <a href="mailto:{SITE["email"]}">{SITE["email"]}</a> · <a href="{SITE["instagram"]}">Instagram @off.labsk</a></p>
+</section>
+{cta_band()}
+"""
+    base = SITE["url"].rstrip("/")
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "url": base + "/o-nas", "name": "O nás | OFF. Lab", "inLanguage": "sk-SK",
+          "about": {"@id": base + "/#org"}, "dateCreated": "2023",
+          "mentions": [{"@type": "Person", "name": n, "jobTitle": r, "worksFor": {"@id": base + "/#org"}} for n, r, _ in team]}
+    return page("O nás: kto stojí za OFF. Lab | OFF. Lab",
+                "OFF. Lab vznikol v roku 2023 zo siete štúdií kontrastnej terapie OFF. Za značkou stoja bývalí futbalisti Dávid Daniel, Dávid Donoval a Michal Daniel.",
+                "o-nas.html", "", body, '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n")
+
+
+def extras():
+    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    base = SITE["url"].rstrip("/")
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    today = __import__("datetime").date.today().isoformat()
+    for u in urls:
+        sm += f"  <url><loc>{base}/{clean_path(u)}</loc><lastmod>{today}</lastmod></url>\n"
+    sm += "</urlset>\n"
+    write("sitemap.xml", sm)
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /kosik\nDisallow: /pokladna\nSitemap: {base}/sitemap.xml\n")
+    write("_redirects", "/katalog  /produkty.html  301\n/katalog/*  /produkty.html  301\n/ruby-rl-pro-200.html  /ruby.html  301\n")
+    if os.path.exists(os.path.join(OUT, "netlify.toml")):
+        os.remove(os.path.join(OUT, "netlify.toml"))
+    with open(os.path.join(ROOT, "netlify.toml"), "w", encoding="utf-8") as f:
+        f.write(NETLIFY_TOML)
+
+POSTS = load_posts()
+
+if __name__ == "__main__":
+    print("Zostavujem web do public/")
+    shop_data()
+    write("index.html", home())
+    write("produkty.html", catalog())
+    write("frostbox.html", frostbox())
+    write("ruby.html", ruby())
+    for it in RUBY_ITEMS:
+        write(it["slug"], ruby_item(it))
+    write("tempo.html", tempo())
+    write("co-je-pre-mna.html", compare())
+    write("objednavka.html", order())
+    write("dakujeme.html", thanks())
+    write("404.html", not_found())
+    write("ochrana-sukromia.html", privacy())
+    write("kosik.html", cart_page())
+    write("pokladna.html", checkout_page())
+    write("dakujeme-objednavka.html", order_done())
+    write("poukazy.html", vouchers())
+    write("realizacie.html", realizacie())
+    write("o-nas.html", about())
+    write("blog.html", blog_index(POSTS, page))
+    for p in POSTS:
+        write(p["file"], blog_post(p, POSTS, page, photo))
+    write("dakujeme-poukaz.html", voucher_done())
+    write("poukaz.html", voucher_print())
+    write("admin.html", admin_page())
+    write("obchodne-podmienky.html", terms())
+    write("reklamacny-poriadok.html", complaints())
+    write("odstupenie-od-zmluvy.html", withdrawal())
+    extras()
+    print("Hotovo.")

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokladňa | OFF. Lab</title>
+<meta name="description" content="Dokončenie objednávky v OFF. Lab.">
+<link rel="canonical" href="https://offlab.sk/pokladna">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pokladňa | OFF. Lab">
+<meta property="og:description" content="Dokončenie objednávky v OFF. Lab.">
+<meta property="og:url" content="https://offlab.sk/pokladna">
+<meta property="og:image" content="https://offlab.sk/assets/img/og-image.png">
+<meta property="og:locale" content="sk_SK">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+<link rel="preload" href="assets/fonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=721e5910">
+<meta name="robots" content="noindex">
+<script src="https://widget.packeta.com/v6/www/js/library.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#obsah">Preskočiť na obsah</a>
+<aside class="announce label" id="oznam" aria-label="Oznam" data-announce>
+  <div class="announce-text"><span>Najprv si to vyskúšaj v <a href="https://www.offstudio.sk">OFF. Studio</a></span><span aria-hidden="true">•</span><span>Banská Bystrica</span><span aria-hidden="true">•</span><span>Bratislava čoskoro</span></div>
+  <button class="announce-close" type="button" aria-label="Zavrieť oznam" data-announce-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</aside>
+<header class="site-header" data-header>
+  <div class="header-in">
+    <nav class="nav-main" aria-label="Hlavné menu">
+      <a class="nav-home" href="/">Domov</a>
+      <span class="nav-dd" data-mega-wrap="frostbox"><a href="frostbox">Chlad</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Chlad" data-mega="frostbox"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>
+      <span class="nav-dd" data-mega-wrap="ruby"><a href="ruby">Svetlo</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Svetlo" data-mega="ruby"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>
+      <span class="nav-dd" data-mega-wrap="tempo"><a href="tempo">Regenerácia</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Regenerácia" data-mega="tempo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></span>
+      <a href="realizacie">Realizácie</a>
+      <a href="poukazy">Darčekové poukazy</a>
+    </nav>
+    <a class="logo" href="/" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"></a>
+    <div class="header-right">
+      <a class="btn btn-white cart-btn" href="kosik" aria-label="Košík, položiek: 0" data-cart-link>Košík <span class="cart-count" data-cart-count>0</span></a>
+      <a class="link" href="objednavka#kontakt">Kontakt</a>
+      <button class="burger" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobilne-menu" data-burger><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+  <div class="mega" id="mega" hidden data-mega-panel>
+    <div class="mega-side">
+      <div class="mega-lines">
+        <a href="frostbox" data-mega-line="frostbox">frostbox.<small>Chlad</small></a>
+        <a href="ruby" data-mega-line="ruby">ruby.<small>Svetlo</small></a>
+        <a href="tempo" data-mega-line="tempo">tempo.<small>Regenerácia</small></a>
+      </div>
+      <div class="mega-links">
+        <a href="produkty">Všetky produkty</a>
+        <a href="co-je-pre-mna">Čo je pre mňa?</a>
+        <a href="realizacie">Realizácie</a>
+        <a href="poukazy">Darčekové poukazy</a>
+        <a href="/#firmy">Pre firmy</a>
+      </div>
+    </div>
+    <div class="mega-cards">
+      <a class="mega-card" href="frostbox">
+        <svg class="art" viewBox="0 0 300 300" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="30" y="90" width="190" height="130" rx="26"/><rect x="46" y="106" width="158" height="98" rx="14"/><path d="M66 140h44M130 140h54M80 164h30M126 164h44"/><rect x="232" y="130" width="46" height="90" rx="6"/><path d="M242 148h26M242 160h26M242 172h26M220 190h12"/></svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:10px"><span class="name">frostbox<span class="dot">.</span></span><span class="models"><span>frostbox.</span><span>frostbox. pro</span><span>frostbox. steel</span><span>frostbox. steel pro</span></span></div>
+        <span class="round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="mega-card" href="ruby">
+        <svg class="art" viewBox="0 0 300 300" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="92" y="24" width="116" height="252" rx="8"/><path d="M116 50v210M139 50v210M162 50v210M185 50v210" stroke-width="9" stroke-dasharray="0 23"/></svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:10px"><span class="name">ruby<span class="dot">.</span></span><span class="models"><span>ruby. panely</span><span>ruby. glow</span></span></div>
+        <span class="round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="mega-card" href="tempo">
+        <svg class="art" viewBox="0 0 300 300" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M108 70V58a16 16 0 0 1 16-16h52a16 16 0 0 1 16 16v30"/><rect x="70" y="66" width="72" height="200" rx="26" fill="#F5F1ED"/><path d="M70 126h72M70 176h72M70 226h72"/><rect x="158" y="84" width="72" height="200" rx="26" fill="#F5F1ED"/><path d="M158 144h72M158 194h72M158 244h72"/></svg>
+        <div style="position:relative;display:flex;flex-direction:column;gap:10px"><span class="name">tempo<span class="dot">.</span></span><span class="models"><span>tempo. pro</span><span>tempo. air</span><span>tempo. beat</span></span></div>
+        <span class="round"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobilne-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-mobile>
+  <div class="mobile-top">
+    <a class="logo" href="/" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205" style="height:28px;width:auto"></a>
+    <button class="burger" style="display:inline-flex" type="button" aria-label="Zavrieť menu" data-mobile-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="mobile-body">
+    <nav class="lines" aria-label="Produktové rady">
+      <a href="/"><span class="n">Domov</span></a>
+      <a href="frostbox"><span class="n">frostbox<span class="dot">.</span></span><span class="label muted">Chlad</span></a>
+      <a href="ruby"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Svetlo</span></a>
+      <a href="tempo"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Regenerácia</span></a>
+      <a href="realizacie"><span class="n">Realizácie</span><span class="label muted">Kde nás nájdeš</span></a>
+      <a href="poukazy"><span class="n">Poukazy</span><span class="label muted">Darček</span></a>
+    </nav>
+    <div class="small-links">
+      <a href="produkty">Všetky produkty</a>
+      <a href="co-je-pre-mna">Čo je pre mňa?</a>
+      <a href="poukazy">Darčekové poukazy</a>
+      <a href="/#firmy">Pre firmy</a>
+      <a href="objednavka#kontakt">Kontakt</a>
+    </div>
+    <a class="btn btn-white btn-lg btn-block" href="kosik" data-cart-link>Košík <span class="cart-count" data-cart-count>0</span></a>
+  </div>
+</div>
+<main id="obsah">
+<section class="shop-wrap">
+  <div class="label crumbs"><a href="kosik">Košík</a> / Pokladňa</div>
+  <h1 class="h2-xl">Pokladňa<span class="dot">.</span></h1>
+  <p class="form-error" role="alert" data-cancel-msg hidden>Platba nebola dokončená. Objednávka zostala v košíku, môžeš to skúsiť znova.</p>
+  <div class="checkout" data-checkout>
+    <form class="form checkout-form" novalidate data-checkout-form>
+      <fieldset class="co-step">
+        <legend class="label">1. Kontakt</legend>
+        <div class="grid">
+          <label class="field"><span class="label">Meno a priezvisko</span><input name="name" autocomplete="name" required></label>
+          <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field"><span class="label">Telefón</span><input type="tel" name="phone" autocomplete="tel" required></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">2. Adresa</legend>
+        <div class="grid">
+          <label class="field"><span class="label">Ulica a číslo</span><input name="street" autocomplete="street-address" required></label>
+          <label class="field"><span class="label">Mesto</span><input name="city" autocomplete="address-level2" required></label>
+          <label class="field"><span class="label">PSČ</span><input name="zip" autocomplete="postal-code" inputmode="numeric" required></label>
+        </div>
+        <p class="size-note" style="margin:0">Doručujeme na Slovensko. Na túto adresu vystavíme faktúru a pri dovoze a inštalácii k tebe prídeme.</p>
+        <label class="consent"><input type="checkbox" data-company-toggle><span>Nakupujem na firmu</span></label>
+        <div class="grid" data-company hidden>
+          <label class="field"><span class="label">Názov firmy</span><input name="company" autocomplete="organization"></label>
+          <label class="field"><span class="label">IČO</span><input name="ico" inputmode="numeric"></label>
+          <label class="field"><span class="label">DIČ</span><input name="dic"></label>
+          <label class="field"><span class="label">IČ DPH <span class="opt">ak si platiteľ</span></span><input name="icdph"></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">3. Doručenie</legend>
+        <div class="radio-list" data-ship-options></div>
+        <div class="packeta-pick" data-packeta hidden>
+          <button class="btn btn-outline" type="button" data-packeta-btn>Vybrať výdajné miesto</button>
+          <p class="muted" style="margin:0;font-size:14px" data-packeta-name>Výdajné miesto zatiaľ nie je vybrané.</p>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">4. Platba</legend>
+        <div class="radio-list">
+          <label class="radio-card"><input type="radio" name="method" value="card" checked><span><b>Kartou, Apple Pay alebo Google Pay</b><small>Zaplatíš na zabezpečenej stránke Stripe. Objednávku vybavíme hneď.</small></span></label>
+          <label class="radio-card"><input type="radio" name="method" value="transfer"><span><b>Bankovým prevodom</b><small>Stripe ti ukáže a pošle e-mailom údaje na platbu. Tovar odošleme po pripísaní platby, zvyčajne do 1 – 2 pracovných dní.</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="co-step">
+        <legend class="label">5. Poznámka</legend>
+        <label class="field"><span class="label">Poznámka <span class="opt">nepovinné, napríklad kam bude vaňa stáť</span></span><textarea name="note" rows="3"></textarea></label>
+      </fieldset>
+      <p class="size-note" style="margin:0">Na tovar máš zákonnú zodpovednosť predávajúceho za vady 2 roky. Od zmluvy môžeš ako spotrebiteľ odstúpiť do 14 dní od prevzatia, okrem výnimiek v obchodných podmienkach (tovar s logom na mieru, hygienicky balený tovar po otvorení).</p>
+      <label class="consent"><input type="checkbox" name="terms" required><span>Súhlasím s <a href="obchodne-podmienky">obchodnými podmienkami</a> a beriem na vedomie <a href="ochrana-sukromia">ochranu súkromia</a>.</span></label>
+      <p class="form-error" role="alert" data-co-error hidden></p>
+      <p class="size-note" style="margin:0">Máš <a href="poukazy">darčekový poukaz</a>? Kód zadáš na ďalšej, platobnej stránke cez „Pridať propagačný kód“.</p>
+      <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start" data-co-submit>Objednať s povinnosťou platby</button>
+      <p class="size-note" style="margin:0">Po kliknutí ťa presmerujeme na platbu cez Stripe. Údaje o karte nevidíme ani neukladáme.</p>
+    </form>
+    <aside class="co-summary" aria-label="Zhrnutie objednávky">
+      <span class="label muted">Tvoja objednávka</span>
+      <ul class="co-items" data-co-items></ul>
+      <div class="sum-row"><span>Doprava</span><b data-co-ship>—</b></div>
+      <div class="sum-row sum-total"><span>Spolu s DPH</span><b data-co-total></b></div>
+      <div class="sum-row muted" style="font-size:13px"><span>z toho DPH 23 %</span><span data-co-vat></span></div>
+      <a class="link" href="kosik" style="font-size:14px">Upraviť košík</a>
+    </aside>
+  </div>
+</section>
+<form name="eshop-objednavka" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="objednavka"><input name="meno"><input name="email"><input name="telefon"><input name="adresa"><input name="firma"><input name="polozky"><input name="doprava"><input name="platba"><input name="spolu"><textarea name="poznamka"></textarea>
+</form>
+</main>
+<footer class="site-footer">
+  <div class="footer-big" aria-hidden="true">Buď OFF<span class="dot">.</span></div>
+  <div class="footer-grid">
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <span class="label muted">Jedna značka. Tri časti.</span>
+      <div class="footer-logos">
+        <a href="/" aria-label="OFF. Lab"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205" style="height:26px;width:auto"></a>
+        <a href="https://www.offstudio.sk" aria-label="OFF. Studio"><img src="assets/img/logo-offstudio.png" alt="OFF. Studio" width="920" height="205" style="height:26px;width:auto"></a>
+        <a href="https://www.offstudio.sk" aria-label="Recovery Room by OFF."><img src="assets/img/logo-recoveryroom.png" alt="Recovery Room by OFF." width="1245" height="353" style="height:42px;width:auto"></a>
+      </div>
+      <p class="muted" style="margin:0;font-size:14px;line-height:1.7">OFF contrast studio Bratislava s. r. o.<br>Sládkovičova 14016/27A, 974 05 Banská Bystrica<br>IČO 57762155 · DIČ 2123020306 · IČ DPH SK2123020306<br><span style="font-size:12px">Zapísaná v Obchodnom registri Okresného súdu Banská Bystrica, oddiel Sro, vložka č. 56811/S</span></p>
+    </div>
+    <div class="footer-cols">
+      <div><span class="label">Produkty</span><a href="frostbox">frostbox.</a><a href="ruby">ruby.</a><a href="tempo">tempo.</a><a href="co-je-pre-mna">Čo je pre mňa?</a><a href="realizacie">Realizácie</a><a href="poukazy">Darčekové poukazy</a></div>
+      <div><span class="label">OFF.</span><a href="https://www.offstudio.sk">OFF. Studio Banská Bystrica</a><a href="https://www.offstudio.sk">OFF. Contrast Studio Bratislava</a><a href="https://www.offstudio.sk">Recovery Room by OFF.</a><a href="/#firmy">Pre firmy</a><a href="o-nas">O nás</a><a href="blog">Blog</a></div>
+      <div><span class="label">Kontakt</span><a href="objednavka">Napísať dopyt</a><a href="tel:+421917358970">+421 917 358 970</a><a href="mailto:info@offstudio.sk">info@offstudio.sk</a><a href="https://www.instagram.com/off.labsk/">Instagram</a></div>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© 2026 OFF. Lab</span>
+    <span>Produkty nie sú zdravotnícke pomôcky</span>
+    <a href="obchodne-podmienky">Obchodné podmienky</a>
+    <a href="reklamacny-poriadok">Reklamácie</a>
+    <a href="odstupenie-od-zmluvy#online">Odstúpiť od zmluvy tu</a>
+    <a href="ochrana-sukromia">Ochrana súkromia</a>
+  </div>
+</footer>
+<script src="assets/js/shop-data.js?v=19561091" defer></script>
+<script src="assets/js/main.js?v=ffd58ab4" defer></script>
+</body>
+</html>
