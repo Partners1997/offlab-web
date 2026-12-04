@@ -760,7 +760,6 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .spec-table th{color:#8A8A8A;font-weight:500;width:42%;padding-right:16px}
 .spec-table td{color:#F2F2F2}
 @media (max-width:900px){.panel-more{grid-template-columns:1fr;gap:32px;padding:48px var(--pad)}}
-/* pozadie slidu = tá istá fotka rozmazaná na celú plochu, takže okraj fotky nie je vidieť */
+/* produkt vystrihnutý z pozadia, slide má jednu jednotnú farbu */
 .hero-slide.hero-fit{overflow:hidden;background:#8a5a40}
-.hero-slide.hero-fit::before{content:"";position:absolute;inset:-60px;background:var(--bg) center/cover no-repeat;filter:blur(50px) brightness(.97);transform:scale(1.15)}
-.hero-slide.hero-fit picture.photo{z-index:0}
+.hero-slide.hero-fit picture.photo img{-webkit-mask-image:none;mask-image:none;object-fit:contain;filter:drop-shadow(0 24px 28px rgba(40,20,10,.35))}
