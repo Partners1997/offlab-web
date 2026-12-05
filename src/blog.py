@@ -94,7 +94,7 @@ def blog_index(posts, page):
     cards = "\n".join(_card(p) for p in posts)
     body = f'''<section class="blog-head">
   <span class="label muted">Blog OFF. Lab</span>
-  <h1 class="h2-xl">Chlad, svetlo, regenerácia<span class="dot">.</span></h1>
+  <h1 class="h2-xl">Chlad, svetlo, tlak<span class="dot">.</span></h1>
   <p class="muted">Návody a vysvetlenia podľa štúdií a toho, čo každý deň vidíme v štúdiách OFF.</p>
 </section>
 <section class="post-list">
