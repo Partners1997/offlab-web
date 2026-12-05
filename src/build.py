@@ -327,11 +327,8 @@ def realizacie():
   <div class="ref-hero-txt">
     <span class="label" style="color:var(--beige-light)">Realizácie</span>
     <h1 class="h1">Kde nás už nájdeš<span class="dot">.</span></h1>
-    <p>Reprezentácie, kluby, fitká, štúdiá aj domáce wellness. Miesta, kde naše vane a svetlá fungujú každý deň.</p>
-  </div>
-  <div class="ref-stats">
-    <div><b>2</b><span>národné reprezentácie, futbal a hokej</span></div>
-    <div><b>NHL</b><span>Dalibor Dvorský, St. Louis Blues</span></div>
+    <p>Reprezentácie, kluby, fitká, štúdiá aj domáce wellness. Miesta, kde naše vybavenie funguje každý deň.</p>
+    <p class="ref-who">Naše vane, red light panely aj kompresné nohavice používajú <b>slovenská futbalová a hokejová reprezentácia</b> aj <b>hráči NHL</b>, napríklad <b>Dalibor Dvorský</b> zo St. Louis Blues.</p>
   </div>
 </section>
 

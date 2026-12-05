@@ -787,3 +787,4 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ig-head span{font-size:13px;color:var(--muted,#8a8a8a)}
 .ig-body p{margin:0;font-size:17px;line-height:1.45}
 .ig-link{font-size:14px;color:var(--beige,#c9a27e)}
+.ref-who{margin-top:16px;color:var(--white,#fff)}.ref-who b{font-weight:600}
