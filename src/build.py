@@ -22,6 +22,16 @@ def photo(name, alt, sizes="(max-width: 760px) 100vw, 50vw", cls="photo", eager=
             f'{" fetchpriority=\"high\"" if priority else ""}{"" if eager else " loading=\"lazy\""} decoding="async"></picture>')
 
 
+def gallery_tiles(items, n=4):
+    """Dlaždice pod hlavnou fotkou produktu, doplnené prázdnymi do párneho počtu (min. n)."""
+    out = ""
+    for name, alt in items:
+        out += (f'<a class="ph g" href="assets/img/{name}-1200.jpg" data-lightbox aria-label="Zväčšiť: {alt}">'
+                f'<picture><source type="image/webp" srcset="assets/img/{name}-700.webp"><img src="assets/img/{name}-700.jpg" alt="{alt}" width="700" height="933" loading="lazy" decoding="async"></picture></a>')
+    pad = max(n, len(items) + len(items) % 2) - len(items)
+    return out + '<div class="ph" aria-hidden="true"></div>' * pad
+
+
 def eur(cents):
     s = f"{cents / 100:,.2f}".replace(",", " ").replace(".", ",")
     return (s[:-3] if s.endswith(",00") else s) + " €"
@@ -450,6 +460,8 @@ def frostbox():
         d = dict(m)
         d["nameHtml"] = dot(m["name"].split(" ")[0]) + ("" if " " not in m["name"] else " " + m["name"].split(" ", 1)[1])
         d["artSvg"] = photo(m["photo"], m["name"] + " ochladzovacia vaňa", cls="photo", eager=True, priority=True) if m.get("photo") else art(m["art"])
+        d["galleryHtml"] = gallery_tiles(m.get("gallery", []))
+        d.pop("gallery", None)
         models_js.append(d)
     m0 = FROSTBOX_MODELS[0]
     model_btns = ""
@@ -461,10 +473,7 @@ def frostbox():
     <div class="pdp-main{' has-photo' if m0.get('photo') else ''}">
       <div data-m-art style="width:54%">{models_js[0]["artSvg"]}</div>
     </div>
-    <div class="ph" aria-hidden="true"></div>
-    <div class="ph" aria-hidden="true"></div>
-    <div class="ph" aria-hidden="true"></div>
-    <div class="ph" aria-hidden="true"></div>
+    <div class="pdp-thumbs" data-m-gallery>{models_js[0]["galleryHtml"]}</div>
   </div>
 
   <div class="pdp-info">

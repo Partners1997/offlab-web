@@ -178,6 +178,8 @@
       if (cf) cf.hidden = !m.colors;
       var artBox = document.querySelector('[data-m-art]');
       if (artBox && m.artSvg) { artBox.innerHTML = m.artSvg; var pm = artBox.closest('.pdp-main'); if (pm) pm.classList.toggle('has-photo', !!m.photo); }
+      var gal = document.querySelector('[data-m-gallery]');
+      if (gal && m.galleryHtml != null) gal.innerHTML = m.galleryHtml;
       if (orderLink) orderLink.href = 'objednavka.html?produkt=frostbox&model=' + encodeURIComponent(m.name) + (m.colors ? '&farba=' + color : '');
       if (history.replaceState) history.replaceState(null, '', m.id === 'frostbox' ? location.pathname : '?model=' + m.id);
     }
@@ -195,6 +197,24 @@
     var start = new URLSearchParams(location.search).get('model');
     show(start || 'frostbox');
   }
+
+  /* zväčšenie fotky z galérie */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-lightbox]');
+    if (!a) return;
+    e.preventDefault();
+    var box = document.createElement('div');
+    box.className = 'lightbox';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Fotka');
+    box.innerHTML = '<img src="' + a.getAttribute('href') + '" alt=""><button type="button" aria-label="Zavrieť">×</button>';
+    function close() { box.remove(); document.removeEventListener('keydown', esc); }
+    function esc(k) { if (k.key === 'Escape') close(); }
+    box.addEventListener('click', close);
+    document.addEventListener('keydown', esc);
+    document.body.appendChild(box);
+    box.querySelector('button').focus();
+  });
 
   /* objednávka: predvyplnenie a odoslanie */
   var form = document.querySelector('[data-order-form]');

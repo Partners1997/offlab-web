@@ -760,3 +760,14 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .spec-table th{color:#8A8A8A;font-weight:500;width:42%;padding-right:16px}
 .spec-table td{color:#F2F2F2}
 @media (max-width:900px){.panel-more{grid-template-columns:1fr;gap:32px;padding:48px var(--pad)}}
+
+/* galéria pod hlavnou fotkou produktu */
+.pdp-thumbs{grid-column:span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.pdp-thumbs .ph{aspect-ratio:1/1}
+.pdp-thumbs .g{padding:0;overflow:hidden;cursor:zoom-in}
+.pdp-thumbs .g picture,.pdp-thumbs .g img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.pdp-thumbs .g:hover img{transform:scale(1.03)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.9);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain}
+.lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
+@media (max-width:760px){.pdp-thumbs .ph:not(.g){display:none}.pdp-gallery .pdp-thumbs .g{display:block;aspect-ratio:3/4}}

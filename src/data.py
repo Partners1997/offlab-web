@@ -60,7 +60,8 @@ FROSTBOX_MODELS = [
     {"id": "frostbox-steel-pro", "temp_text": "Chladič je zabudovaný priamo vo vani. Vodu vychladí až na 3 °C a teplotu potom drží sám. Ovládaš ju na displeji.", "cool_val": "Vo vani", "cool_lbl": "Integrovaný chladič", "photo": "frostbox-steel-pro", "colors": False, "color_text": "Prírodná nerez", "name": "frostbox. steel pro", "short": "steel pro", "art": "tub_steel_pro",
      "material": "Nerezová oceľ 304", "price": "6 090 €", "price_note": "s DPH · integrovaný chladič · bez DPH 4 951,22 €",
      "dims": "113 × 78 × 183", "volume": "", "power": "",
-     "desc": "Vaňa z nerezovej ocele 304 s integrovaným chladičom. Zapojíš do zásuvky a funguje. Výška 183 cm je vrátane zábradlia."},
+     "desc": "Vaňa z nerezovej ocele 304 s integrovaným chladičom. Zapojíš do zásuvky a funguje. Výška 183 cm je vrátane zábradlia.",
+     "gallery": [("frostbox-steel-pro-g1", "frostbox. steel pro spredu, displej a ventilátor chladiča"), ("frostbox-steel-pro-g2", "frostbox. steel pro zboku s krytom a zábradlím"), ("frostbox-steel-pro-g3", "Detail nerezového tela s logom frostbox.")]},
 ]
 
 
