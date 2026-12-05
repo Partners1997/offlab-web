@@ -59,7 +59,7 @@ FROSTBOX_MODELS = [
      "material": "Nerezová oceľ 304", "price": "4 890 €", "price_note": "s DPH · s chladičom Chiller Ultra · bez DPH 3 975,61 €",
      "dims": "150 × 77 × 61", "volume": "", "power": "",
      "desc": "Oválna vaňa z nerezovej ocele 304 s osobitným chladičom Chiller Ultra. Nehrdzavie a ľahko sa udržiava v čistote.",
-     "gallery": [("frostbox-steel-g1", "frostbox. steel na terase penziónu Mayerhoff v Banskej Štiavnici"), ("frostbox-steel-g2", "frostbox. steel s chladičom pri kamennom múre"), ("frostbox-steel-g3", "frostbox. steel v kúpeľni s chladičom"), ("frostbox-steel-g4", "frostbox. steel zboku, nerezový plášť")]},
+     "gallery": [("frostbox-steel-g1", "frostbox. steel na terase penziónu Mayerhoff v Banskej Štiavnici"), ("frostbox-steel-g2", "frostbox. steel s chladičom pri kamennom múre"), ("frostbox-steel-g3", "frostbox. steel v kúpeľni s chladičom, upravená fotka"), ("frostbox-steel-g4", "frostbox. steel zboku, nerezový plášť, upravená fotka")]},
     {"id": "frostbox-steel-pro", "temp_text": "Chladič je zabudovaný priamo vo vani. Vodu vychladí až na 3 °C a teplotu potom drží sám. Ovládaš ju na displeji.", "cool_val": "Vo vani", "cool_lbl": "Integrovaný chladič", "photo": "frostbox-steel-pro", "colors": False, "color_text": "Prírodná nerez", "name": "frostbox. steel pro", "short": "steel pro", "art": "tub_steel_pro",
      "material": "Nerezová oceľ 304", "price": "6 090 €", "price_note": "s DPH · integrovaný chladič · bez DPH 4 951,22 €",
      "dims": "113 × 78 × 183", "volume": "", "power": "",
