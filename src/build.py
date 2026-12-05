@@ -323,7 +323,7 @@ def realizacie():
     <h2 class="h2-xl">Ďalšia realizácia môže byť tvoja<span class="dot">.</span></h2>
     <p>Pre klub, fitko, hotel aj domov. Povedz nám, čo plánuješ, a navrhneme riešenie aj s dovozom a inštaláciou.</p>
   </div>
-  <a class="btn btn-white btn-lg" href="objednavka.html">Povedz nám tvoju predstavu</a>
+  <a class="btn btn-white btn-lg" href="objednavka.html">Povedz nám svoju predstavu</a>
 </section>
 '''
     return page("Realizácie | OFF. Lab",
@@ -417,7 +417,7 @@ def catalog():
     cards = ""
     for p in PRODUCTS:
         cards += f'''<a class="p-card" href="{p["href"]}" data-line="{p["line"]}">
-      <div class="img{' has-photo' if p.get('photo') else ''}">{photo(p["photo"], p["name"].replace('<span class="dot">.</span>', '.') + " " + p["desc"].split(" · ")[0].lower(), sizes="(max-width: 760px) 100vw, 33vw") if p.get("photo") else art(p["art"])}</div>
+      <div class="img{' has-photo' if p.get('photo') else ''}">{photo(p["photo"], p["name"].replace('<span class="dot">.</span>', '.') + " " + (lambda d: d if d[:1].isupper() and d.split(" ")[0] in ("Chiller",) else d[:1].lower() + d[1:])(p["desc"].split(" · ")[0]), sizes="(max-width: 760px) 100vw, 33vw") if p.get("photo") else art(p["art"])}</div>
       <div style="display:flex;flex-direction:column;gap:2px"><span class="n">{p["name"]}</span><span class="d">{p["desc"]}</span><span class="pr">{p["price"]}</span></div>
     </a>
     '''
@@ -490,7 +490,7 @@ def frostbox():
       <div class="price-row"><span class="price" data-m-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px">
-      <p style="font-size:17px">Tri minúty v trojstupňovej vode. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
+      <p style="font-size:17px">Tri minúty vo vode s teplotou 3 °C. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
       <p class="muted" data-m-desc>{m0["desc"]}</p>
     </div>
     <fieldset>
@@ -580,7 +580,7 @@ def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, 
         price = "Cena na dopyt"
     img = f'<div class="img">{art(kind)}</div>' if not dark_img else f'<div class="img" style="background:#1A1A1A">{art(kind, stroke="#FFFFFF", fill="#1A1A1A")}</div>'
     if img_photo:
-        img = f'<div class="img has-photo">{photo(img_photo, re.sub("<[^>]+>", "", name) + " " + tag.lower(), sizes="(max-width: 900px) 100vw, 60vw")}</div>'
+        img = f'<div class="img has-photo">{photo(img_photo, re.sub("<[^>]+>", "", name) + " " + tag[:1].lower() + tag[1:], sizes="(max-width: 900px) 100vw, 60vw")}</div>'
     return f'''<section class="variant" id="{vid}">
   <div class="variant-in">
     {img}
@@ -608,7 +608,7 @@ def ruby_cards(kind):
         if it["kind"] != kind:
             continue
         d = ("Red light panel · " if kind == "panel" else "") + it["size"]
-        img = photo(it["photo"], "ruby. " + it["name"] + " red light panel", sizes="(max-width: 760px) 100vw, 33vw") if it.get("photo") else art(it["kind"])
+        img = photo(it["photo"], ("ruby. " + it["name"] + (" stojan na red light panel" if it["kind"] == "stand" else " red light panel")), sizes="(max-width: 760px) 100vw, 33vw") if it.get("photo") else art(it["kind"])
         out += f'''<a class="p-card" href="{it["slug"]}">
       <div class="img{' has-photo' if it.get('photo') else ''}">{img}</div>
       <div style="display:flex;flex-direction:column;gap:2px"><span class="n">{_ruby_name(it)}</span><span class="d">{d}</span><span class="pr">{it["price"]} s DPH</span></div>
@@ -678,7 +678,7 @@ def ruby_item(it):
         breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), (it["name"], it["slug"])])]}, ensure_ascii=False) + '</script>\n'
     plain = ("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"]
     title = f'{plain} · {it["size"]} | OFF. Lab'
-    return page(title, f'{tag} {it["name"]}, {it["size"]}. {it["use"]} Cena {it["price"]} s DPH.', it["slug"], "ruby", body, ld)
+    return page(title, f'{it["name"] if it["name"].startswith("Stojan") else tag + " " + it["name"]}, {it["size"]}. {it["use"]} Cena {it["price"]} s DPH.', it["slug"], "ruby", body, ld)
 
 
 GLOW_MODES = '''<div class="modes">
@@ -835,7 +835,7 @@ def order():
     body = f'''<section class="order">
   <div class="order-l">
     <span class="label" style="color:#C9B39E">Objednávka</span>
-    <h1 class="h2-xl">Povedz nám tvoju predstavu<span class="dot">.</span></h1>
+    <h1 class="h2-xl">Povedz nám svoju predstavu<span class="dot">.</span></h1>
     <p class="lead">Vyplň formulár a ozveme sa čo najskôr. Spolu dohodneme model, termín a doručenie. Nič neplatíš vopred.</p>
     <form class="form" name="objednavka" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="firma-web" data-order-form data-phone="{SITE["phone"]}" novalidate>
       <input type="hidden" name="form-name" value="objednavka">
@@ -884,7 +884,7 @@ def thanks():
   <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px"><a class="btn btn-white" href="index.html">Späť na úvod</a><a class="btn btn-outline" href="https://www.offstudio.sk">Medzitým do OFF. Studio</a></p>
 </section>
 '''
-    return page("Ďakujeme — OFF. Lab", "Dopyt sme prijali.", "dakujeme.html", "", body, '<meta name="robots" content="noindex">\n')
+    return page("Ďakujeme | OFF. Lab", "Dopyt sme prijali.", "dakujeme.html", "", body, '<meta name="robots" content="noindex">\n')
 
 
 def not_found():
@@ -895,7 +895,7 @@ def not_found():
   <p style="margin-top:32px"><a class="btn btn-white" href="index.html">Na úvod</a></p>
 </section>
 '''
-    return page("Stránka nenájdená — OFF. Lab", "Stránka neexistuje.", "404.html", "", body, '<meta name="robots" content="noindex">\n')
+    return page("Stránka nenájdená | OFF. Lab", "Stránka neexistuje.", "404.html", "", body, '<meta name="robots" content="noindex">\n')
 
 
 def privacy():
@@ -924,7 +924,7 @@ def privacy():
   <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
 </section>
 '''
-    return page("Ochrana súkromia — OFF. Lab", "Ako OFF. Lab spracúva osobné údaje pri nákupe, platbe a z kontaktného formulára. Tvoje práva a kontakt.", "ochrana-sukromia.html", "", body)
+    return page("Ochrana súkromia | OFF. Lab", "Ako OFF. Lab spracúva osobné údaje pri nákupe, platbe a z kontaktného formulára. Tvoje práva a kontakt.", "ochrana-sukromia.html", "", body)
 
 
 NOINDEX = '<meta name="robots" content="noindex">\n'
@@ -993,7 +993,7 @@ def checkout_page():
         <legend class="label">4. Platba</legend>
         <div class="radio-list">
           <label class="radio-card"><input type="radio" name="method" value="card" checked><span><b>Kartou, Apple Pay alebo Google Pay</b><small>Zaplatíš na zabezpečenej stránke Stripe. Objednávku vybavíme hneď.</small></span></label>
-          <label class="radio-card"><input type="radio" name="method" value="transfer"><span><b>Bankovým prevodom</b><small>Stripe ti ukáže a pošle e-mailom údaje na platbu. Tovar odošleme po pripísaní platby, zvyčajne do 1 – 2 pracovných dní.</small></span></label>
+          <label class="radio-card"><input type="radio" name="method" value="transfer"><span><b>Bankovým prevodom</b><small>Stripe ti ukáže a pošle e-mailom údaje na platbu. Tovar odošleme po pripísaní platby, zvyčajne do 1 až 2 pracovných dní.</small></span></label>
         </div>
       </fieldset>
       <fieldset class="co-step">
@@ -1035,7 +1035,7 @@ def order_done():
   <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px"><a class="btn btn-white" href="index.html">Späť na úvod</a><a class="btn btn-outline" href="https://www.offstudio.sk">Medzitým do OFF. Studio</a></p>
 </section>
 '''
-    return page("Objednávka prijatá — OFF. Lab", "Objednávku sme prijali.", "dakujeme-objednavka.html", "", body, NOINDEX)
+    return page("Objednávka prijatá | OFF. Lab", "Objednávku sme prijali.", "dakujeme-objednavka.html", "", body, NOINDEX)
 
 
 
@@ -1137,7 +1137,7 @@ def voucher_done():
   <div class="v-hero-vis">{voucher_card("—", "data-vc")}</div>
 </section>
 '''
-    return page("Poukaz zaplatený — OFF. Lab", "Darčekový poukaz OFF. Lab.", "dakujeme-poukaz.html", "", body, NOINDEX)
+    return page("Poukaz zaplatený | OFF. Lab", "Darčekový poukaz OFF. Lab.", "dakujeme-poukaz.html", "", body, NOINDEX)
 
 
 def voucher_print():
@@ -1182,7 +1182,7 @@ def _legal(title, path, desc, inner, note=True):
 {inner}
 </section>
 '''
-    return page(f"{title} — OFF. Lab", desc, path, "", body)
+    return page(f"{title} | OFF. Lab", desc, path, "", body)
 
 
 def seller_line():
@@ -1247,8 +1247,8 @@ def about():
 </section>
 <section class="about-block">
   <span class="label muted">Kto za tým stojí</span>
-  <h2 class="h2-xl">Športovci, nie predajcovia<span class="dot">.</span></h2>
-  <p class="muted" style="max-width:640px">Všetci traja sme vyrástli vo futbale. Regenerácia pre nás nebola wellness trend, ale súčasť práce. Dnes sa štúdiám aj OFF. Lab venujeme všetci aktívne a rovnaký prístup dávame do všetkého, čo predávame.</p>
+  <h2 class="h2-xl">Sme športovci<span class="dot">.</span></h2>
+  <p class="muted" style="max-width:640px">Všetci traja sme vyrástli vo futbale. Regenerácia bola pre nás súčasť práce dávno predtým, než sa z nej stala móda. Dnes sa štúdiám aj OFF. Lab venujeme všetci aktívne a rovnaký prístup dávame do všetkého, čo predávame.</p>
   <div class="team-grid">{cards}</div>
 </section>
 <section class="about-block">

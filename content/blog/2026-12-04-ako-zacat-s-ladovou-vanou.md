@@ -6,7 +6,7 @@ description: Akú teplotu a koľko minút v ľadovej vani na začiatok, ako dýc
 category: Otužovanie
 product: frostbox
 ---
-Prvý vstup do studenej vody je pre väčšinu ľudí šok. Doslova: telo reaguje prudkým nádychom, zrýchleným dychom a pulzom. Dobrá správa je, že sa to dá natrénovať rýchlejšie, než by si čakal. V štúdiách aj u nás v OFF. Studio vidíme to isté: po pár vstupoch sa dych upokojí a z trápenia sa stane rutina.
+Prvý vstup do studenej vody je pre väčšinu ľudí šok. Telo reaguje prudkým nádychom, zrýchleným dychom a pulzom. Dobrá správa je, že sa to dá natrénovať rýchlejšie, než by si čakal. V štúdiách aj u nás v OFF. Studio vidíme to isté: po pár vstupoch sa dych upokojí a z trápenia sa stane rutina.
 
 Tento návod je pre teba, ak začínaš alebo si kúpil vaňu domov a nechceš to pokaziť hneď prvý týždeň.
 

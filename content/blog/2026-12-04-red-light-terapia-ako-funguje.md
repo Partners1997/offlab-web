@@ -6,7 +6,7 @@ description: Čo robí červené a blízke infračervené svetlo v bunkách, čo
 category: Red light
 product: ruby
 ---
-Red light terapia je jedna z mála wellness metód, pri ktorých sa dá v štúdiách nájsť aj mechanizmus, aj merateľné výsledky. Zároveň je okolo nej veľa marketingu. Tu je to, čo sa naozaj vie.
+Red light terapia je jedna z mála wellness metód, pri ktorých sa dá v štúdiách nájsť aj mechanizmus, aj merateľné výsledky. Zároveň je okolo nej veľa marketingu, tak sme zhrnuli, čo sa o nej naozaj vie.
 
 ## Čo je red light terapia
 
@@ -29,7 +29,7 @@ Dôležitý detail pre domáce používanie: odpoveď na svetlo je dvojfázová.
 
 ### Pleť
 
-Najcitovanejšia štúdia pre panely na celé telo je od Wunscha a Matuschku z roku 2014. Zúčastnilo sa jej 136 dobrovoľníkov a svietili dvakrát týždenne, spolu 30 sedení. Oproti kontrolnej skupine sa im zlepšila pleť a jej hladkosť a pod ultrazvukom pribudlo kolagénu. Zlepšenie potvrdilo aj nezávislé hodnotenie fotografií. Zaujímavé je, že širšie spektrum svetla nebolo lepšie než samotné červené.
+Často citovaná štúdia o paneloch na celé telo je od Wunscha a Matuschku z roku 2014. Zúčastnilo sa jej 136 dobrovoľníkov a svietili dvakrát týždenne, spolu 30 sedení. Oproti kontrolnej skupine sa im zlepšila pleť a jej hladkosť a pod ultrazvukom pribudlo kolagénu. Zlepšenie potvrdilo aj nezávislé hodnotenie fotografií. Zaujímavé je, že širšie spektrum svetla nebolo lepšie než samotné červené.
 
 Čo z toho plynie: výsledky sú reálne, ale prichádzajú po týždňoch pravidelného používania, nie po jednom večeri.
 
@@ -46,8 +46,8 @@ Väčšina týchto štúdií používala lasery alebo LED priamo na sval. Panel 
 1. **Vzdialenosť:** postav sa 15 až 30 cm od panelu. Bližšie znamená intenzívnejšie, takže kratší čas.
 2. **Čas:** Bežne 10 až 15 minút na jednu stranu tela. Ak výrobca uvádza inak, drž sa jeho odporúčania. Panel má časovač.
 3. **Frekvencia:** tri- až päťkrát týždenne. Pravidelnosť je dôležitejšia než dĺžka.
-4. **Načasovanie:** pre výkon pred tréningom, pre pleť a uvoľnenie kedykoľvek, kľudne večer. Na rozdiel od obrazoviek nemá červené svetlo modrú zložku, ktorá ruší spánok.
-5. **Pokožka:** čistá, bez krémov s SPF a bez oblečenia v mieste, kde chceš účinok.
+4. **Načasovanie:** pre výkon pred tréningom, pre pleť a uvoľnenie kedykoľvek, pokojne večer. Na rozdiel od obrazoviek nemá červené svetlo modrú zložku, ktorá ruší spánok.
+5. **Pokožka:** čistá, bez krémov so SPF a bez oblečenia v mieste, kde chceš účinok.
 6. **Oči:** nepozeraj sa priamo do diód. Pri dlhšom svietení na tvár použi ochranné okuliare.
 
 Výsledky na pleti sa v štúdiách merali po zhruba 15 týždňoch pri dvoch sedeniach týždenne. Daj tomu aspoň dva mesiace, kým budeš hodnotiť.
@@ -65,7 +65,7 @@ Panel môžeš zavesiť na stenu, väčšie modely sa oplatí dať na stojan, ab
 
 ## Kedy byť opatrný
 
-Red light je pre zdravých ľudí bezpečná, ale nie pre každého:
+Pre zdravých ľudí je red light bezpečný, no nie pre každého:
 
 - Ak užívaš lieky, ktoré zvyšujú citlivosť na svetlo, porozprávaj sa najprv s lekárom.
 - Pri tehotenstve, epilepsii citlivej na svetlo, aktívnom nádorovom ochorení alebo ochoreniach očí sa tiež poraď s lekárom.
