@@ -26,8 +26,14 @@ def gallery_tiles(items, n=4):
     """Dlaždice pod hlavnou fotkou produktu, doplnené prázdnymi do párneho počtu (min. n)."""
     out = ""
     for name, alt in items:
-        out += (f'<a class="ph g" href="assets/img/{name}-1200.jpg" data-lightbox aria-label="Zväčšiť: {alt}">'
-                f'<picture><source type="image/webp" srcset="assets/img/{name}-700.webp"><img src="assets/img/{name}-700.jpg" alt="{alt}" width="700" height="933" loading="lazy" decoding="async"></picture></a>')
+        try:
+            from PIL import Image as _I
+            _w, _h = _I.open(f"public/assets/img/{name}-700.jpg").size
+        except Exception:
+            _w, _h = 3, 4
+        land = " land" if _w > _h else ""
+        out += (f'<a class="ph g{land}" href="assets/img/{name}-1200.jpg" data-lightbox aria-label="Zväčšiť: {alt}">'
+                f'<picture><source type="image/webp" srcset="assets/img/{name}-700.webp"><img src="assets/img/{name}-700.jpg" alt="{alt}" width="{_w}" height="{_h}" loading="lazy" decoding="async"></picture></a>')
     pad = max(n, len(items) + len(items) % 2) - len(items)
     return out + '<div class="ph" aria-hidden="true"></div>' * pad
 
