@@ -772,3 +772,18 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .lightbox button{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 @media (max-width:760px){.pdp-thumbs .ph:not(.g){display:none}.pdp-gallery .pdp-thumbs .g{display:block;aspect-ratio:3/4}}
 .pdp-thumbs .g.land{background:#1a1a1a}.pdp-thumbs .g.land img{object-fit:contain}
+
+/* príspevky z Instagramu ako dôkaz */
+.ig-proof{padding:120px var(--pad) 0;display:flex;flex-direction:column;gap:24px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;max-width:960px}
+.ig-card{display:flex;flex-direction:column;background:#111;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s}
+.ig-card:hover{border-color:rgba(255,255,255,.3)}
+.ig-media{position:relative;aspect-ratio:4/5;overflow:hidden}
+.ig-media img{display:block;width:100%;height:100%;object-fit:cover}
+.ig-play{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(0,0,0,.45)}
+.ig-play::after{content:"";position:absolute;left:26px;top:20px;border-left:18px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.ig-body{padding:20px;display:flex;flex-direction:column;gap:12px}
+.ig-head{display:flex;flex-direction:column;gap:2px}
+.ig-head span{font-size:13px;color:var(--muted,#8a8a8a)}
+.ig-body p{margin:0;font-size:17px;line-height:1.45}
+.ig-link{font-size:14px;color:var(--beige,#c9a27e)}
