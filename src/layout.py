@@ -84,7 +84,7 @@ def header(active=""):
       <a class="nav-home" href="index.html"{cur("home")}>Domov</a>
       <span class="nav-dd" data-mega-wrap="frostbox"><a href="frostbox.html"{' aria-current="page"' if active=="frostbox" else ""}>Chlad</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Chlad" data-mega="frostbox">{CHEV}</button></span>
       <span class="nav-dd" data-mega-wrap="ruby"><a href="ruby.html"{' aria-current="page"' if active=="ruby" else ""}>Svetlo</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Svetlo" data-mega="ruby">{CHEV}</button></span>
-      <span class="nav-dd" data-mega-wrap="tempo"><a href="tempo.html"{' aria-current="page"' if active=="tempo" else ""}>Tlak</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Tlak" data-mega="tempo">{CHEV}</button></span>
+      <span class="nav-dd" data-mega-wrap="tempo"><a href="tempo.html"{' aria-current="page"' if active=="tempo" else ""}>Kompresia</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Kompresia" data-mega="tempo">{CHEV}</button></span>
       <a href="realizacie.html"{cur("realizacie")}>Realizácie</a>
       <a href="poukazy.html"{cur("poukazy")}>Darčekové poukazy</a>
     </nav>
@@ -100,7 +100,7 @@ def header(active=""):
       <div class="mega-lines">
         <a href="frostbox.html" data-mega-line="frostbox">frostbox.<small>Chlad</small></a>
         <a href="ruby.html" data-mega-line="ruby">ruby.<small>Svetlo</small></a>
-        <a href="tempo.html" data-mega-line="tempo">tempo.<small>Tlak</small></a>
+        <a href="tempo.html" data-mega-line="tempo">tempo.<small>Kompresia</small></a>
       </div>
       <div class="mega-links">
         <a href="produkty.html">Všetky produkty</a>
@@ -127,7 +127,7 @@ def header(active=""):
       <a href="index.html"><span class="n">Domov</span></a>
       <a href="frostbox.html"><span class="n">frostbox<span class="dot">.</span></span><span class="label muted">Chlad</span></a>
       <a href="ruby.html"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Svetlo</span></a>
-      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Tlak</span></a>
+      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Kompresia</span></a>
       <a href="realizacie.html"><span class="n">Realizácie</span><span class="label muted">Kde nás nájdeš</span></a>
       <a href="poukazy.html"><span class="n">Poukazy</span><span class="label muted">Darček</span></a>
     </nav>

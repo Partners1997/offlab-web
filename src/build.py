@@ -131,7 +131,7 @@ def line_cards():
   </a>
   <a class="line-card lc-dark" href="tempo.html">
     {LINE_ART["pants"]}
-    <div class="top"><span class="name">tempo<span class="dot">.</span></span><span class="meta"><span style="color:#C9B39E">Tlak</span><span style="color:#BDBDBD">Kompresné nohavice a masážne pištole</span></span></div>
+    <div class="top"><span class="name">tempo<span class="dot">.</span></span><span class="meta"><span style="color:#C9B39E">Kompresia</span><span style="color:#BDBDBD">Kompresné nohavice a masážne pištole</span></span></div>
     <span class="round">{ARROW}</span>
   </a>
 </section>
@@ -214,7 +214,7 @@ def home():
 </section>
 
 <section class="intro">
-  <p class="statement"><span class="tag">OFF. LAB</span>Svet je stále ON. Tvoje telo potrebuje chvíľu OFF<span class="dot">.</span> <span class="grey">Chlad, svetlo a tlak sú tri jednoduché podnety, ktoré v štúdiu používame každý deň. OFF. Lab ich prináša k tebe.</span></p>
+  <p class="statement"><span class="tag">OFF. LAB</span>Svet je stále ON. Tvoje telo potrebuje chvíľu OFF<span class="dot">.</span> <span class="grey">Chlad, svetlo a kompresia sú tri jednoduché podnety, ktoré v štúdiu používame každý deň. OFF. Lab ich prináša k tebe.</span></p>
 </section>
 
 {line_cards()}
@@ -812,7 +812,7 @@ def tempo():
     sizes = '<p class="size-note" style="margin:0">Veľkosti: M do 180 cm · L nad 180 cm. V balení taška na prenášanie.</p>'
     body = f'''<section class="line-hero">
   <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / Tlak</div>
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / Kompresia</div>
     <h1 class="h1">tempo<span class="dot">.</span><span class="h1-kw">Kompresné nohavice a masážne pištole</span></h1>
   </div>
   <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
@@ -861,7 +861,7 @@ def compare():
         <th scope="col"><span class="label">Kedy</span></th>
         <th scope="col"><span class="label">Chlad</span><span class="display">frostbox<span class="dot">.</span></span></th>
         <th scope="col"><span class="label">Svetlo</span><span class="display">ruby<span class="dot">.</span></span></th>
-        <th scope="col"><span class="label">Tlak</span><span class="display">tempo<span class="dot">.</span></span></th>
+        <th scope="col"><span class="label">Kompresia</span><span class="display">tempo<span class="dot">.</span></span></th>
       </tr></thead>
       <tbody>{trs}</tbody>
     </table>
@@ -1108,7 +1108,7 @@ def vouchers():
   <div class="v-hero-txt">
     <span class="label" style="color:#C9B39E">Darčekový poukaz</span>
     <h1 class="h1">Daruj OFF<span class="dot">.</span></h1>
-    <p>Chlad, svetlo alebo tlak. Ty vyberieš hodnotu, obdarovaný si vyberie produkt. Kód dostaneš hneď po zaplatení aj e-mailom, s poukazom na tlač.</p>
+    <p>Chlad, svetlo alebo kompresia. Ty vyberieš hodnotu, obdarovaný si vyberie produkt. Kód dostaneš hneď po zaplatení aj e-mailom, s poukazom na tlač.</p>
     <a class="btn btn-white btn-lg" href="#kupit" style="align-self:flex-start">Vybrať hodnotu</a>
   </div>
   <div class="v-hero-vis">{voucher_card("100", "data-vc")}</div>
