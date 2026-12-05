@@ -319,6 +319,7 @@ def realizacie():
     <h3 class="ref-title"><a href="{r["href"]}">{esc(r["pre"])}</a></h3>
     <p>{bdot(r["text"])}</p>
     <dl class="ref-meta"><div><dt>Čo</dt><dd>{bdot(r["co"])}</dd></div></dl>
+    {f'<a class="ig-link" href="{r["ig"]}" target="_blank" rel="noopener">Pozrieť príspevok na Instagrame ↗</a>' if r.get("ig") else ""}
   </div>
 </article>
 '''
