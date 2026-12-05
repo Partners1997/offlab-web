@@ -171,7 +171,7 @@ REALIZACIE = [
     {"id": "love-them-running-club", "mono": "LTRC", "kat": "sport", "pre": "Love Them Running Club", "kde": "Bratislava",
      "co": "Recovery Room by OFF.: ochladzovacie vane po spoločnom behu", "href": "https://www.instagram.com/p/Dc0pqtwjF-h/", "photo": "realizacia-ltrc", "portrait": True,
      "ig": "https://www.instagram.com/p/Dc0pqtwjF-h/",
-     "text": "Partnerstvo s bežeckou komunitou v Bratislave. Po spoločnom easy rune UPTGTR si bežci dali recovery v ľadových vaniach Recovery Room by OFF. Spolu sme už mali dva eventy."},
+     "text": "Partnerstvo s bežeckou komunitou v Bratislave. Po spoločnom easy rune UPTGTR si bežci dali recovery v ľadových vaniach Recovery Room by OFF."},
     {"id": "bb-gym-11", "mono": "GYM 11", "kat": "fitness", "pre": "BB GYM 11", "kde": "Fitness centrum",
      "co": "frostbox. steel pro", "href": "frostbox.html", "photo": "realizacia-bb-gym-11", "portrait": True,
      "text": "Ochladzovacia vaňa ako súčasť služieb pre členov."},
