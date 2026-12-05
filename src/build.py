@@ -139,6 +139,10 @@ IG_POSTS = [
     {"img": "ig-sfz-astana", "url": "https://www.instagram.com/p/Dfy92oGHASV/", "kind": "Príspevok",
      "date": "16. novembra 2026", "quote": "Regenerácia je dôležitá aj po dlhej ceste do Astany @off.studiosk",
      "alt": "Reprezentant v ochladzovacej vani OFF. po ceste do Astany, foto SFZ"},
+    {"img": "ig-hkm-zvolen", "url": "https://www.instagram.com/p/DfZV5-hCNyk/", "kind": "Príspevok",
+     "acc": "hkmzvolen", "org": "HKM Zvolen",
+     "date": "6. novembra 2026", "quote": "Partner HKM Zvolen v regenerácii. Ďakujeme @off.studiosk, že ste súčasťou našej cesty.",
+     "alt": "Hráč HKM Zvolen v kompresných nohaviciach po zápase, foto HKM Zvolen"},
 ]
 
 
@@ -147,13 +151,13 @@ def ig_proof(title="Nehovoríme to len my"):
     cards = "".join(f'''<a class="ig-card" href="{p["url"]}" target="_blank" rel="noopener">
       <div class="ig-media"><picture><source type="image/webp" srcset="assets/img/{p["img"]}-700.webp"><img src="assets/img/{p["img"]}-700.jpg" alt="{p["alt"]}" width="800" height="1000" loading="lazy" decoding="async"></picture>{'<span class="ig-play" aria-hidden="true"></span>' if p["kind"] == "Reel" else ""}</div>
       <div class="ig-body">
-        <div class="ig-head"><b>{p.get("acc", "sfzofficial")}</b><span>{p.get("org", "Slovenský futbalový zväz")} · {p["kind"]} · {p["date"]}</span></div>
+        <div class="ig-head"><b>{p.get("acc", "sfzofficial")}</b><span>{p.get("org", "Slovenský futbalový zväz")} · {p["kind"]} · <i style="font-style:normal;white-space:nowrap">{p["date"]}</i></span></div>
         <p>„{p["quote"]}“</p>
         <span class="ig-link">Pozrieť na Instagrame ↗</span>
       </div>
     </a>''' for p in IG_POSTS)
     return f'''<section class="ig-proof">
-  <span class="label">Z Instagramu futbalovej a hokejovej reprezentácie</span>
+  <span class="label">Z Instagramu reprezentácií a klubov</span>
   <h2 class="h2">{title}<span class="dot">.</span></h2>
   <div class="ig-grid">{cards}</div>
 </section>'''
