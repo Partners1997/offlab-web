@@ -131,7 +131,7 @@ def line_cards():
 IG_POSTS = [
     {"img": "ig-sfz-reel", "url": "https://www.instagram.com/reel/DeEgiEgIIN9/", "kind": "Reel",
      "date": "4. októbra 2026", "quote": "S regeneráciou nám počas celého reprezentačného zrazu pomáha @off.studiosk",
-     "alt": "Reprezentant vstupuje do ochladzovacej vane počas zrazu, záber z reelu SFZ"},
+     "alt": "Ochladzovacia vaňa s logom OFF. Contrast Therapy Studio na reprezentačnom zraze, záber z reelu SFZ"},
     {"img": "ig-szlh-u17", "url": "https://www.instagram.com/reel/DfUiQrPFUO2/", "kind": "Reel",
      "acc": "hockeyslovakia.mladez", "org": "Slovenský mládežnícky hokej",
      "date": "4. novembra 2026", "quote": "K ešte lepším výkonom počas celej akcie sedemnástke pomáha aj vybavenie od OFF. Contrast Therapy Studio @off.studiosk",
