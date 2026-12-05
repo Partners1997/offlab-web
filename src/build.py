@@ -132,6 +132,10 @@ IG_POSTS = [
     {"img": "ig-sfz-reel", "url": "https://www.instagram.com/reel/DeEgiEgIIN9/", "kind": "Reel",
      "date": "4. októbra 2026", "quote": "S regeneráciou nám počas celého reprezentačného zrazu pomáha @off.studiosk",
      "alt": "Reprezentant vstupuje do ochladzovacej vane počas zrazu, záber z reelu SFZ"},
+    {"img": "ig-szlh-u17", "url": "https://www.instagram.com/reel/DfUiQrPFUO2/", "kind": "Reel",
+     "acc": "hockeyslovakia.mladez", "org": "Slovenský mládežnícky hokej",
+     "date": "4. novembra 2026", "quote": "K ešte lepším výkonom počas celej akcie sedemnástke pomáha aj vybavenie od OFF. Contrast Therapy Studio @off.studiosk",
+     "alt": "Hráč reprezentácie do 17 rokov v tričku Slovenský hokej, záber z reelu SZĽH"},
     {"img": "ig-sfz-astana", "url": "https://www.instagram.com/p/Dfy92oGHASV/", "kind": "Príspevok",
      "date": "16. novembra 2026", "quote": "Regenerácia je dôležitá aj po dlhej ceste do Astany @off.studiosk",
      "alt": "Reprezentant v ochladzovacej vani OFF. po ceste do Astany, foto SFZ"},
@@ -143,13 +147,13 @@ def ig_proof(title="Nehovoríme to len my"):
     cards = "".join(f'''<a class="ig-card" href="{p["url"]}" target="_blank" rel="noopener">
       <div class="ig-media"><picture><source type="image/webp" srcset="assets/img/{p["img"]}-700.webp"><img src="assets/img/{p["img"]}-700.jpg" alt="{p["alt"]}" width="800" height="1000" loading="lazy" decoding="async"></picture>{'<span class="ig-play" aria-hidden="true"></span>' if p["kind"] == "Reel" else ""}</div>
       <div class="ig-body">
-        <div class="ig-head"><b>sfzofficial</b><span>Slovenský futbalový zväz · {p["kind"]} · {p["date"]}</span></div>
+        <div class="ig-head"><b>{p.get("acc", "sfzofficial")}</b><span>{p.get("org", "Slovenský futbalový zväz")} · {p["kind"]} · {p["date"]}</span></div>
         <p>„{p["quote"]}“</p>
         <span class="ig-link">Pozrieť na Instagrame ↗</span>
       </div>
     </a>''' for p in IG_POSTS)
     return f'''<section class="ig-proof">
-  <span class="label">Z Instagramu Slovenského futbalového zväzu</span>
+  <span class="label">Z Instagramu futbalovej a hokejovej reprezentácie</span>
   <h2 class="h2">{title}<span class="dot">.</span></h2>
   <div class="ig-grid">{cards}</div>
 </section>'''

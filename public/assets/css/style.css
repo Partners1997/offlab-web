@@ -775,7 +775,7 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* príspevky z Instagramu ako dôkaz */
 .ig-proof{padding:120px var(--pad) 0;display:flex;flex-direction:column;gap:24px}
-.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;max-width:960px}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .ig-card{display:flex;flex-direction:column;background:#111;border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .2s}
 .ig-card:hover{border-color:rgba(255,255,255,.3)}
 .ig-media{position:relative;aspect-ratio:4/5;overflow:hidden}
