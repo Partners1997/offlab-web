@@ -38,6 +38,17 @@ def gallery_tiles(items, n=4):
     return out + '<div class="ph" aria-hidden="true"></div>' * pad
 
 
+DELIVERY_DAYS = {"parcel": ((0, 2), (1, 3)), "install": ((1, 14), (1, 3))}
+
+
+def _delivery_time(dlv):
+    """Čas vybavenia a prepravy v pracovných dňoch pre Google (shippingDetails.deliveryTime)."""
+    (h0, h1), (t0, t1) = DELIVERY_DAYS.get(dlv, DELIVERY_DAYS["parcel"])
+    return {"@type": "ShippingDeliveryTime",
+            "handlingTime": {"@type": "QuantitativeValue", "minValue": h0, "maxValue": h1, "unitCode": "DAY"},
+            "transitTime": {"@type": "QuantitativeValue", "minValue": t0, "maxValue": t1, "unitCode": "DAY"}}
+
+
 def eur(cents):
     s = f"{cents / 100:,.2f}".replace(",", " ").replace(".", ",")
     return (s[:-3] if s.endswith(",00") else s) + " €"
@@ -396,11 +407,12 @@ def _product(name, desc, price=None, url="", photo=None, sku=None):
                        "seller": {"@type": "Organization", "name": SITE.get("company", "OFF. Lab")},
                        "shippingDetails": {"@type": "OfferShippingDetails",
                                            "shippingRate": {"@type": "MonetaryAmount", "value": ship_price, "currency": "EUR"},
-                                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SK"}},
+                                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SK"},
+                                           "deliveryTime": _delivery_time(dlv)},
                        "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "SK",
                                                    "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
                                                    "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail",
-                                                   "returnFees": "https://schema.org/ReturnShippingFees"}}
+                                                   "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"}}
     if sku and sku not in FEED:
         FEED[sku] = {"name": name, "desc": desc, "price": price, "url": _abs(url), "image": d.get("image"),
                      "delivery": SHOP["products"].get(sku, {}).get("delivery", "parcel")}
