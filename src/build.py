@@ -175,7 +175,7 @@ def ig_proof(title="Nehovoríme to len my"):
 
 
 def account_page():
-    body = '''<section class="shop-wrap uc-wrap"><div id="ucet"><p class="muted">Načítavam…</p></div></section>
+    body = '''<section class="shop-wrap uc-wrap"><div id="ucet" class="ph-no-capture"><p class="muted">Načítavam…</p></div></section>
 <noscript><p style="padding:0 var(--pad) 60px">Klientska zóna potrebuje zapnutý JavaScript.</p></noscript>
 '''
     extra = f'<meta name="robots" content="noindex, nofollow">\n<script src="assets/js/ucet.js?v={_v("js/ucet.js")}" defer></script>\n'
@@ -188,7 +188,7 @@ def signup_cta():
   <div class="signup-txt">
     <span class="label">Klientska zóna</span>
     <h2 class="h2">5 % na prvú objednávku<span class="dot">.</span></h2>
-    <p>Zaregistruj sa e-mailom a zľavu máš v účte hneď. Platí na všetko, aj na vane a panely. V účte potom nájdeš objednávky, faktúry aj záruku.</p>
+    <p>Zaregistruj sa e-mailom, klikni na odkaz, ktorý ti pošleme, a zľavu máš v účte. Platí aj na vane a panely. V účte potom nájdeš objednávky, faktúry aj záruku.</p>
   </div>
   <form class="form signup-form" novalidate data-signup>
     <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
@@ -196,7 +196,7 @@ def signup_cta():
     <label class="consent"><input type="checkbox" name="consent" required><span>Súhlasím so zasielaním noviniek a ponúk OFF. Lab e-mailom. Súhlas viem kedykoľvek zrušiť v účte. <a href="ochrana-sukromia.html">Ochrana súkromia</a></span></label>
     <p class="form-error" role="alert" data-signup-err hidden></p>
     <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start">Chcem 5 % zľavu</button>
-    <p class="signup-ok" role="status" data-signup-ok hidden></p>
+    <p class="signup-ok ph-no-capture" role="status" data-signup-ok hidden></p>
   </form>
 </section>'''
 
@@ -315,7 +315,7 @@ def home():
 {cta_band()}
 '''
     return page("Ochladzovacie vane, red light a regenerácia | OFF. Lab",
-                "Ochladzovacie vane na otužovanie, red light panely a maska, kompresné nohavice a masážne pištole. Vybavenie z OFF. Studio pre domov, fitness centrá, športové kluby, hotely a wellness.",
+                "Ochladzovacie vane, red light panely a maska, kompresné nohavice a masážne pištole. Vybavenie z OFF. Studio pre domov, fitness centrá, kluby a hotely.",
                 "index.html", "home", body, JSONLD)
 
 
@@ -403,7 +403,7 @@ def realizacie():
   <a class="btn btn-white btn-lg" href="objednavka.html">Povedz nám svoju predstavu</a>
 </section>
 '''
-    return page("Realizácie | OFF. Lab",
+    return page("Realizácie: reprezentácie, kluby a domácnosti | OFF. Lab",
                 "Kde stoja ochladzovacie vane frostbox. a red light ruby.: slovenská futbalová a hokejová reprezentácia, kluby, fitness centrá, OFF. Studio aj domáce wellness.",
                 "realizacie.html", "realizacie", body)
 
@@ -903,7 +903,7 @@ def compare():
 {cta_band()}
 '''
     return page("Čo je pre mňa? Porovnanie produktov | OFF. Lab",
-                "Ráno, po tréningu, večer alebo na cestách. Nájdi produkt OFF. Lab, ktorý sedí k tvojej rutine.",
+                "Ľadová vaňa, red light panel alebo kompresné nohavice? Porovnaj produkty OFF. Lab podľa toho, kedy regeneruješ: ráno, po tréningu, večer aj na cestách.",
                 "co-je-pre-mna.html", "", body)
 
 
@@ -989,7 +989,7 @@ def privacy():
   <h2>Klientska zóna</h2>
   <p>Ak si založíš účet, spracúvame tvoj e-mail a údaje, ktoré si doň uložíš (meno, telefón, adresa, údaje firmy). V účte ti zobrazujeme objednávky, faktúry a poukazy spojené s tvojím e-mailom. Prihlasuješ sa odkazom, ktorý ti pošleme e-mailom, heslo neukladáme. Právny základ je plnenie zmluvy o účte (čl. 6 ods. 1 písm. b) GDPR). Účet si môžeš kedykoľvek zmazať priamo v klientskej zóne. Zmažeme prihlásenie, uložené údaje aj súhlas s e-mailami. Objednávky a faktúry uchovávame ďalej podľa zákona.</p>
   <h2>Novinky e-mailom</h2>
-  <p>Novinky a ponuky ti posielame len vtedy, keď nám na to dáš súhlas (čl. 6 ods. 1 písm. a) GDPR), napríklad pri registrácii. Evidujeme e-mail, dátum a znenie súhlasu. Súhlas zrušíš kedykoľvek v klientskej zóne v časti „E-maily a súkromie“ alebo odkazom v každom e-maile. Po zrušení ti marketingové e-maily prestaneme posielať. E-maily k objednávke ti chodia aj bez súhlasu.</p>
+  <p>Novinky a ponuky ti posielame len vtedy, keď nám na to dáš súhlas (čl. 6 ods. 1 písm. a) GDPR), napríklad pri registrácii. Evidujeme e-mail, krstné meno (ak ho uvedieš), dátum a znenie súhlasu. Súhlas zrušíš kedykoľvek v klientskej zóne v časti „E-maily a súkromie“ alebo odkazom v každom e-maile. Po zrušení ti marketingové e-maily prestaneme posielať. E-maily k objednávke ti chodia aj bez súhlasu.</p>
   <h2>Dopyt cez formulár</h2>
   <p>Meno, e-mail, telefón, mesto a text poznámky. Používame ich len na odpoveď na tvoj dopyt. Ak sa nedohodneme na kúpe, údaje vymažeme najneskôr do 12 mesiacov.</p>
   <h2>Kto sa k údajom dostane</h2>
@@ -1004,7 +1004,7 @@ def privacy():
   <h2>Tvoje práva</h2>
   <p>Máš právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Napíš nám na {SITE["email"]}. Sťažnosť môžeš podať na Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava.</p>
   <h2>Cookies a košík</h2>
-  <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Návštevnosť meriame anonymne cez PostHog bez cookies, takže ťa nevieme spojiť s tvojou osobou ani sledovať medzi dňami. Ak sa prihlásiš do klientskej zóny, uložíme nevyhnutnú cookie, ktorá ťa drží prihláseného 60 dní. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme reklamné meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
+  <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Návštevnosť meriame anonymne cez PostHog bez cookies, takže nevieme, kto si, a nevieme ťa sledovať medzi dňami. Ak sa prihlásiš do klientskej zóny, uložíme nevyhnutnú cookie, ktorá ťa drží prihláseného 60 dní. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme reklamné meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
 </section>
 '''
     return page("Ochrana súkromia | OFF. Lab", "Ako OFF. Lab spracúva osobné údaje pri nákupe, platbe a z kontaktného formulára. Tvoje práva a kontakt.", "ochrana-sukromia.html", "", body)
@@ -1039,8 +1039,8 @@ def checkout_page():
   <h1 class="h2-xl">Pokladňa<span class="dot">.</span></h1>
   <p class="form-error" role="alert" data-cancel-msg hidden>Platba nebola dokončená. Objednávka zostala v košíku, môžeš to skúsiť znova.</p>
   <div class="checkout" data-checkout>
-    <form class="form checkout-form" novalidate data-checkout-form>
-      <div class="acct-box" data-acct-box hidden></div>
+    <form class="form checkout-form ph-no-capture" novalidate data-checkout-form>
+      <div class="acct-box ph-no-capture" data-acct-box hidden></div>
       <fieldset class="co-step">
         <legend class="label">1. Kontakt</legend>
         <div class="grid">
@@ -1205,7 +1205,7 @@ def vouchers():
 <form name="poukaz" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="objednavka"><input name="hodnota"><input name="meno"><input name="email"><input name="telefon"><input name="pre"><textarea name="venovanie"></textarea></form>
 {cta_band()}
 '''
-    return page("Darčekový poukaz | OFF. Lab", "Daruj OFF. Darčekový poukaz na ochladzovacie vane, červené svetlo a regeneráciu. Hodnotu vyberieš ty, kód príde hneď e-mailom.", "poukazy.html", "poukazy", body)
+    return page("Darčekový poukaz na vane, red light a kompresiu | OFF. Lab", "Daruj OFF. Darčekový poukaz na ochladzovacie vane, červené svetlo a regeneráciu. Hodnotu vyberieš ty, kód príde hneď e-mailom.", "poukazy.html", "poukazy", body)
 
 
 def voucher_done():
@@ -1400,7 +1400,7 @@ def extras():
         sm += f"  <url><loc>{base}/{clean_path(u)}</loc><lastmod>{today}</lastmod></url>\n"
     sm += "</urlset>\n"
     write("sitemap.xml", sm)
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /kosik\nDisallow: /pokladna\nDisallow: /ucet\nSitemap: {base}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nSitemap: {base}/sitemap.xml\n")
     write("_redirects", "/katalog  /produkty.html  301\n/katalog/*  /produkty.html  301\n/ruby-rl-pro-200.html  /ruby.html  301\n")
     if os.path.exists(os.path.join(OUT, "netlify.toml")):
         os.remove(os.path.join(OUT, "netlify.toml"))

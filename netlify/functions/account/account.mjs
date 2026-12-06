@@ -174,4 +174,6 @@ export default async (req) => {
   }
 };
 
-export const config = { path: ["/api/ucet/odkaz", "/api/ucet/overit", "/api/ucet/odhlasit", "/api/ucet/ja", "/api/ucet/udaje", "/api/ucet/novinky", "/api/ucet/zmazat"] };
+export const config = { path: ["/api/ucet/odkaz", "/api/ucet/overit", "/api/ucet/odhlasit", "/api/ucet/ja", "/api/ucet/udaje", "/api/ucet/novinky", "/api/ucet/zmazat"],
+  // najviac 20 volaní za minútu z jednej IP adresy, aby sa cez registráciu nedali rozposielať e-maily vo veľkom
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ["ip", "domain"] } };

@@ -67,12 +67,12 @@
     var M=S.me, orders=M.orders.filter(function(o){return o.type==='objednavka';}), vouchers=M.orders.filter(function(o){return o.type==='poukaz';});
     var first=(M.profile.name||'').split(' ')[0];
     var h='<div class="uc-top"><div><span class="label">Klientska zóna</span><h1 class="h2-xl">'+(first?'Ahoj, '+esc(first):'Tvoj účet')+'<span class="dot">.</span></h1><p class="muted" style="margin:0">'+esc(M.email)+'</p></div><button class="btn btn-outline btn-sm" data-logout>Odhlásiť sa</button></div>';
-    if(M.welcome) h+='<div class="uc-banner"><div><b>Máš 5 % zľavu na prvú objednávku.</b><span>Odpočíta sa automaticky v pokladni, keď si prihlásený. Platí na všetko vrátane vaní a panelov.</span></div><a class="btn btn-white" href="'+(cartCount()?'pokladna.html':'produkty.html')+'">'+(cartCount()?'Pokračovať do pokladne':'Vybrať produkt')+'</a></div>';
+    if(M.welcome) h+='<div class="uc-banner"><div><b>Máš 5 % zľavu na prvú objednávku.</b><span>Odpočíta sa automaticky v pokladni, keď si prihlásený. Platí aj na vane a panely, okrem darčekových poukazov.</span></div><a class="btn btn-white" href="'+(cartCount()?'pokladna.html':'produkty.html')+'">'+(cartCount()?'Pokračovať do pokladne':'Vybrať produkt')+'</a></div>';
     else if(!M.hadOrder&&!M.marketing) h+='<div class="uc-banner off"><div><b>Chceš 5 % na prvú objednávku?</b><span>Zapni si novinky e-mailom a zľava sa ti pripíše hneď.</span></div><button class="btn btn-white" data-news-on>Zapnúť novinky a získať 5 %</button></div>';
     var tabs=[['objednavky','Objednávky',orders.length],['poukazy','Poukazy',vouchers.length],['udaje','Moje údaje',''],['emaily','E-maily a súkromie','']];
     h+='<div class="uc-tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+(t[2]!==''?' <span class="num">'+t[2]+'</span>':'')+'</button>';}).join('')+'</div><div class="uc-body">';
     if(S.tab==='objednavky') h+=orders.length?orders.map(orderCard).join(''):'<div class="uc-empty"><p>Zatiaľ tu nemáš žiadnu objednávku.</p><a class="btn btn-outline" href="produkty.html">Pozrieť produkty</a></div>';
-    if(S.tab==='poukazy') h+=vouchers.length?vouchers.map(voucherCard).join(''):'<div class="uc-empty"><p>Zatiaľ si nekúpil žiadny darčekový poukaz.</p><a class="btn btn-outline" href="poukazy.html">Darčekové poukazy</a></div>';
+    if(S.tab==='poukazy') h+=vouchers.length?vouchers.map(voucherCard).join(''):'<div class="uc-empty"><p>Zatiaľ tu nemáš žiadny darčekový poukaz.</p><a class="btn btn-outline" href="poukazy.html">Darčekové poukazy</a></div>';
     if(S.tab==='udaje'){
       var p=M.profile;
       h+='<form class="form uc-form wide" data-profile novalidate><p class="muted" style="margin:0">Tieto údaje ti predvyplníme v pokladni. Upraviť ich môžeš kedykoľvek.</p><div class="grid">'

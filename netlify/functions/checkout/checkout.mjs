@@ -81,7 +81,7 @@ export function validate(body) {
   if (!allowed.includes(ship)) errors.push("Vyber spôsob doručenia.");
   const c = body?.customer || {};
   const customer = {
-    name: clean(c.name, 120), email: clean(c.email, 160), phone: clean(c.phone, 40),
+    name: clean(c.name, 120), email: clean(c.email, 160).toLowerCase(), phone: clean(c.phone, 40),
     street: clean(c.street, 160), city: clean(c.city, 80), zip: clean(c.zip, 12), country: "SK",
     company: clean(c.company, 120), ico: clean(c.ico, 20), dic: clean(c.dic, 20), icdph: clean(c.icdph, 20),
     note: clean(c.note, 450),

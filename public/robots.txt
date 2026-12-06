@@ -2,7 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin.html
-Disallow: /kosik
-Disallow: /pokladna
-Disallow: /ucet
 Sitemap: https://offlab.sk/sitemap.xml

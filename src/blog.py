@@ -149,4 +149,4 @@ def blog_post(p, posts, page, photo):
     ]}
     extra = ('<meta property="article:published_time" content="' + p["date"] + '">\n'
              '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n")
-    return page(p["title"] + " | OFF. Lab", p["description"], p["file"], "", body, extra)
+    return page(p.get("seo_title", p["title"]) + " | OFF. Lab", p["description"], p["file"], "", body, extra)

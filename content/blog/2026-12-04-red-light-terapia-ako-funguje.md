@@ -1,8 +1,9 @@
 ---
 title: Red light terapia: ako funguje, čo hovoria štúdie a ako ju používať
+seo_title: Red light terapia: ako funguje a ako ju používať
 slug: red-light-terapia-ako-funguje
 date: 2026-12-04
-description: Čo robí červené a blízke infračervené svetlo v bunkách, čo ukázali štúdie o pleti a výkone, koľko minút svietiť a ako vybrať panel. Bez sľubov, ktoré veda nepodporuje.
+description: Čo robí červené a blízke infračervené svetlo v bunkách, čo ukázali štúdie o pleti a výkone, koľko minút svietiť a ako vybrať panel.
 category: Red light
 product: ruby
 ---
