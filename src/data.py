@@ -162,7 +162,7 @@ SHOP = {
 REALIZACIE_KAT = [("sport", "Šport"), ("fitness", "Fitness"), ("studio", "Štúdiá"), ("domov", "Domov")]
 REALIZACIE = [
     {"id": "off-studio", "kat": "studio", "pre": "OFF. Studio", "kde": "Banská Bystrica",
-     "co": "frostbox., infrasauna a červené svetlo", "href": "frostbox.html", "photo": "studio", "featured": True, "gallery": [("realizacia-off-studio-2", "Infrasauna a red light panel v OFF. Studio", 1086, 724), ("realizacia-off-studio-3", "Red light panel nad lehátkom v OFF. Studio", 756, 1040)],
+     "co": "frostbox., infrasauna, ruby. RL PRO 2000, tempo. pro a tempo. air", "href": "frostbox.html", "photo": "studio", "featured": True, "gallery": [("realizacia-off-studio-2", "Infrasauna a red light panel v OFF. Studio", 1086, 724), ("realizacia-off-studio-3", "Red light panel nad lehátkom v OFF. Studio", 756, 1040)],
      "text": "Prvé štúdio kontrastnej terapie na Slovensku. V jednej súkromnej miestnosti sa strieda chlad vo frostboxe s teplom a červeným svetlom. Tu testujeme všetko, čo potom predávame."},
     {"id": "sfz", "mono": "SFZ", "kat": "sport", "pre": "Slovenská futbalová reprezentácia", "kde": "A mužstvo",
      "co": "frostbox. pro", "href": "frostbox.html", "photo": "realizacia-sfz", "portrait": True,
