@@ -1,5 +1,6 @@
 // OFF. Lab – admin objednávok. Dáta berie zo Stripe, stav vybavenia ukladá do metadát platby (PaymentIntent).
-// Premenné v Netlify: ADMIN_PASSWORD (heslo do adminu), STRIPE_SECRET_KEY.
+// Premenné v Netlify: ADMIN_PASSWORD (heslo do adminu), STRIPE_SECRET_KEY,
+// POSTHOG_API_KEY (Personal API key iba na čítanie, scope query:read) pre prehľad návštevnosti.
 import crypto from "node:crypto";
 import { statusEmail, confirmOrder } from "../../lib/orders.mjs";
 
@@ -130,6 +131,51 @@ async function voucherUsage() {
   return map;
 }
 
+// ---- návštevnosť z PostHog (projekt OFF., filtrované na doménu e-shopu)
+const PH_HOST = "https://eu.posthog.com";
+const PH_PROJECT = 298247;
+const SHOP_HOST = "offlab.sk";
+
+async function hogql(query) {
+  const res = await fetch(`${PH_HOST}/api/projects/${PH_PROJECT}/query/`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.POSTHOG_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ query: { kind: "HogQLQuery", query }, name: "offlab-admin" }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data?.detail || `PostHog ${res.status}`);
+  return data.results || [];
+}
+
+const CHANNEL = `multiIf(
+  lower(coalesce(properties.utm_source, '')) IN ('ig', 'instagram') OR coalesce(properties.$referring_domain, '') LIKE '%instagram%', 'Instagram',
+  lower(coalesce(properties.utm_source, '')) IN ('fb', 'facebook') OR coalesce(properties.$referring_domain, '') LIKE '%facebook%', 'Facebook',
+  coalesce(properties.$referring_domain, '') LIKE '%google%', 'Google',
+  coalesce(properties.$referring_domain, '') LIKE '%offstudio%', 'offstudio.sk',
+  coalesce(properties.$referring_domain, '$direct') IN ('$direct', ''), 'Priamo',
+  'Iné weby')`;
+
+async function traffic(days) {
+  const w = `properties.$host = '${SHOP_HOST}' AND timestamp >= now() - INTERVAL ${days} DAY`;
+  const [tot, daily, ch, pages, ev] = await Promise.all([
+    hogql(`SELECT uniq(distinct_id), count(), uniq(properties.$session_id) FROM events WHERE event = '$pageview' AND ${w}`),
+    hogql(`SELECT toDate(timestamp) AS d, uniq(distinct_id) FROM events WHERE event = '$pageview' AND ${w} GROUP BY d ORDER BY d`),
+    hogql(`SELECT ${CHANNEL} AS c, uniq(properties.$session_id) AS n FROM events WHERE event = '$pageview' AND ${w} GROUP BY c ORDER BY n DESC LIMIT 8`),
+    hogql(`SELECT properties.$pathname AS p, count() AS n, uniq(distinct_id) AS u FROM events WHERE event = '$pageview' AND ${w} GROUP BY p ORDER BY n DESC LIMIT 12`),
+    hogql(`SELECT event, count(), uniq(properties.$session_id) FROM events WHERE event IN ('offlab_add_to_cart', 'offlab_checkout_started', 'offlab_order_completed', 'offlab_inquiry_sent', 'offlab_voucher_checkout_started') AND timestamp >= now() - INTERVAL ${days} DAY GROUP BY event`),
+  ]);
+  const [v = 0, pv = 0, se = 0] = tot[0] || [];
+  const events = {};
+  for (const [name, n, sessions] of ev) events[name.replace("offlab_", "")] = { n, sessions };
+  return {
+    days, visitors: v, pageviews: pv, sessions: se,
+    daily: daily.map(([d, n]) => ({ d, n })),
+    channels: ch.map(([c, n]) => ({ c, n })),
+    pages: pages.map(([p, n, u]) => ({ p: p || "/", n, u })),
+    events,
+  };
+}
+
 export default async (req) => {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/$/, "");
@@ -156,6 +202,12 @@ export default async (req) => {
       for (const o of orders) if (o.voucher?.code && usage[o.voucher.code]) o.voucher.used = usage[o.voucher.code].used;
       const abandoned = ours.filter((s) => s.status === "expired").length;
       return json(200, { days, orders, abandoned, live: sessions[0]?.livemode ?? null, now: Math.floor(Date.now() / 1000) });
+    }
+    if (path === "/api/admin/traffic" && req.method === "GET") {
+      if (!process.env.POSTHOG_API_KEY) return json(503, { error: "V Netlify chýba premenná POSTHOG_API_KEY (Personal API key z PostHogu, iba na čítanie)." });
+      const days = Math.min(Math.max(Number.parseInt(url.searchParams.get("dni"), 10) || DAYS, 1), 365);
+      try { return json(200, await traffic(days)); }
+      catch (e) { console.error("traffic", e.message); return json(502, { error: "PostHog neodpovedá: " + e.message }); }
     }
     if (path === "/api/admin/order" && req.method === "POST") {
       const b = await req.json();
@@ -194,4 +246,4 @@ export default async (req) => {
   }
 };
 
-export const config = { path: ["/api/admin/login", "/api/admin/logout", "/api/admin/data", "/api/admin/order", "/api/admin/confirm"] };
+export const config = { path: ["/api/admin/login", "/api/admin/logout", "/api/admin/data", "/api/admin/traffic", "/api/admin/order", "/api/admin/confirm"] };

@@ -95,3 +95,18 @@ button.kpi:hover{border-color:rgba(255,255,255,.2)}
   .kv{grid-template-columns:100px 1fr}
 }
 .linkbtn{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer}
+
+/* návštevnosť */
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wcard{background:#111;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.wcard.wide{grid-column:span 2}
+.wcard h3{margin:0;font-size:14px;font-weight:600}
+.wbars{display:flex;flex-direction:column;gap:8px}
+.wbar{display:grid;grid-template-columns:120px 1fr 56px;gap:10px;align-items:center;font-size:13px}
+.wt{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.wt i{display:block;height:100%;background:#B98A6A;border-radius:4px}
+.wv{text-align:right}
+.wdays{display:flex;align-items:flex-end;gap:3px;height:140px}
+.wdays span{flex:1;height:100%;display:flex;align-items:flex-end}
+.wdays i{display:block;width:100%;background:#B98A6A;border-radius:3px 3px 0 0;min-height:3px}
+@media (max-width:760px){.wgrid{grid-template-columns:1fr}.wcard.wide{grid-column:auto}.wbar{grid-template-columns:96px 1fr 44px}}

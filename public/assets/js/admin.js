@@ -55,6 +55,7 @@
   }
 
   function render(){
+    if(state.tab==='web') return renderWeb();
     var s=stats(), D=state.data;
     var list=(state.tab==='poukaz'?s.vouchers:s.orders);
     var shown=list.filter(match);
@@ -73,7 +74,7 @@
       +'<button class="kpi" data-go="prevod"><span class="l">Čaká na platbu prevodom</span><span class="v num">'+s.wait.length+'</span><span class="s">'+eur(s.wait.reduce(function(a,x){return a+x.total;},0))+'</span></button>'
       +'<button class="kpi" data-tab-go="poukaz"><span class="l">Predané poukazy</span><span class="v num">'+eur(s.vrev)+'</span><span class="s">'+s.vouchers.length+' ks · uplatnené '+used+'</span></button>'
       +'</section>'
-      +'<div class="adm-bar"><div class="tabs" role="tablist"><button role="tab" data-tab="objednavka" aria-selected="'+(state.tab==='objednavka')+'">Objednávky '+s.orders.length+'</button><button role="tab" data-tab="poukaz" aria-selected="'+(state.tab==='poukaz')+'">Poukazy '+s.vouchers.length+'</button></div>'
+      +'<div class="adm-bar"><div class="tabs" role="tablist"><button role="tab" data-tab="objednavka" aria-selected="'+(state.tab==='objednavka')+'">Objednávky '+s.orders.length+'</button><button role="tab" data-tab="poukaz" aria-selected="'+(state.tab==='poukaz')+'">Poukazy '+s.vouchers.length+'</button><button role="tab" data-tab="web" aria-selected="false">Návštevnosť</button></div>'
       +'<div class="chips">'+chips.map(function(c){return '<button data-f="'+c[0]+'" aria-pressed="'+(state.filter===c[0])+'">'+c[1]+' <span class="num">'+c[2]+'</span></button>';}).join('')+'</div>'
       +'<input class="adm-search" type="search" placeholder="Hľadať meno, číslo, e-mail, produkt" value="'+esc(state.q)+'" data-q></div>';
     if(!shown.length){
@@ -94,7 +95,7 @@
 
   function bind(){
     app.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){state.filter=b.dataset.f;render();};});
-    app.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){state.tab=b.dataset.tab;state.filter=state.tab==='poukaz'?'vsetky':'aktivne';render();};});
+    app.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){state.tab=b.dataset.tab;state.filter=state.tab==='poukaz'?'vsetky':'aktivne';if(state.tab==='web'){loadWeb();}else render();};});
     app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){state.tab='objednavka';state.filter=b.dataset.go;render();};});
     app.querySelectorAll('[data-tab-go]').forEach(function(b){b.onclick=function(){state.tab='poukaz';state.filter='vsetky';render();};});
     var q=$('[data-q]',app); q.oninput=function(){state.q=q.value;var p=q.selectionStart;render();var n=$('[data-q]',app);n.focus();n.setSelectionRange(p,p);};
@@ -102,6 +103,50 @@
     $('[data-reload]',app).onclick=load;
     $('[data-logout]',app).onclick=function(){api('logout',{method:'POST'}).finally(function(){state.data=null;showLogin();});};
     app.querySelectorAll('tr.row').forEach(function(r){r.onclick=function(){openDetail(r.dataset.id);};r.onkeydown=function(e){if(e.key==='Enter')openDetail(r.dataset.id);};});
+  }
+
+
+  // ---------- návštevnosť (PostHog)
+  var PAGE_NAMES={'/':'Úvod','/frostbox':'frostbox.','/ruby':'ruby.','/tempo':'tempo.','/produkty':'Produkty','/kosik':'Košík','/pokladna':'Pokladňa','/realizacie':'Realizácie','/blog':'Blog','/o-nas':'O nás','/poukazy':'Poukazy','/objednavka':'Dopyt'};
+  function num(n){return Number(n||0).toLocaleString('sk-SK');}
+  function pct(a,b){return b?Math.round(a/b*100)+' %':'—';}
+  function loadWeb(){
+    state.web=null; renderWeb();
+    api('traffic?dni='+state.days).then(function(j){state.web=j;renderWeb();}).catch(function(x){ if(x.message!=='login'){ state.web={error:x.message}; renderWeb(); } });
+  }
+  function bars(rows,label,val){
+    var max=Math.max.apply(null,rows.map(val).concat([1]));
+    return '<div class="wbars">'+rows.map(function(r){return '<div class="wbar"><span class="wl">'+esc(label(r))+'</span><span class="wt"><i style="width:'+Math.max(2,Math.round(val(r)/max*100))+'%"></i></span><span class="wv num">'+num(val(r))+'</span></div>';}).join('')+'</div>';
+  }
+  function renderWeb(){
+    var W=state.web, D=state.data||{};
+    var html='<header class="adm-top"><img src="assets/img/logo-offlab.png" alt="OFF. Lab"><span class="t">Návštevnosť</span><span class="sp"></span>'
+      +'<select data-days aria-label="Obdobie">'+[7,30,90,365].map(function(n){return '<option value="'+n+'"'+(n===state.days?' selected':'')+'>Posledných '+n+' dní</option>';}).join('')+'</select>'
+      +'<button class="adm-btn" data-reload>Obnoviť</button><a class="adm-btn" href="index.html">Web</a><button class="adm-btn" data-logout>Odhlásiť</button></header><main class="adm-main">'
+      +'<div class="adm-bar"><div class="tabs" role="tablist"><button role="tab" data-tab="objednavka" aria-selected="false">Objednávky</button><button role="tab" data-tab="poukaz" aria-selected="false">Poukazy</button><button role="tab" data-tab="web" aria-selected="true">Návštevnosť</button></div></div>';
+    if(!W){ html+='<div class="empty">Načítavam návštevnosť…</div>'; }
+    else if(W.error){ html+='<div class="adm-msg">'+esc(W.error)+'</div>'; }
+    else {
+      var e=W.events||{}, g=function(k){return (e[k]||{}).n||0;}, gs=function(k){return (e[k]||{}).sessions||0;};
+      html+='<section class="kpis">'
+        +'<div class="kpi"><span class="l">Návštevníci</span><span class="v num">'+num(W.visitors)+'</span><span class="s">'+num(W.sessions)+' návštev · '+num(W.pageviews)+' zobrazení stránok</span></div>'
+        +'<div class="kpi"><span class="l">Pridané do košíka</span><span class="v num">'+num(g('add_to_cart'))+'</span><span class="s">'+pct(gs('add_to_cart'),W.sessions)+' návštev</span></div>'
+        +'<div class="kpi"><span class="l">Začaté platby</span><span class="v num">'+num(g('checkout_started'))+'</span><span class="s">zaplatené: '+num(g('order_completed'))+'</span></div>'
+        +'<div class="kpi accent"><span class="l">Dopyty na vane</span><span class="v num">'+num(g('inquiry_sent'))+'</span><span class="s">poukazy v pokladni: '+num(g('voucher_checkout_started'))+'</span></div>'
+        +'</section>';
+      html+='<section class="wgrid">'
+        +'<div class="wcard wide"><h3>Návštevníci za deň</h3>'+(W.daily.length?'<div class="wdays">'+(function(){var m=Math.max.apply(null,W.daily.map(function(x){return x.n;}).concat([1]));return W.daily.map(function(x){var p=x.d.split('-');return '<span title="'+(+p[2])+'. '+(+p[1])+'.: '+x.n+'"><i style="height:'+Math.max(3,Math.round(x.n/m*100))+'%"></i></span>';}).join('');})()+'</div>':'<p class="muted">Zatiaľ žiadne dáta.</p>')+'</div>'
+        +'<div class="wcard"><h3>Odkiaľ prišli</h3>'+(W.channels.length?bars(W.channels,function(r){return r.c;},function(r){return r.n;}):'<p class="muted">Zatiaľ žiadne dáta.</p>')+'</div>'
+        +'<div class="wcard"><h3>Nákupný lievik</h3>'+bars([{l:'Návštevy',n:W.sessions},{l:'Do košíka',n:gs('add_to_cart')},{l:'Pokladňa',n:gs('checkout_started')},{l:'Zaplatené',n:gs('order_completed')}],function(r){return r.l;},function(r){return r.n;})+'<p class="muted" style="font-size:12px;margin:8px 0 0">Počty návštev, v ktorých sa krok stal.</p></div>'
+        +'<div class="wcard wide"><h3>Najnavštevovanejšie stránky</h3>'+(W.pages.length?'<table class="tbl"><thead><tr><th>Stránka</th><th class="r">Zobrazenia</th><th class="r">Návštevníci</th></tr></thead><tbody>'+W.pages.map(function(r){var k=r.p.replace(/\.html$/,'').replace(/\/$/,'')||'/';return '<tr><td>'+esc(PAGE_NAMES[k]||k)+' <span class="muted">'+esc(k)+'</span></td><td class="r num">'+num(r.n)+'</td><td class="r num">'+num(r.u)+'</td></tr>';}).join('')+'</tbody></table>':'<p class="muted">Zatiaľ žiadne dáta.</p>')+'</div>'
+        +'</section><p class="muted" style="margin:0;font-size:12px">Dáta z PostHogu, iba offlab.sk. Meranie bez cookies, ten istý človek sa každý deň počíta znova. Ľudia s blokovačom reklám sa nezapočítajú.</p>';
+    }
+    html+='</main>';
+    app.innerHTML=html;
+    app.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){state.tab=b.dataset.tab;state.filter=state.tab==='poukaz'?'vsetky':'aktivne';if(state.tab==='web'){loadWeb();}else if(state.data){render();}else{load();}};});
+    $('[data-days]',app).onchange=function(e){state.days=parseInt(e.target.value,10);loadWeb();};
+    $('[data-reload]',app).onclick=loadWeb;
+    $('[data-logout]',app).onclick=function(){api('logout',{method:'POST'}).finally(function(){state.data=null;state.tab='objednavka';showLogin();});};
   }
 
   // ---------- detail
