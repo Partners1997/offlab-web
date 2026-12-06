@@ -54,12 +54,12 @@ def eur(cents):
     return (s[:-3] if s.endswith(",00") else s) + " €"
 
 
-def buy_block(sku=None, choices=None, label="Do košíka"):
+def buy_block(sku=None, choices=None, label="Do košíka", choice_label="Model"):
     """Výber variantu + tlačidlo Do košíka. sku = jeden produkt, choices = zoznam SKU na výber."""
     sel = ""
     if choices:
         opts = "".join(f'<option value="{c}">{SHOP["products"][c]["name"].replace("ruby. ", "")} · {eur(SHOP["products"][c]["price"])}</option>' for c in choices)
-        sel += f'<label class="field buy-field"><span class="label">Model</span><select data-sku>{opts}</select></label>'
+        sel += f'<label class="field buy-field"><span class="label">{choice_label}</span><select data-sku>{opts}</select></label>'
         prod = SHOP["products"][choices[0]]
     else:
         prod = SHOP["products"][sku]
@@ -837,6 +837,55 @@ def ruby():
                 "ruby.html", "ruby", body, RUBY_LD)
 
 
+AIR_ROWS = [("Rozmery", "160 × 80 × 70 cm nafúknutá"), ("Objem vody", "380 až 570 l"),
+            ("Materiál", "5-vrstvové drop-stitch PVC, odolné voči UV"), ("Tvar", "šikmá strana na opretie chrbta"),
+            ("Pre koho", "1 osoba v polosede"), ("Nafúknutie", "do 8 minút ručnou pumpou"),
+            ("V balení", "taška, obojsmerná pumpa, súprava na opravu"),
+            ("Chladenie", "ľad, alebo chladič Chiller Ultra v sete"),
+            ("Doručenie", "kuriérom, set s chladičom dovezieme a nainštalujeme")]
+
+
+def air_page():
+    gal = gallery_tiles([("frostbox-air-g1", "frostbox. air v Recovery Room by OFF. na evente"),
+                         ("frostbox-air-g2", "frostbox. air s krytom, pohľad zboku"),
+                         ("frostbox-air-g3", "Vane frostbox. air v sprchách OFF. Studio"),
+                         ("frostbox-air-set", "frostbox. air spolu s chladičom Chiller Ultra")])
+    choose = buy_block(choices=["frostbox-air", "frostbox-air-set"], choice_label="Varianta")
+    body = f'''<section class="line-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / frostbox. air</div>
+    <h1 class="h1">frostbox<span class="dot">.</span> air<span class="h1-kw">Nafukovacia ochladzovacia vaňa</span></h1>
+  </div>
+</section>
+<section class="variant" id="air">
+  <div class="variant-in">
+    <div class="img has-photo sq">{photo("frostbox-air", "Nafukovacia ochladzovacia vaňa frostbox. air", sizes="(max-width: 900px) 100vw, 60vw")}</div>
+    <div class="variant-txt">
+      <span class="label" style="color:#C9B39E">Nafukovacia vaňa</span>
+      <h2 class="n">frostbox<span class="dot">.</span> air</h2>
+      <p style="margin:0;color:#D6D6D6">Ľahká vaňa, ktorú ručnou pumpou nafúkneš do 8 minút a po použití ju zbalíš do tašky. Steny z drop-stitch materiálu sú po nafúknutí pevné, dá sa o ne oprieť a vodu izolujú, takže dlhšie ostane studená. Šikmá strana slúži ako opierka chrbta. Hodí sa do bytu, na chatu, do šatne aj na event. Rovnaké vane vozíme v Recovery Room by OFF. na preteky a firemné akcie. Do vane naleješ studenú vodu s ľadom, alebo k nej pripojíš chladič Chiller Ultra a vodu ti vychladí aj udrží od 3 °C sám.</p>
+      <ul>{"".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in AIR_ROWS)}</ul>
+      <div class="price-row"><span class="price">699 € s DPH</span></div>
+      <p style="margin:0;color:#D6D6D6">Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a>: <b style="color:#fff">2 490 € s DPH</b>, vaňa je v ňom za cenu chladiča.</p>
+      {choose}
+    </div>
+  </div>
+</section>
+<section class="air-gal"><div class="pdp-thumbs">{gal}</div></section>
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Ľad sa minie<span class="dot">.</span> <span class="grey">Chladič nie. Ak chceš chlad každý deň, vezmi vaňu v sete s Chiller Ultra.</span></p></div>
+</section>
+{cta_band()}
+'''
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+        _product("frostbox. air", "Nafukovacia ochladzovacia vaňa 160 × 80 × 70 cm z drop-stitch PVC, s taškou, pumpou a súpravou na opravu", "699.00", "frostbox-air.html", photo="frostbox-air", sku="frostbox-air"),
+        _product("frostbox. air + Chiller Ultra", "Set nafukovacej ochladzovacej vane frostbox. air a chladiča Chiller Ultra", "2490.00", "frostbox-air.html", photo="frostbox-air-set", sku="frostbox-air-set"),
+        breadcrumb([("Domov", "index.html"), ("Chlad", "frostbox.html"), ("frostbox. air", "frostbox-air.html")])]}, ensure_ascii=False) + '</script>\n'
+    return page("Nafukovacia ľadová vaňa frostbox. air | OFF. Lab",
+                "Nafukovacia ochladzovacia vaňa frostbox. air za 699 € s taškou, pumpou a súpravou na opravu. Set s chladičom Chiller Ultra za 2 490 € s DPH.",
+                "frostbox-air.html", "frostbox", body, ld)
+
+
 CHILLER_ROWS = [("Chladenie", "3 kW, kompresor 1 HP"), ("Ohrev", "4 kW"), ("Teplota vody", "3 až 40 °C"),
                 ("Vychladenie", "300 l z 20 na 3 °C za 3,5 h"), ("Filtrácia", "filter 20 µm a ozón"),
                 ("Čerpadlo", "24 V DC, 150 W"), ("Krytie", "IPX5, odolný voči UV"), ("Hlučnosť", "50 dB"),
@@ -1444,7 +1493,7 @@ def feeds():
 
 
 def extras():
-    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "chiller-ultra.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "chiller-ultra.html", "frostbox-air.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     today = __import__("datetime").date.today().isoformat()
@@ -1472,6 +1521,7 @@ if __name__ == "__main__":
         write(it["slug"], ruby_item(it))
     write("ruby-glow.html", glow_page())
     write("chiller-ultra.html", chiller_page())
+    write("frostbox-air.html", air_page())
     write("tempo.html", tempo())
     write("co-je-pre-mna.html", compare())
     write("objednavka.html", order())

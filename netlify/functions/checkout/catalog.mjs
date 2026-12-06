@@ -44,6 +44,18 @@ export default {
    "delivery": "install",
    "url": "chiller-ultra.html"
   },
+  "frostbox-air": {
+   "name": "frostbox. air",
+   "price": 69900,
+   "delivery": "parcel",
+   "url": "frostbox-air.html"
+  },
+  "frostbox-air-set": {
+   "name": "frostbox. air + Chiller Ultra",
+   "price": 249000,
+   "delivery": "install",
+   "url": "frostbox-air.html"
+  },
   "drops": {
    "name": "podložka drops.",
    "price": 30900,

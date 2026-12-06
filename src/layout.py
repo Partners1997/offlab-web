@@ -124,7 +124,7 @@ def header(active=""):
       </div>
     </div>
     <div class="mega-cards">
-      {mega_card("frostbox.html", dot("frostbox."), ["frostbox.", "frostbox. pro", "frostbox. steel", "frostbox. steel pro"], "tub")}
+      {mega_card("frostbox.html", dot("frostbox."), ["frostbox.", "frostbox. pro", "frostbox. steel", "frostbox. steel pro", "frostbox. air"], "tub")}
       {mega_card("ruby.html", dot("ruby."), ["ruby. panely", "ruby. glow"], "panel")}
       {mega_card("tempo.html", dot("tempo."), ["tempo. pro", "tempo. air", "tempo. beat"], "pants")}
     </div>
