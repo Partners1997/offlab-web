@@ -144,7 +144,7 @@ export function statusMail(o, status, extra, site) {
 export async function send({ to, name, subject, html, bcc = true, attachments }) {
   const key = process.env.BREVO_API_KEY;
   if (!key) return { ok: false, error: "BREVO_API_KEY chýba" };
-  const seller = process.env.SELLER_EMAIL || "daniel@offstudio.sk";
+  const seller = process.env.SELLER_EMAIL || "daniel@offlab.sk";
   const payload = {
     sender: { name: "OFF. Lab", email: process.env.BREVO_SENDER || seller },
     replyTo: { email: seller, name: "OFF. Lab" },

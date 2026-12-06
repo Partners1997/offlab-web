@@ -9,7 +9,7 @@ SITE = {
     "url": "https://offlab.sk",          # [OVERIŤ] finálna doména
     "phone": "+421 917 358 970",
     "phone_href": "+421917358970",
-    "email": "info@offstudio.sk",
+    "email": "daniel@offlab.sk",
     "instagram": "https://www.instagram.com/off.labsk/",
     "studio_url": "https://www.offstudio.sk",
     "company": "OFF contrast studio Bratislava s. r. o.",

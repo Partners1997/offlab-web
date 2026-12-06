@@ -49,7 +49,7 @@ export default async (req) => {
   let mailed = false;
   if (process.env.BREVO_API_KEY) {
     try {
-      const sellerEmail = process.env.SELLER_EMAIL || "daniel@offstudio.sk";
+      const sellerEmail = process.env.SELLER_EMAIL || "daniel@offlab.sk";
       const res = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },

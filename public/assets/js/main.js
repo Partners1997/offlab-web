@@ -580,7 +580,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
       })
       .catch(function (e2) {
         btn.disabled = false; btn.textContent = 'Potvrdiť odstúpenie od zmluvy';
-        sendErr.textContent = e2.message + ' Skús to znova alebo napíš na daniel@offstudio.sk.'; sendErr.hidden = false;
+        sendErr.textContent = e2.message + ' Skús to znova alebo napíš na daniel@offlab.sk.'; sendErr.hidden = false;
       });
   });
 })();
