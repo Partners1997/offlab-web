@@ -454,10 +454,10 @@ def breadcrumb(items):
 
 
 TEMPO_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-    _product("tempo. pro", "Kompresné nohavice s jednou riadiacou jednotkou a 8 komorami", "619.00", "tempo.html#pro", photo="tempo-pro", sku="tempo-pro"),
-    _product("tempo. air", "Bezdrôtové kompresné nohavice s dvoma samostatnými jednotkami", "549.00", "tempo.html#air", photo="tempo-air", sku="tempo-air"),
-    _product("tempo. beat", "Masážna pištoľ, väčší model", "219.00", "tempo.html#beat", sku="tempo-beat"),
-    _product("tempo. beat mini", "Masážna pištoľ, menší model", "119.00", "tempo.html#beat-mini", photo="tempo-beat-mini", sku="tempo-beat-mini"),
+    _product("tempo. pro", "Kompresné nohavice s jednou riadiacou jednotkou a 8 komorami, tlak 30 až 260 mmHg, 6 programov, ovládanie cez displej a appku", "619.00", "tempo.html#pro", photo="tempo-pro", sku="tempo-pro"),
+    _product("tempo. air", "Bezdrôtové kompresné nohavice s dvoma samostatnými jednotkami, 4 komory na každej nohe, tlak 30 až 240 mmHg, 5 programov", "549.00", "tempo.html#air", photo="tempo-air", sku="tempo-air"),
+    _product("tempo. beat", "Masážna pištoľ s 30 rýchlosťami a bezuhlíkovým motorom, výdrž batérie 3 až 4 hodiny", "219.00", "tempo.html#beat", sku="tempo-beat"),
+    _product("tempo. beat mini", "Malá masážna pištoľ so 4 rýchlosťami a 4 nadstavcami, výdrž batérie až 8 hodín, nabíjanie cez USB-C", "119.00", "tempo.html#beat-mini", photo="tempo-beat-mini", sku="tempo-beat-mini"),
 ]}, ensure_ascii=False) + '</script>\n'
 
 FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
@@ -524,7 +524,7 @@ def catalog():
 {cta_band()}
 '''
     return page("Produkty: vane, red light, kompresia | OFF. Lab",
-                "frostbox., ruby. a tempo. Ochladzovacie vane, red light panely a maska, kompresné nohavice a masážne pištole.",
+                "frostbox., ruby. a tempo. Ochladzovacie vane, red light panely a maska, kompresné nohavice a masážne pištole. Vane a veľké panely s dovozom v cene.",
                 "produkty.html", "", body)
 
 
@@ -733,7 +733,7 @@ def ruby_item(it):
         extra = f'<p style="margin:0;color:#BDBDBD">Stojan k tomuto panelu: <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]} s DPH)</p>'
         tag = "Red light panel"
     else:
-        rows = [("Určený", it["size"]), ("Doručenie", delivery)]
+        rows = [("Určený", it["size"]), ("Poloha panelu", "zvislo aj vodorovne, otáčanie o 360°"), ("Výška", "elektricky, ovládačom" if sku == "ms-300-pro" else "nastaviteľná ručne"), ("Doručenie", delivery)]
         extra = ""
         tag = "Stojan na panel"
     cur = ' aria-current="page"'
@@ -744,7 +744,7 @@ def ruby_item(it):
     <h1 class="h1">{_ruby_name(it)}</h1>
   </div>
 </section>
-{variant("detail", it["kind"], _ruby_name(it), tag, it["use"], rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
+{variant("detail", it["kind"], _ruby_name(it), tag, it.get("long", it["use"]), rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
 {panel_details(it) if it["kind"] == "panel" else ""}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie veľkosti</span><div>{others}</div></div></section>
 <section class="detail-band" style="padding-bottom:0">
@@ -756,7 +756,11 @@ def ruby_item(it):
         breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), (it["name"], it["slug"])])]}, ensure_ascii=False) + '</script>\n'
     plain = ("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"]
     title = f'{plain} · {it["size"]} | OFF. Lab'
-    return page(title, f'{it["name"] if it["name"].startswith("Stojan") else tag + " " + it["name"]}, {it["size"]}. {it["use"]} Cena {it["price"]} s DPH.', it["slug"], "ruby", body, ld)
+    if it["kind"] == "panel":
+        desc = f'{tag} ruby. {it["name"]}, {it["size"]}, {RUBY_SPECS[sku]["leds"]} LED, 8 vlnových dĺžok. {it["use"]} Cena {it["price"]} s DPH.'
+    else:
+        desc = f'{it["name"]}, {it["size"]}. {it["use"]} Cena {it["price"]} s DPH.'
+    return page(title, desc, it["slug"], "ruby", body, ld)
 
 
 GLOW_MODES = '''<div class="modes">
@@ -846,10 +850,10 @@ def tempo():
   </div>
   <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
 </section>
-{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", "Jedna riadiaca jednotka pre obe nohy a 8 komôr, ktoré sa postupne stláčajú. Ľahneš si, zapneš program a necháš nohy oddychovať.", [("Komory", "8"), ("Ovládanie", "jedna jednotka pre obe nohy"), ("Batéria", "[X] sedení po 15 min [DOPLNIŤ]"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
-{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", "Bez káblov. Každá noha má vlastnú malú jednotku, takže sa môžeš voľne hýbať, aj na gauči alebo na cestách.", [("Ovládanie", "dve samostatné jednotky"), ("Komory", "[DOPLNIŤ]"), ("Batéria", "[X] sedení po 15 min [DOPLNIŤ]"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
-{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", "Pred tréningom na rozohriatie, po ňom na uvoľnenie. Silnejší model do fitness centra aj domov.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
-{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", "Malá a ľahká, zmestí sa do tašky na tréning.", [("Rýchlosti", "[DOPLNIŤ]"), ("Nadstavce", "[DOPLNIŤ]"), ("Batéria", "[DOPLNIŤ]")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
+{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", "Jedna riadiaca jednotka pre obe nohy a 8 komôr, ktoré sa postupne stláčajú. Ľahneš si, zapneš program a necháš nohy oddychovať. Tlak nastavíš od 30 do 260 mmHg a jednotlivé komory vieš vypnúť alebo zosilniť, keď chceš niektorú časť nohy vynechať alebo jej pridať. Na výber je 6 programov a čas od 10 do 90 minút, ovládaš ich na dotykovom displeji alebo v appke.", [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
+{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", "Bez hadíc a káblov. Každá noha má vlastnú malú jednotku so 4 komorami, takže sa môžeš voľne hýbať, aj na gauči alebo na cestách. Každú nohu nastavíš zvlášť na farebnom displeji alebo v appke: 5 programov a tlak od 30 do 240 mmHg. Jednotky sa dajú odopnúť a pracujú pod 45 dB, takže pri nich pokojne pozeráš film.", [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
+{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", "Pred tréningom na rozohriatie, po ňom na uvoľnenie stuhnutých svalov. Má 30 rýchlostí, takže si nastavíš jemnú masáž na lýtka aj silnejšiu na stehná a chrbát. Bezuhlíkový motor a batéria, ktorá vydrží 3 až 4 hodiny masáže. Silnejší model do fitness centra aj domov.", [("Rýchlosti", "30"), ("Motor", "bezuhlíkový"), ("Batéria", "2 500 mAh, 3 až 4 h"), ("Hmotnosť", "1,1 kg"), ("Nadstavce", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
+{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", "Malá a ľahká, zmestí sa do tašky na tréning. Má 4 rýchlosti a 4 nadstavce na rôzne partie. Batéria vydrží až 8 hodín masáže a nabíjaš ju cez USB-C, rovnakým káblom ako telefón.", [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Batéria", "až 8 h, nabíjanie USB-C")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Ťažké nohy po zápase<span class="dot">?</span> <span class="grey">Pol hodina v nohaviciach a na druhý deň sa budeš cítiť ako nový.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
@@ -950,7 +954,7 @@ def order():
 </section>
 '''
     return page("Objednávka a kontakt | OFF. Lab",
-                "Napíš nám, o čo máš záujem. Ozveme sa, dohodneme model, termín, doručenie a inštaláciu.",
+                "Napíš nám, o čo máš záujem. Ozveme sa a dohodneme model, termín, doručenie a inštaláciu. Firmám pripravíme ponuku na mieru.",
                 "objednavka.html", "", body)
 
 
