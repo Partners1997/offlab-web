@@ -22,6 +22,39 @@ function linkMail(url, site, isNew) {
   });
 }
 
+// Uvítací e-mail po dokončení registrácie. Posiela sa raz, pri vzniku účtu.
+function welcomeMail(site, name, discount) {
+  const F = "font-family:Arial,Helvetica,sans-serif";
+  const first = (name || "").trim().split(/\s+/)[0];
+  const btn = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:8px 0"><tr><td style="border-radius:999px;background:#000;border:1px solid #000"><a href="${esc(href)}" style="display:inline-block;padding:13px 24px;${F};font-size:15px;font-weight:bold;color:#fff;text-decoration:none;border-radius:999px">${label}</a></td></tr></table>`;
+  const head = (t) => `<div style="${F};font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9C7759;font-weight:bold;margin-bottom:10px">${t}</div>`;
+  const line = (href, t, d) => `<tr><td style="padding:12px 0;border-bottom:1px solid #ECE7E2;${F};font-size:14px;line-height:1.5;color:#333"><a href="${esc(site + href)}" style="color:#000;font-weight:bold;text-decoration:none">${t}</a><br>${d}</td><td align="right" valign="middle" style="padding:12px 0 12px 12px;border-bottom:1px solid #ECE7E2;${F};font-size:14px;white-space:nowrap"><a href="${esc(site + href)}" style="color:#000">Pozrieť</a></td></tr>`;
+  const offer = discount
+    ? `<tr><td style="padding:24px 32px 0 32px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#8A5A40;border-radius:12px"><tr><td style="padding:22px 24px;${F};color:#fff"><div style="font-size:20px;font-weight:bold;line-height:1.25">5 % na prvú objednávku</div><div style="font-size:14px;line-height:1.6;margin-top:6px;color:#F3E9E2">Kód netreba. Prihlás sa do účtu, vlož produkt do košíka a v pokladni sa zľava odpočíta sama. Platí na všetko vrátane vaní a panelov, okrem darčekových poukazov.</div></td></tr></table></td></tr>`
+    : "";
+  const body = `${offer}
+<tr><td style="padding:20px 32px 0 32px">${btn(site + "/produkty.html", discount ? "Vybrať produkt" : "Pozrieť produkty")}</td></tr>
+<tr><td style="padding:28px 32px 0 32px">${head("Čím začať")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+${line("/frostbox.html", "frostbox.", "Ľadové vane s chladením do 3 °C. Voda je studená vždy, keď prídeš.")}
+${line("/ruby.html", "ruby.", "Red light panely od malého na tvár po celotelový.")}
+${line("/tempo.html", "tempo.", "Kompresné nohavice a masážne pištole na nohy po tréningu.")}
+${line("/co-je-pre-mna.html", "Nevieš, čo si vybrať?", "Krátky sprievodca podľa toho, čo od regenerácie chceš.")}
+</table></td></tr>
+<tr><td style="padding:28px 32px 0 32px">${head("V účte nájdeš")}<div style="${F};font-size:14px;line-height:1.7;color:#333">Stav objednávky a sledovanie zásielky, faktúry na stiahnutie, záruku ku každému produktu a údaje do pokladne vyplnené za teba. Prihlásiš sa cez <a href="${esc(site)}/ucet.html" style="color:#000">offlab.sk/ucet</a> odkazom z e-mailu, heslo si pamätať nemusíš.</div></td></tr>
+<tr><td style="padding:28px 32px 0 32px">${head("Najprv to vyskúšaj")}<div style="${F};font-size:14px;line-height:1.7;color:#333">Vaňu, saunu aj red light si vieš vyskúšať v OFF. Studio v Banskej Bystrici skôr, než si niečo kúpiš domov.</div></td></tr>`;
+  const note = discount ? `Novinky a ponuky ti posielame, lebo si s nimi súhlasil pri registrácii. Súhlas zrušíš kedykoľvek v <a href="${esc(site)}/ucet.html" style="color:#7A7A7A">účte</a>.<br><br>` : "";
+  return {
+    subject: discount ? "Tvojich 5 % na prvú objednávku je pripravených" : "Tvoj účet v OFF. Lab je hotový",
+    html: layout({
+      site, footerNote: note,
+      preheader: discount ? "Kód netreba, zľava sa odpočíta v pokladni." : "Objednávky, faktúry a záruka na jednom mieste.",
+      title: `Vitaj${first ? ", " + esc(first) : ""}<span style="color:#9C7759">.</span>`,
+      intro: discount ? "Účet máš hotový a zľava je na ňom pripísaná." : "Účet máš hotový. Objednávky, faktúry aj záruku odteraz nájdeš na jednom mieste.",
+      body,
+    }),
+  };
+}
+
 function payState(s) {
   const pi = s.payment_intent, ch = pi && typeof pi === "object" ? pi.latest_charge : null;
   if (ch && typeof ch === "object" && ch.refunded) return "vratena";
@@ -83,6 +116,9 @@ export default async (req) => {
       if (o.c && acct.metadata?.marketing !== "1") {
         await A.updateAccount(acct.id, { metadata: { marketing: "1", marketing_cas: new Date().toISOString(), marketing_text: CONSENT_TEXT.slice(0, 480) } });
         await A.setNewsletter(o.e, acct.name || o.n, true);
+      }
+      if (isNew) {
+        try { await send({ to: o.e, name: acct.name || o.n || undefined, ...welcomeMail(site, acct.name || o.n, !!o.c), bcc: false }); } catch (e) { console.error("welcome mail", e); }
       }
       return json(200, { ok: true, isNew }, { "set-cookie": A.sessionCookie(o.e) });
     }
