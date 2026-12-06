@@ -874,7 +874,7 @@ def air_page():
       {pts(["**Nafúkneš ju do 8 minút** ručnou pumpou, po použití ju zbalíš do tašky", "**Pevné steny z drop-stitch materiálu**, dá sa o ne oprieť a vodu izolujú", "**Šikmá strana** slúži ako opierka chrbta", "**Do bytu, na chatu, do šatne aj na event**", "**Overená v Recovery Room by OFF.** na pretekoch a firemných akciách", "**S chladičom Chiller Ultra drží vodu od 3 °C sama**, inak chladíš ľadom"])}
       <ul>{"".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in AIR_ROWS)}</ul>
       <div class="price-row"><span class="price">699 € s DPH</span></div>
-      <p style="margin:0;color:#D6D6D6">Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a>: <b style="color:#fff">2 490 € s DPH</b>, vaňa je v ňom za cenu chladiča.</p>
+      <p style="margin:0;color:#D6D6D6">Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a>: <b style="color:#fff">2 990 € s DPH</b>, oproti kúpe zvlášť ušetríš 199 €.</p>
       {choose}
     </div>
   </div>
@@ -887,10 +887,10 @@ def air_page():
 '''
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
         _product("frostbox. air", "Nafukovacia ochladzovacia vaňa 160 × 80 × 70 cm z drop-stitch PVC, s taškou, pumpou a súpravou na opravu", "699.00", "frostbox-air.html", photo="frostbox-air", sku="frostbox-air"),
-        _product("frostbox. air + Chiller Ultra", "Set nafukovacej ochladzovacej vane frostbox. air a chladiča Chiller Ultra", "2490.00", "frostbox-air.html", photo="frostbox-air-set", sku="frostbox-air-set"),
+        _product("frostbox. air + Chiller Ultra", "Set nafukovacej ochladzovacej vane frostbox. air a chladiča Chiller Ultra", "2990.00", "frostbox-air.html", photo="frostbox-air-set", sku="frostbox-air-set"),
         breadcrumb([("Domov", "index.html"), ("Chlad", "frostbox.html"), ("frostbox. air", "frostbox-air.html")])]}, ensure_ascii=False) + '</script>\n'
     return page("Nafukovacia ľadová vaňa frostbox. air | OFF. Lab",
-                "Nafukovacia ochladzovacia vaňa frostbox. air za 699 € s taškou, pumpou a súpravou na opravu. Set s chladičom Chiller Ultra za 2 490 € s DPH.",
+                "Nafukovacia ochladzovacia vaňa frostbox. air za 699 € s taškou, pumpou a súpravou na opravu. Set s chladičom Chiller Ultra za 2 990 € s DPH.",
                 "frostbox-air.html", "frostbox", body, ld)
 
 

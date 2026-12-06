@@ -52,7 +52,7 @@ export default {
   },
   "frostbox-air-set": {
    "name": "frostbox. air + Chiller Ultra",
-   "price": 249000,
+   "price": 299000,
    "delivery": "install",
    "url": "frostbox-air.html"
   },
