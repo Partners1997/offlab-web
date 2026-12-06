@@ -102,9 +102,24 @@ def clean_links(html):
     return _HREF.sub(sub, html)
 
 
+_IMG_V = {}
+
+
+def _img_ver(m):
+    """K obrázkom pridá odtlačok obsahu (?v=), aby sa po výmene fotky nenačítala stará z pamäte prehliadača."""
+    f = m.group(1)
+    if f not in _IMG_V:
+        try:
+            _IMG_V[f] = _v("img/" + f)
+        except OSError:
+            _IMG_V[f] = ""
+    return f"assets/img/{f}" + (f"?v={_IMG_V[f]}" if _IMG_V[f] else "")
+
+
 def write(name, html):
     if name.endswith(".html"):
         html = clean_links(html)
+        html = re.sub(r"(?<![/\w])assets/img/([\w.\-]+\.(?:jpg|jpeg|png|webp))(?![?\w])", _img_ver, html)
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(html)
     print("  ", name)
