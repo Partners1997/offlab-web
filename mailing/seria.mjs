@@ -44,7 +44,7 @@ export const MAILS = [
         item("", "Slovenská futbalová reprezentácia", "frostbox. pro na terase pri tíme. Ochladzovanie po tréningu a zápasoch."),
         item("", "Slovenská hokejová reprezentácia do 17 rokov", "Mobilná regeneračná zóna pri tíme: vaňa, sauna, kompresné nohavice a masáž."),
         item("", "HKM Zvolen", "Red light panel ruby. v regeneračnej miestnosti klubu."),
-        item("", "Dalibor Dvorský", "Red light panel ruby. na stojane v spálni."),
+        item("", "Dalibor Dvorský, NHL, St. Louis Blues", "Red light panel ruby. na stojane v spálni."),
         item("", "BB GYM 11 a Dracula Gym", "Ochladzovacie vane frostbox. pre členov fitness centier."),
       ])) +
       row(btn("/realizacie.html", "Pozrieť realizácie")) +
