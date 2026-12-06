@@ -902,14 +902,14 @@ CHILLER_ROWS = [("Chladenie", "3 kW, kompresor 1 HP"), ("Ohrev", "4 kW"), ("Tepl
 
 
 def chiller_page():
-    sizes = '<p class="size-note" style="margin:0">Pripojíš ho k vani cez rýchlospojky. Hodí sa k frostbox. a frostbox. steel aj k vlastnej vani.</p>'
+    sizes = '<p class="size-note" style="margin:0">Hodí sa k vaniam frostbox., frostbox. steel a frostbox. air. K vlastnej vani nie je určený. Pripojíš ho hadicami, ktoré dodávame, do 5 minút.</p>'
     body = f'''<section class="line-hero" style="padding-bottom:32px">
   <div style="display:flex;flex-direction:column;gap:16px">
     <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / Chiller Ultra</div>
     <h1 class="h1">Chiller Ultra<span class="h1-kw">Chladič k ochladzovacej vani</span></h1>
   </div>
 </section>
-{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Z obyčajnej vane spraví ľadovú**, ľad už nosiť nemusíš", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "**Filter a ozón** čistia vodu", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "**Dotykový displej** na nastavenie teploty"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
+{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Pripojíš ho do 5 minút** hadicami, ktoré dodávame", "**Ľad už nosiť nemusíš**, vodu schladí sám", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "**Filter a ozón** čistia vodu", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "**Dotykový displej** na nastavenie teploty"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Už máš vaňu<span class="dot">?</span> <span class="grey">Chladič k nej dovezieme, zapojíme a ukážeme ti, ako ho nastaviť.</span></p></div>
 </section>
