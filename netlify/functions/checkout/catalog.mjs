@@ -42,7 +42,7 @@ export default {
    "name": "Chiller Ultra",
    "price": 249000,
    "delivery": "install",
-   "url": "frostbox.html#prislusenstvo"
+   "url": "chiller-ultra.html"
   },
   "drops": {
    "name": "podložka drops.",

@@ -48,7 +48,7 @@ LINE_ART = {
 # --- produkty -----------------------------------------------------------------
 # price: text ceny; "[CENA]" = doplniť. vat: True = cena s DPH.
 FROSTBOX_MODELS = [
-    {"id": "frostbox", "temp_text": "Chladič Chiller Ultra má rozsah 3 až 40 °C. 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny. Potom teplotu drží sám. Ovládaš ju na displeji alebo v mobilnej appke.", "cool_val": "3,5 h", "cool_lbl": "Z 20 na 3 °C", "photo": "frostbox", "colors": True, "color_text": "Biela alebo čierna", "name": "frostbox.", "short": "frostbox.", "art": "tub",
+    {"id": "frostbox", "temp_text": "Chladič <a href=\"chiller-ultra.html\">Chiller Ultra</a> má rozsah 3 až 40 °C. 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny. Potom teplotu drží sám. Ovládaš ju na displeji alebo v mobilnej appke.", "cool_val": "3,5 h", "cool_lbl": "Z 20 na 3 °C", "photo": "frostbox", "colors": True, "color_text": "Biela alebo čierna", "name": "frostbox.", "short": "frostbox.", "art": "tub",
      "material": "Kompozit", "price": "4 290 €", "price_note": "s DPH · s chladičom Chiller Ultra · bez DPH 3 487,80 €",
      "dims": "200 × 80 × 66", "volume": "", "power": "",
      "desc": "Kompozitná vaňa s osobitným chladičom Chiller Ultra. Jednodielny CNC plášť z akrylátu, skleného vlákna a živice.",
@@ -58,7 +58,7 @@ FROSTBOX_MODELS = [
      "dims": "195 × 80 × 71", "volume": "", "power": "",
      "desc": "Kompozitná vaňa s integrovaným chladičom. Zapojíš do zásuvky a funguje. Polyuretánová izolácia drží stálu teplotu vody.",
      "gallery": [("frostbox-pro-g1", "frostbox. pro na terase, pohľad spredu"), ("frostbox-pro-g2", "frostbox. pro naplnená vodou, detail vane"), ("frostbox-pro-g3", "frostbox. pro zozadu, ovládací panel a chladič"), ("frostbox-pro-g4", "frostbox. pro v OFF. Studio")]},
-    {"id": "frostbox-steel", "temp_text": "Chladič Chiller Ultra má rozsah 3 až 40 °C. 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny. Potom teplotu drží sám. Ovládaš ju na displeji alebo v mobilnej appke.", "cool_val": "3,5 h", "cool_lbl": "Z 20 na 3 °C", "photo": "frostbox-steel", "colors": False, "color_text": "Prírodná nerez", "name": "frostbox. steel", "short": "steel", "art": "tub_steel",
+    {"id": "frostbox-steel", "temp_text": "Chladič <a href=\"chiller-ultra.html\">Chiller Ultra</a> má rozsah 3 až 40 °C. 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny. Potom teplotu drží sám. Ovládaš ju na displeji alebo v mobilnej appke.", "cool_val": "3,5 h", "cool_lbl": "Z 20 na 3 °C", "photo": "frostbox-steel", "colors": False, "color_text": "Prírodná nerez", "name": "frostbox. steel", "short": "steel", "art": "tub_steel",
      "material": "Nerezová oceľ 304", "price": "4 890 €", "price_note": "s DPH · s chladičom Chiller Ultra · bez DPH 3 975,61 €",
      "dims": "150 × 77 × 61", "volume": "", "power": "",
      "desc": "Oválna vaňa z nerezovej ocele 304 s osobitným chladičom Chiller Ultra. Nehrdzavie a ľahko sa udržiava v čistote.",
@@ -91,7 +91,7 @@ PRODUCTS = [
     {"line": "frostbox", "name": "frostbox<span class=\"dot\">.</span> pro", "desc": "Ochladzovacia vaňa · kompozit, integrovaný chladič", "price": "7 390 € s DPH", "art": "tub_pro", "photo": "frostbox-pro", "href": "frostbox.html?model=frostbox-pro"},
     {"line": "frostbox", "name": "frostbox<span class=\"dot\">.</span> steel", "desc": "Ochladzovacia vaňa · nerez, s chladičom", "price": "4 890 € s DPH", "art": "tub_steel", "photo": "frostbox-steel", "href": "frostbox.html?model=frostbox-steel"},
     {"line": "frostbox", "name": "frostbox<span class=\"dot\">.</span> steel pro", "desc": "Ochladzovacia vaňa · nerez, integrovaný chladič", "price": "6 090 € s DPH", "art": "tub_steel_pro", "photo": "frostbox-steel-pro", "href": "frostbox.html?model=frostbox-steel-pro"},
-    {"line": "frostbox", "name": "Chladič", "desc": "Chiller Ultra · z 20 na 3 °C za 3,5 h", "price": "2 490 € s DPH", "art": "chiller", "photo": "chiller-ultra", "href": "frostbox.html#prislusenstvo"},
+    {"line": "frostbox", "name": "Chladič", "desc": "Chiller Ultra · z 20 na 3 °C za 3,5 h", "price": "2 490 € s DPH", "art": "chiller", "photo": "chiller-ultra", "href": "chiller-ultra.html"},
     {"line": "frostbox", "name": "Podložka", "desc": "drops. · protišmyková, pod vaňu aj saunu", "price": "309 € s DPH", "art": "mat", "photo": "drops", "href": "frostbox.html#prislusenstvo"},
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> RL PRO 100", "desc": "Red light panel · 32 × 23 cm", "price": "296 € s DPH", "art": "panel", "photo": "ruby-rl-pro-100", "href": "ruby-rl-pro-100.html"},
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> RL PRO 300", "desc": "Red light panel · 92 × 23 cm", "price": "959 € s DPH", "art": "panel", "photo": "ruby-rl-pro-300", "href": "ruby-rl-pro-300.html"},
@@ -130,7 +130,7 @@ SHOP = {
         "frostbox-pro":       {"name": "frostbox. pro",        "price": 739000, "delivery": "install", "options": {"farba": ["Biela", "Čierna"]}, "url": "frostbox.html?model=frostbox-pro"},
         "frostbox-steel":     {"name": "frostbox. steel",      "price": 489000, "delivery": "install", "url": "frostbox.html?model=frostbox-steel"},
         "frostbox-steel-pro": {"name": "frostbox. steel pro",  "price": 609000, "delivery": "install", "url": "frostbox.html?model=frostbox-steel-pro"},
-        "chiller-ultra":      {"name": "Chiller Ultra",        "price": 249000, "delivery": "install", "url": "frostbox.html#prislusenstvo"},
+        "chiller-ultra":      {"name": "Chiller Ultra",        "price": 249000, "delivery": "install", "url": "chiller-ultra.html"},
         "drops":              {"name": "podložka drops.",      "price": 30900,  "delivery": "install", "url": "frostbox.html#prislusenstvo"},
         "rl-pro-100":         {"name": "ruby. RL PRO 100",     "price": 29600,  "delivery": "parcel",  "url": "ruby-rl-pro-100.html"},
         "rl-pro-300":         {"name": "ruby. RL PRO 300",     "price": 95900,  "delivery": "parcel",  "url": "ruby-rl-pro-300.html"},

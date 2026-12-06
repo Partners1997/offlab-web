@@ -486,7 +486,6 @@ FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "h
     _product("frostbox. pro", "Kompozitná ochladzovacia vaňa s integrovaným chladičom", "7390.00", "frostbox.html?model=frostbox-pro", photo="frostbox-pro", sku="frostbox-pro"),
     _product("frostbox. steel", "Nerezová ochladzovacia vaňa s chladičom Chiller Ultra", "4890.00", "frostbox.html?model=frostbox-steel", photo="frostbox-steel", sku="frostbox-steel"),
     _product("frostbox. steel pro", "Nerezová ochladzovacia vaňa s integrovaným chladičom", "6090.00", "frostbox.html?model=frostbox-steel-pro", photo="frostbox-steel-pro", sku="frostbox-steel-pro"),
-    _product("Chiller Ultra", "Chladič k ochladzovacím vaniam frostbox.", "2490.00", "frostbox.html#prislusenstvo", photo="chiller-ultra", sku="chiller-ultra"),
     _product("podložka drops.", "Protišmyková podložka pod vaňu alebo saunu", "309.00", "frostbox.html#prislusenstvo", photo="drops", sku="drops"),
 ]}, ensure_ascii=False) + '</script>\n'
 
@@ -651,7 +650,6 @@ def frostbox():
 <section id="prislusenstvo" style="padding:24px var(--pad) 0;display:flex;flex-direction:column;gap:28px">
   <h2 class="label muted" style="margin:0">Príslušenstvo k frostbox.</h2>
   <div class="grid-products" style="padding:0">
-    <div class="p-card"><div class="img has-photo">{photo("chiller-ultra", "Chladič Chiller Ultra k ochladzovacej vani", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Chladič</span><span class="d">Chiller Ultra · samostatne alebo ako náhradný · z 20 na 3 °C za 3,5 h</span><span class="pr">2 490 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="chiller-ultra"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
     <div class="p-card"><div class="img has-photo">{photo("drops", "Podložka drops. pod vaňu", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">Podložka drops<span class="dot">.</span></span><span class="d">Protišmyková, voda z nej rýchlo odteká · 126 × 56 cm</span><span class="pr">309 € s DPH</span></div><div class="buy buy-card" data-buy data-sku="drops"><button class="btn btn-outline" type="button" data-add>Do košíka</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>
     <a class="p-card" href="ruby-rl-pro-1000.html"><div class="img has-photo">{photo("ruby-rl-pro-1000", "Red light panel ruby. RL PRO 1000", sizes="(max-width: 760px) 100vw, 33vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> RL PRO 1000</span><span class="d">Red light panel na celé telo · 153 × 42 cm</span><span class="pr">2 690 € s DPH</span></div></a>
   </div>
@@ -837,6 +835,35 @@ def ruby():
     return page("ruby. red light panel a maska na tvár | OFF. Lab",
                 "ruby. red light panely a maska ruby. glow. Červené svetlo ako súčasť dennej rutiny, rovnaké ako v OFF. Studio.",
                 "ruby.html", "ruby", body, RUBY_LD)
+
+
+CHILLER_ROWS = [("Chladenie", "3 kW, kompresor 1 HP"), ("Ohrev", "4 kW"), ("Teplota vody", "3 až 40 °C"),
+                ("Vychladenie", "300 l z 20 na 3 °C za 3,5 h"), ("Filtrácia", "filter 20 µm a ozón"),
+                ("Čerpadlo", "24 V DC, 150 W"), ("Krytie", "IPX5, odolný voči UV"), ("Hlučnosť", "50 dB"),
+                ("Príkon", "1,19 kW"), ("Rozmery", "71 × 40 × 45 cm"), ("Hmotnosť", "45 kg"), ("Farba", "biela"),
+                ("Doručenie", "Dovoz a inštalácia v cene")]
+
+
+def chiller_page():
+    sizes = '<p class="size-note" style="margin:0">Pripojíš ho k vani cez rýchlospojky. Hodí sa k frostbox. a frostbox. steel aj k vlastnej vani.</p>'
+    body = f'''<section class="line-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / Chiller Ultra</div>
+    <h1 class="h1">Chiller Ultra<span class="h1-kw">Chladič k ochladzovacej vani</span></h1>
+  </div>
+</section>
+{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", "Samostatný chladič, ktorý z obyčajnej vane spraví ľadovú. 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny a potom teplotu drží sám, takže ľad nosiť nemusíš. Vie aj ohrievať, až na 40 °C. Vodu prečisťuje filtrom a ozónom. Plášť z kompozitu má krytie IPX5 a znesie slnko aj mráz do −10 °C, takže môže stáť vonku pri vani na terase. Teplotu nastavíš na dotykovom displeji.", CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Už máš vaňu<span class="dot">?</span> <span class="grey">Chladič k nej dovezieme, zapojíme a ukážeme ti, ako ho nastaviť.</span></p></div>
+</section>
+{cta_band()}
+'''
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+        _product("Chiller Ultra", "Chladič a ohrev vody k ochladzovacej vani, 3 kW chladenie, 4 kW ohrev, 3 až 40 °C, filter a ozón, IPX5", "2490.00", "chiller-ultra.html", photo="chiller-ultra", sku="chiller-ultra"),
+        breadcrumb([("Domov", "index.html"), ("Chlad", "frostbox.html"), ("Chiller Ultra", "chiller-ultra.html")])]}, ensure_ascii=False) + '</script>\n'
+    return page("Chladič Chiller Ultra k ľadovej vani | OFF. Lab",
+                "Chladič Chiller Ultra k ochladzovacej vani: 300 l vody z 20 na 3 °C za 3,5 h, ohrev do 40 °C, filter a ozón, IPX5 aj do exteriéru. 2 490 € s DPH s dovozom.",
+                "chiller-ultra.html", "frostbox", body, ld)
 
 
 def glow_page():
@@ -1417,7 +1444,7 @@ def feeds():
 
 
 def extras():
-    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "chiller-ultra.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     today = __import__("datetime").date.today().isoformat()
@@ -1444,6 +1471,7 @@ if __name__ == "__main__":
     for it in RUBY_ITEMS:
         write(it["slug"], ruby_item(it))
     write("ruby-glow.html", glow_page())
+    write("chiller-ultra.html", chiller_page())
     write("tempo.html", tempo())
     write("co-je-pre-mna.html", compare())
     write("objednavka.html", order())
