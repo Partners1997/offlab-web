@@ -77,6 +77,31 @@ const ATTACH = (site) => [
   { url: `${site}/dokumenty/formular-na-odstupenie-od-zmluvy.pdf`, name: "Formular-na-odstupenie-od-zmluvy.pdf" },
 ];
 
+// Po zaplatenej objednávke zaradí kontakt v Brevo do zoznamu „OFF. Lab zákazníci“, aby mu prestala chodiť
+// uvítacia séria. Týka sa len kontaktov, ktoré v Brevo už sú (dali súhlas s novinkami); nový kontakt nevytvára.
+const CUSTOMER_LIST = "OFF. Lab zákazníci";
+export async function markCustomer(email) {
+  const key = process.env.BREVO_API_KEY;
+  if (!key || !email) return false;
+  const api = (path, method = "GET", body) => fetch("https://api.brevo.com/v3" + path, { method, headers: { "api-key": key, accept: "application/json", "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  try {
+    if (!(await api(`/contacts/${encodeURIComponent(email.toLowerCase())}`)).ok) return false;
+    let id = Number(process.env.BREVO_CUSTOMER_LIST_ID) || 0;
+    if (!id) {
+      const lists = await (await api("/contacts/lists?limit=50&offset=0")).json();
+      id = (lists.lists || []).find((l) => l.name === CUSTOMER_LIST)?.id || 0;
+      if (!id) {
+        const folders = await (await api("/contacts/folders?limit=10&offset=0")).json();
+        const made = await (await api("/contacts/lists", "POST", { name: CUSTOMER_LIST, folderId: folders.folders?.[0]?.id || 1 })).json();
+        id = made.id || 0;
+      }
+    }
+    if (!id) return false;
+    await api(`/contacts/lists/${id}/contacts/add`, "POST", { emails: [email.toLowerCase()] });
+    return true;
+  } catch (e) { console.error("brevo zakaznik", e); return false; }
+}
+
 // Pošle potvrdenie objednávky (alebo pokyny na prevod / potvrdenie platby). Bezpečné volať opakovane.
 export async function confirmOrder(sessionId, site) {
   const o = await loadOrder(sessionId);
@@ -86,6 +111,7 @@ export async function confirmOrder(sessionId, site) {
   if (o.paid && !md.mail_potvrdenie) kind = o.transfer && md.mail_prevod ? "paid_transfer" : "paid";
   else if (!o.paid && o.transfer && !md.mail_prevod) kind = "transfer";
   if (!kind) return { status: "already", order: o.order };
+  if (o.paid) await markCustomer(o.customer.email);
   const mail = orderMail(o, kind === "paid" ? "paid" : kind, site);
   const r = await send({ to: o.customer.email, name: o.customer.name, ...mail, attachments: kind === "paid_transfer" ? undefined : ATTACH(site) });
   if (r.ok) {

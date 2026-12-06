@@ -42,7 +42,7 @@ ${line("/co-je-pre-mna.html", "Nevieš, čo si vybrať?", "Krátky sprievodca po
 </table></td></tr>
 <tr><td style="padding:28px 32px 0 32px">${head("V účte nájdeš")}<div style="${F};font-size:14px;line-height:1.7;color:#333">Stav objednávky a sledovanie zásielky, faktúry na stiahnutie, záruku ku každému produktu a údaje do pokladne vyplnené za teba. Prihlásiš sa cez <a href="${esc(site)}/ucet.html" style="color:#000">offlab.sk/ucet</a> odkazom z e-mailu, heslo si pamätať nemusíš.</div></td></tr>
 <tr><td style="padding:28px 32px 0 32px">${head("Najprv to vyskúšaj")}<div style="${F};font-size:14px;line-height:1.7;color:#333">Vaňu, saunu aj red light si vieš vyskúšať v OFF. Studio v Banskej Bystrici skôr, než si niečo kúpiš domov.</div></td></tr>`;
-  const note = discount ? `Novinky a ponuky ti posielame, lebo si s nimi súhlasil pri registrácii. Súhlas zrušíš kedykoľvek v <a href="${esc(site)}/ucet.html" style="color:#7A7A7A">účte</a>.<br><br>` : "";
+  const note = discount ? `Novinky a ponuky ti posielame, lebo ich máš v účte zapnuté. Súhlas zrušíš kedykoľvek v <a href="${esc(site)}/ucet.html" style="color:#7A7A7A">účte</a>.<br><br>` : "";
   return {
     subject: discount ? "Tvojich 5 % na prvú objednávku je pripravených" : "Tvoj účet v OFF. Lab je hotový",
     html: layout({
