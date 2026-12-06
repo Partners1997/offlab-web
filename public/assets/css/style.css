@@ -845,3 +845,5 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .acct-box{background:#161616;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
 .acct-box a{color:#fff}.acct-box b{color:#fff}
 @media (max-width:860px){.uc-login,.signup{grid-template-columns:1fr;gap:28px}.signup{padding:28px 22px;margin-top:80px}.uc-form{padding:22px}}
+
+.ph.has-img{padding:0;overflow:hidden;position:relative}.ph.has-img picture,.ph.has-img img{display:block;width:100%;height:100%;object-fit:cover}.feature .ph.has-img{height:360px}.feature .ph.has-img picture{position:absolute;inset:0}

@@ -67,7 +67,7 @@ FROSTBOX_MODELS = [
      "material": "Nerezová oceľ 304", "price": "6 090 €", "price_note": "s DPH · integrovaný chladič · bez DPH 4 951,22 €",
      "dims": "113 × 78 × 183", "volume": "", "power": "",
      "desc": "Vaňa z nerezovej ocele 304 s integrovaným chladičom. Zapojíš do zásuvky a funguje. Výška 183 cm je vrátane zábradlia.",
-     "gallery": [("frostbox-steel-pro-g1", "frostbox. steel pro spredu, displej a ventilátor chladiča"), ("frostbox-steel-pro-g2", "frostbox. steel pro zboku s krytom a zábradlím"), ("frostbox-steel-pro-g3", "Detail nerezového tela s logom frostbox.")]},
+     "gallery": [("frostbox-steel-pro-g1", "frostbox. steel pro spredu, displej a ventilátor chladiča"), ("frostbox-steel-pro-g2", "frostbox. steel pro zboku s krytom a zábradlím"), ("frostbox-steel-pro-g3", "Detail nerezového tela s logom frostbox."), ("frostbox-steel-pro", "frostbox. steel pro, celá vaňa so zábradlím")]},
 ]
 
 

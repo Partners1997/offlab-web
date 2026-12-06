@@ -125,9 +125,15 @@ def write(name, html):
     print("  ", name)
 
 
+def fill(name, alt, small=700, big=1200, w=1200, h=900):
+    """Fotka, ktorá vyplní celý rámček (object-fit: cover)."""
+    return (f'<picture><source type="image/webp" srcset="assets/img/{name}-{small}.webp {small}w, assets/img/{name}-{big}.webp {big}w" sizes="(max-width: 900px) 100vw, 50vw">'
+            f'<img src="assets/img/{name}-{big}.jpg" srcset="assets/img/{name}-{small}.jpg {small}w, assets/img/{name}-{big}.jpg {big}w" sizes="(max-width: 900px) 100vw, 50vw" alt="{alt}" width="{w}" height="{h}" loading="lazy" decoding="async"></picture>')
+
+
 def feature(photo, icon, title, text):
     return f'''<div class="feature">
-        <div class="ph" aria-hidden="true"></div>
+        <div class="ph has-img">{photo}</div>
         <div class="feature-row"><div class="icon-ring">{icon}</div><div style="flex:1;min-width:0"><h3>{title}</h3><p>{text}</p></div></div>
       </div>'''
 
@@ -634,11 +640,11 @@ def frostbox():
 </section>
 
 <section class="features" style="padding-top:0">
-  <div class="ph sticky"></div>
+  <div class="ph sticky has-img">{fill("frostbox-pro-g1", "frostbox. pro na terase", w=900, h=1200)}</div>
   <div class="list" style="padding-top:0">
     <h2 class="h2" style="width:100%;max-width:500px">Stavaný na každý deň<span class="dot">.</span></h2>
-    {feature("FOTO: frostbox. v OFF. Studio.", ICON_CHECK, "Overené v štúdiu", "To isté vybavenie používame v OFF. Studio každý deň.")}
-    {feature("FOTO: vaňa na terase, večer.", ICON_PIN, "Dovezieme a nainštalujeme", "Doručenie, inštalácia a servis zo Slovenska. Ty riešiš len to, kde bude stáť.")}
+    {feature(fill("studio", "Ochladzovacia vaňa frostbox. a infrasauna v OFF. Studio", 900, 1600, 1600, 1067), ICON_CHECK, "Overené v štúdiu", "To isté vybavenie používame v OFF. Studio každý deň.")}
+    {feature(fill("frostbox-g3", "frostbox. s termokrytom nainštalovaná v záhradnom domčeku"), ICON_PIN, "Dovezieme a nainštalujeme", "Doručenie, inštalácia a servis zo Slovenska. Ty riešiš len to, kde bude stáť.")}
   </div>
 </section>
 
