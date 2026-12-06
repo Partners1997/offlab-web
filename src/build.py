@@ -734,11 +734,11 @@ def panel_details(it):
     <h2 class="h2">Pre koho je {it["name"]}<span class="dot">.</span></h2>
     {pts(sp["for"])}
     <h3>Ako ho používať</h3>
-    {pts(sp["how"] + ["**Časovač** panel vypne sám", "Najlepšie **3 až 5-krát do týždňa**, pravidelnosť je dôležitejšia než dĺžka sedenia"])}
+    {pts(sp["how"] + ["**Časovač** panel vypne sám", "**3 až 5-krát do týždňa**, pravidelnosť je dôležitejšia než dĺžka sedenia"])}
     <h3>Prečo práve tento</h3>
     {pts(sp["why"])}
     <h3>8 vlnových dĺžok v jednom paneli</h3>
-    {pts(["**Červené svetlo (630 až 670 nm)** pôsobí hlavne v koži", "**Blízke infračervené (810 až 1060 nm)** preniká hlbšie, do svalov a kĺbov", "**Každú vlnovú dĺžku** zapneš, vypneš alebo stlmíš zvlášť", 'Viac v článku <a href="red-light-terapia-ako-funguje.html">Red light terapia: ako funguje</a>'])}
+    {pts(["**Červené svetlo (630 až 670 nm)** pôsobí hlavne v koži", "**Blízke infračervené (810 až 1060 nm)** preniká hlbšie, do svalov a kĺbov", "**Každú vlnovú dĺžku** zapneš, vypneš alebo stlmíš zvlášť", '**Viac o red light** v článku <a href="red-light-terapia-ako-funguje.html">Red light terapia: ako funguje</a>'])}
   </div>
   <div class="pm-spec">
     <h3>Technické parametre</h3>
@@ -871,7 +871,7 @@ def air_page():
     <div class="variant-txt">
       <span class="label" style="color:#C9B39E">Nafukovacia vaňa</span>
       <h2 class="n">frostbox<span class="dot">.</span> air</h2>
-      {pts(["**Nafúkneš ju do 8 minút** ručnou pumpou, po použití ju zbalíš do tašky", "**Pevné steny z drop-stitch materiálu**, dá sa o ne oprieť a vodu izolujú", "**Šikmá strana** slúži ako opierka chrbta", "Hodí sa **do bytu, na chatu, do šatne aj na event**", "Rovnaké vane vozíme v **Recovery Room by OFF.** na preteky a firemné akcie", "Chladíš ľadom, alebo s chladičom **Chiller Ultra drží vodu od 3 °C sama**"])}
+      {pts(["**Nafúkneš ju do 8 minút** ručnou pumpou, po použití ju zbalíš do tašky", "**Pevné steny z drop-stitch materiálu**, dá sa o ne oprieť a vodu izolujú", "**Šikmá strana** slúži ako opierka chrbta", "**Do bytu, na chatu, do šatne aj na event**", "**Overená v Recovery Room by OFF.** na pretekoch a firemných akciách", "**S chladičom Chiller Ultra drží vodu od 3 °C sama**, inak chladíš ľadom"])}
       <ul>{"".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in AIR_ROWS)}</ul>
       <div class="price-row"><span class="price">699 € s DPH</span></div>
       <p style="margin:0;color:#D6D6D6">Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a>: <b style="color:#fff">2 490 € s DPH</b>, vaňa je v ňom za cenu chladiča.</p>
@@ -909,7 +909,7 @@ def chiller_page():
     <h1 class="h1">Chiller Ultra<span class="h1-kw">Chladič k ochladzovacej vani</span></h1>
   </div>
 </section>
-{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Z obyčajnej vane spraví ľadovú**, ľad už nosiť nemusíš", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "Vodu čistí **filtrom a ozónom**", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "Teplotu nastavíš na dotykovom displeji"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
+{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Z obyčajnej vane spraví ľadovú**, ľad už nosiť nemusíš", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "**Filter a ozón** čistia vodu", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "**Dotykový displej** na nastavenie teploty"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Už máš vaňu<span class="dot">?</span> <span class="grey">Chladič k nej dovezieme, zapojíme a ukážeme ti, ako ho nastaviť.</span></p></div>
 </section>
@@ -930,7 +930,7 @@ def glow_page():
     <h1 class="h1">ruby<span class="dot">.</span> glow<span class="h1-kw">Red light maska na tvár</span></h1>
   </div>
 </section>
-{variant("detail", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", ["**Nasadíš, zapneš a oddychuješ**, ruky máš voľné", "Výrobca odporúča **10 minút štyrikrát do týždňa**", "**Bez kábla**, batéria na 40 minút"], [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
+{variant("detail", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", ["**Nasadíš, zapneš a oddychuješ**, ruky máš voľné", "**10 minút štyrikrát do týždňa**, podľa výrobcu", "**Bez kábla**, batéria na 40 minút"], [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Panely ruby.</span><div>{"".join(f'<a class="chip" href="{x["slug"]}">{x["name"]}</a>' for x in RUBY_ITEMS if x["kind"] == "panel")}</div></div></section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
@@ -955,10 +955,10 @@ def tempo():
   </div>
   <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
 </section>
-{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", ["**8 komôr**, ktoré sa postupne stláčajú od chodidla nahor", "**Jedna riadiaca jednotka** pre obe nohy, ľahneš si a zapneš program", "**Tlak 30 až 260 mmHg**, jednotlivé komory vypneš alebo zosilníš", "**6 programov** a čas od 10 do 90 minút", "Ovládanie na **dotykovom displeji alebo v appke**"], [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
-{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "Ovládanie na farebnom displeji alebo v appke"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
-{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", ["**Pred tréningom** na rozohriatie, **po ňom** na uvoľnenie svalov", "**30 rýchlostí**, od jemnej masáže lýtok po silnejšiu na stehná a chrbát", "**Bezuhlíkový motor**, batéria na **3 až 4 hodiny** masáže", "Silnejší model do fitness centra aj domov"], [("Rýchlosti", "30"), ("Motor", "bezuhlíkový"), ("Batéria", "2 500 mAh, 3 až 4 h"), ("Hmotnosť", "1,1 kg"), ("Nadstavce", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
-{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", ["**Malá a ľahká**, zmestí sa do tašky na tréning", "**4 rýchlosti a 4 nadstavce** na rôzne partie", "Batéria **až na 8 hodín**, nabíjaš ju cez **USB-C** ako telefón"], [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Batéria", "až 8 h, nabíjanie USB-C")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
+{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", ["**8 komôr**, ktoré sa postupne stláčajú od chodidla nahor", "**Jedna riadiaca jednotka** pre obe nohy, ľahneš si a zapneš program", "**Tlak 30 až 260 mmHg**, jednotlivé komory vypneš alebo zosilníš", "**6 programov** a čas od 10 do 90 minút", "**Dotykový displej aj appka** na ovládanie"], [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
+{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "**Farebný displej aj appka** na ovládanie"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
+{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · väčšia", ["**Pred tréningom aj po ňom**: rozohriatie a uvoľnenie svalov", "**30 rýchlostí**, od jemnej masáže lýtok po silnejšiu na stehná a chrbát", "**Batéria na 3 až 4 hodiny** masáže, bezuhlíkový motor", "**Silnejší model** do fitness centra aj domov"], [("Rýchlosti", "30"), ("Motor", "bezuhlíkový"), ("Batéria", "2 500 mAh, 3 až 4 h"), ("Hmotnosť", "1,1 kg"), ("Nadstavce", "[DOPLNIŤ]")], "219 € s DPH", "tempo-beat", dark_img=True)}
+{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · menšia", ["**Malá a ľahká**, zmestí sa do tašky na tréning", "**4 rýchlosti a 4 nadstavce** na rôzne partie", "**Batéria až na 8 hodín**, nabíjaš ju cez USB-C ako telefón"], [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Batéria", "až 8 h, nabíjanie USB-C")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Ťažké nohy po zápase<span class="dot">?</span> <span class="grey">Pol hodina v nohaviciach a na druhý deň sa budeš cítiť ako nový.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
