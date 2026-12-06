@@ -2,6 +2,9 @@
 # Ceny, názvy a texty sa menia tu. Potom spusti: python3 build.py
 
 SITE = {
+    # PostHog (EU), verejný projektový kľúč, režim bez cookies
+    "posthog_key": "phc_tVhQWeL9WmxkHo2DemcDzLHtXHyzqyowiESCxGMjzvLK",
+    "posthog_host": "https://eu.i.posthog.com",
     "name": "OFF. Lab",
     "url": "https://offlab.sk",          # [OVERIŤ] finálna doména
     "phone": "+421 917 358 970",

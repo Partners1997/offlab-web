@@ -1,3 +1,6 @@
+/* analytika: vlastné udalosti pre PostHog (bez osobných údajov) */
+function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props || {}); } catch (e) {} }
+
 /* OFF. Lab — správanie webu. Bez knižníc. */
 (function () {
   'use strict';
@@ -219,6 +222,7 @@
   /* objednávka: predvyplnenie a odoslanie */
   var form = document.querySelector('[data-order-form]');
   if (form) {
+    form.addEventListener('submit', function () { track('offlab_inquiry_sent', { product: new URLSearchParams(location.search).get('produkt') || null }); });
     var p = new URLSearchParams(location.search);
     var prod = p.get('produkt');
     if (prod) {
@@ -328,6 +332,7 @@
         opts[name] = v || p.options[name][0];
       });
       add(id, opts, 1);
+      track('offlab_add_to_cart', { sku: id, product: p.name, price_eur: p.price / 100 });
       if (msg) msg.innerHTML = 'Pridané do košíka: ' + esc(p.name) + (optText(opts) ? ' (' + esc(optText(opts)) + ')' : '') + '. <a href="kosik.html">Zobraziť košík</a>';
     });
   });
@@ -462,6 +467,7 @@
       };
       var btn = form.querySelector('[data-co-submit]');
       btn.disabled = true; btn.textContent = 'Pripravujem platbu…';
+      track('offlab_checkout_started', { items: c.length, value_eur: (subtotal(c) + SHOP.shipping[sk].price) / 100, shipping: sk, method: payload.method });
       fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
@@ -493,6 +499,7 @@
   if (done) {
     var o = new URLSearchParams(location.search).get('o');
     if (o && /^OL-[0-9A-Z-]+$/.test(o)) done.querySelector('[data-order-no]').textContent = o;
+    track('offlab_order_completed', { order: o || null });
     save([]);
     var sid = new URLSearchParams(location.search).get('session_id');
     if (sid && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) {
@@ -623,6 +630,7 @@
       if(!d.phone) return fail('Vyplň telefón.');
       if(!d.consent) return fail('Potvrď obchodné podmienky.');
       btn.disabled=true; var t=btn.innerHTML; btn.textContent='Presmerúvam na platbu…';
+      track('offlab_voucher_checkout_started', { value_eur: a });
       fetch('/api/poukaz',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(d)})
         .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,j:j}; }); })
         .then(function(res){

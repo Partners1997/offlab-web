@@ -30,6 +30,16 @@ def clean_path(path):
     return p[:-5] if p.endswith(".html") else p
 
 
+def _posthog(path):
+    """PostHog analytika bez cookies (cookieless_mode always). Na admine sa nenačíta."""
+    key = SITE.get("posthog_key")
+    if not key or path.startswith("admin"):
+        return ""
+    return ("<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(\".\");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement(\"script\")).type=\"text/javascript\",p.crossOrigin=\"anonymous\",p.async=!0,p.src=s.api_host.replace(\".i.posthog.com\",\"-assets.i.posthog.com\")+\"/static/array.js\",(r=t.getElementsByTagName(\"script\")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a=\"posthog\",u.people=u.people||[],u.toString=function(t){var e=\"posthog\";return\"posthog\"!==a&&(e+=\".\"+a),t||(e+=\" (stub)\"),e},u.people.toString=function(){return u.toString(1)+\".people (stub)\"},o=\"init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId reset get_distinct_id get_session_id set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug\".split(\" \"),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);"
+            f"posthog.init('{key}',{{api_host:'{SITE['posthog_host']}',defaults:'2026-08-30',cookieless_mode:'always',"
+            "disable_session_recording:true,person_profiles:'identified_only'});</script>\n")
+
+
 def head(title, desc, path, extra=""):
     url = SITE["url"].rstrip("/") + "/" + clean_path(path)
     return f'''<!doctype html>
@@ -52,7 +62,7 @@ def head(title, desc, path, extra=""):
 <link rel="preload" href="assets/fonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css?v={_v("css/style.css")}">
-{extra}</head>
+{_posthog(path)}{extra}</head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 '''
