@@ -174,6 +174,33 @@ def ig_proof(title="Nehovoríme to len my"):
 </section>'''
 
 
+def account_page():
+    body = '''<section class="shop-wrap uc-wrap"><div id="ucet"><p class="muted">Načítavam…</p></div></section>
+<noscript><p style="padding:0 var(--pad) 60px">Klientska zóna potrebuje zapnutý JavaScript.</p></noscript>
+'''
+    extra = f'<meta name="robots" content="noindex, nofollow">\n<script src="assets/js/ucet.js?v={_v("js/ucet.js")}" defer></script>\n'
+    return page("Klientska zóna | OFF. Lab", "Tvoj účet v OFF. Lab: objednávky, faktúry, sledovanie zásielky, záruka a nastavenie e-mailov.", "ucet.html", "ucet", body, extra)
+
+
+def signup_cta():
+    """Výzva na registráciu s 5 % zľavou (úvodná stránka)."""
+    return '''<section class="signup" id="ucet-zlava">
+  <div class="signup-txt">
+    <span class="label">Klientska zóna</span>
+    <h2 class="h2">5 % na prvú objednávku<span class="dot">.</span></h2>
+    <p>Zaregistruj sa e-mailom a zľavu máš v účte hneď. Platí na všetko, aj na vane a panely. V účte potom nájdeš objednávky, faktúry aj záruku.</p>
+  </div>
+  <form class="form signup-form" novalidate data-signup>
+    <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" required></label>
+    <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <label class="consent"><input type="checkbox" name="consent" required><span>Súhlasím so zasielaním noviniek a ponúk OFF. Lab e-mailom. Súhlas viem kedykoľvek zrušiť v účte. <a href="ochrana-sukromia.html">Ochrana súkromia</a></span></label>
+    <p class="form-error" role="alert" data-signup-err hidden></p>
+    <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start">Chcem 5 % zľavu</button>
+    <p class="signup-ok" role="status" data-signup-ok hidden></p>
+  </form>
+</section>'''
+
+
 def home():
     body = f'''<section class="hero-split">
   <div class="hero-txt">
@@ -273,6 +300,8 @@ def home():
 </section>
 
 {ig_proof()}
+
+{signup_cta()}
 
 <section class="story">
   <div class="txt">
@@ -951,26 +980,31 @@ def privacy():
     body = f'''<section class="prose">
   <p class="note-box">Návrh textu. Pred spustením predaja ho skontroluje právnik.</p>
   <h1 class="h2-xl">Ochrana súkromia<span class="dot">.</span></h1>
-  <p>Tu vysvetľujeme, ako spracúvame osobné údaje, ktoré nám dáš pri nákupe alebo cez formulár na tomto webe.</p>
+  <p>Tu vysvetľujeme, ako spracúvame osobné údaje, ktoré nám dáš pri nákupe, v klientskej zóne alebo cez formulár na tomto webe.</p>
   <h2>Kto údaje spracúva</h2>
   <p>{SITE["company"]}, {SITE["address"]}, {SITE["ids"]}, {SITE["register"][0].lower() + SITE["register"][1:]}. Kontakt: {SITE["email"]}, {SITE["phone"]}.</p>
   <h2>Nákup v e-shope</h2>
   <p>Meno, e-mail, telefón, adresa, prípadne údaje firmy a poznámka k objednávke. Potrebujeme ich na vybavenie objednávky, doručenie, faktúru a reklamácie. Právny základ je plnenie zmluvy (čl. 6 ods. 1 písm. b) GDPR) a plnenie zákonných povinností (písm. c). Účtovné doklady uchovávame 10 rokov, ako to vyžaduje zákon o účtovníctve.</p>
   <p>Pri kúpe darčekového poukazu spracúvame meno, e-mail a telefón kupujúceho a nepovinne meno obdarovaného a venovanie, ktoré vytlačíme na poukaz. Kód poukazu posielame e-mailom cez Brevo. Právny základ a doba uchovávania sú rovnaké ako pri objednávke.</p>
+  <h2>Klientska zóna</h2>
+  <p>Ak si založíš účet, spracúvame tvoj e-mail a údaje, ktoré si doň uložíš (meno, telefón, adresa, údaje firmy). V účte ti zobrazujeme objednávky, faktúry a poukazy spojené s tvojím e-mailom. Prihlasuješ sa odkazom, ktorý ti pošleme e-mailom, heslo neukladáme. Právny základ je plnenie zmluvy o účte (čl. 6 ods. 1 písm. b) GDPR). Účet si môžeš kedykoľvek zmazať priamo v klientskej zóne. Zmažeme prihlásenie, uložené údaje aj súhlas s e-mailami. Objednávky a faktúry uchovávame ďalej podľa zákona.</p>
+  <h2>Novinky e-mailom</h2>
+  <p>Novinky a ponuky ti posielame len vtedy, keď nám na to dáš súhlas (čl. 6 ods. 1 písm. a) GDPR), napríklad pri registrácii. Evidujeme e-mail, dátum a znenie súhlasu. Súhlas zrušíš kedykoľvek v klientskej zóne v časti „E-maily a súkromie“ alebo odkazom v každom e-maile. Po zrušení ti marketingové e-maily prestaneme posielať. E-maily k objednávke ti chodia aj bez súhlasu.</p>
   <h2>Dopyt cez formulár</h2>
   <p>Meno, e-mail, telefón, mesto a text poznámky. Používame ich len na odpoveď na tvoj dopyt. Ak sa nedohodneme na kúpe, údaje vymažeme najneskôr do 12 mesiacov.</p>
   <h2>Kto sa k údajom dostane</h2>
   <ul>
     <li>Stripe Payments Europe, Limited (Írsko) – spracúva platby a posiela potvrdenia a faktúry. Údaje o karte vidí len Stripe, my nie.</li>
     <li>Packeta Slovakia s. r. o. – ak zvolíš doručenie cez Packetu, dostane meno, telefón, e-mail a adresu alebo výdajné miesto.</li>
-    <li>Sendinblue SAS / Brevo (Francúzsko) – posiela e-maily k objednávke (potvrdenie, zmena stavu, odoslanie), kódy darčekových poukazov a potvrdenie o odstúpení od zmluvy.</li>
+    <li>Sendinblue SAS / Brevo (Francúzsko) – posiela e-maily k objednávke (potvrdenie, zmena stavu, odoslanie), kódy darčekových poukazov, potvrdenie o odstúpení od zmluvy, prihlasovacie odkazy do klientskej zóny a novinky tým, ktorí s nimi súhlasili.</li>
+    <li>PostHog Cloud EU (servery v Nemecku) – anonymné meranie návštevnosti webu bez cookies. Nezbiera meno, e-mail ani telefón a IP adresu neukladá.</li>
     <li>Netlify, Inc. (USA) – prevádzkuje web a ukladá záznamy objednávok, dopytov a odstúpení od zmluvy. Prenos do USA prebieha na základe rámca ochrany osobných údajov EÚ – USA a štandardných zmluvných doložiek.</li>
   </ul>
   <p>Údaje nepredávame a nepoužívame na reklamu.</p>
   <h2>Tvoje práva</h2>
   <p>Máš právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Napíš nám na {SITE["email"]}. Sťažnosť môžeš podať na Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava.</p>
   <h2>Cookies a košík</h2>
-  <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
+  <p>Obsah košíka si web pamätá v tvojom prehliadači (local storage), aby si o neho neprišiel pri prechode medzi stránkami. Nepoužívame analytické ani reklamné cookies. Návštevnosť meriame anonymne cez PostHog bez cookies, takže ťa nevieme spojiť s tvojou osobou ani sledovať medzi dňami. Ak sa prihlásiš do klientskej zóny, uložíme nevyhnutnú cookie, ktorá ťa drží prihláseného 60 dní. Platobná stránka Stripe používa vlastné nevyhnutné cookies na bezpečnosť platby. Ak v budúcnosti pridáme reklamné meranie (napríklad Meta pixel), najprv ťa požiadame o súhlas.</p>
 </section>
 '''
     return page("Ochrana súkromia | OFF. Lab", "Ako OFF. Lab spracúva osobné údaje pri nákupe, platbe a z kontaktného formulára. Tvoje práva a kontakt.", "ochrana-sukromia.html", "", body)
@@ -1006,6 +1040,7 @@ def checkout_page():
   <p class="form-error" role="alert" data-cancel-msg hidden>Platba nebola dokončená. Objednávka zostala v košíku, môžeš to skúsiť znova.</p>
   <div class="checkout" data-checkout>
     <form class="form checkout-form" novalidate data-checkout-form>
+      <div class="acct-box" data-acct-box hidden></div>
       <fieldset class="co-step">
         <legend class="label">1. Kontakt</legend>
         <div class="grid">
@@ -1365,7 +1400,7 @@ def extras():
         sm += f"  <url><loc>{base}/{clean_path(u)}</loc><lastmod>{today}</lastmod></url>\n"
     sm += "</urlset>\n"
     write("sitemap.xml", sm)
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /kosik\nDisallow: /pokladna\nSitemap: {base}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin.html\nDisallow: /kosik\nDisallow: /pokladna\nDisallow: /ucet\nSitemap: {base}/sitemap.xml\n")
     write("_redirects", "/katalog  /produkty.html  301\n/katalog/*  /produkty.html  301\n/ruby-rl-pro-200.html  /ruby.html  301\n")
     if os.path.exists(os.path.join(OUT, "netlify.toml")):
         os.remove(os.path.join(OUT, "netlify.toml"))
@@ -1402,6 +1437,7 @@ if __name__ == "__main__":
     write("dakujeme-poukaz.html", voucher_done())
     write("poukaz.html", voucher_print())
     write("admin.html", admin_page())
+    write("ucet.html", account_page())
     write("obchodne-podmienky.html", terms())
     write("reklamacny-poriadok.html", complaints())
     write("odstupenie-od-zmluvy.html", withdrawal())

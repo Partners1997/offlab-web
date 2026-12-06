@@ -171,7 +171,14 @@ def terms_html():
     <li>Pri uplatnení poukazu sa uplatňujú všetky ostatné ustanovenia týchto podmienok, najmä o dodaní, odstúpení od zmluvy a zodpovednosti za vady.</li>
   </ol>
 
-  <h2>Článok 14. Záverečné ustanovenia</h2>
+  <h2 id="zlava">Článok 14. Klientska zóna a uvítacia zľava</h2>
+  <ol>
+    <li>Kupujúci si môže na webovej stránke bezplatne založiť účet (klientsku zónu). Nákup je možný aj bez účtu.</li>
+    <li>Kupujúci, ktorý si založil účet a udelil súhlas so zasielaním noviniek e-mailom, má nárok na uvítaciu zľavu 5 % z ceny prvej objednávky tovaru vrátane dopravy. Zľava sa uplatní v pokladni, ak je kupujúci prihlásený a objednáva na e-mail svojho účtu.</li>
+    <li>Zľavu možno využiť raz. Nevzťahuje sa na kúpu darčekových poukazov a nedá sa spojiť s darčekovým poukazom ani inou zľavou v tej istej objednávke. Ak kupujúci súhlas so zasielaním noviniek odvolá pred prvou objednávkou, nárok na zľavu zaniká.</li>
+    <li>Pri odstúpení od zmluvy vráti predávajúci sumu, ktorú kupujúci skutočne zaplatil. Nárok na uvítaciu zľavu sa neobnovuje.</li>
+  </ol>
+  <h2>Článok 15. Záverečné ustanovenia</h2>
   <ol>
     <li>Zmluva a tieto podmienky sa riadia právom Slovenskej republiky. Spotrebiteľ tým nestráca ochranu, ktorú mu poskytujú kogentné ustanovenia práva štátu jeho obvyklého pobytu.</li>
     <li>Predávajúci nezodpovedá za omeškanie ani nesplnenie povinností spôsobené okolnosťami vylučujúcimi zodpovednosť (vyššia moc), napríklad živelnou udalosťou, epidémiou, výpadkom dodávok od výrobcu alebo prepravcu či zásahom orgánu verejnej moci. O takej okolnosti kupujúceho bez zbytočného odkladu informuje.</li>

@@ -35,7 +35,9 @@ def _posthog(path):
     key = SITE.get("posthog_key")
     if not key or path.startswith("admin"):
         return ""
-    return ("<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(\".\");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement(\"script\")).type=\"text/javascript\",p.crossOrigin=\"anonymous\",p.async=!0,p.src=s.api_host.replace(\".i.posthog.com\",\"-assets.i.posthog.com\")+\"/static/array.js\",(r=t.getElementsByTagName(\"script\")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a=\"posthog\",u.people=u.people||[],u.toString=function(t){var e=\"posthog\";return\"posthog\"!==a&&(e+=\".\"+a),t||(e+=\" (stub)\"),e},u.people.toString=function(){return u.toString(1)+\".people (stub)\"},o=\"init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId reset get_distinct_id get_session_id set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug\".split(\" \"),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);"
+    # prihlasovací odkaz z e-mailu (?t=) sa z adresy odstráni skôr, než sa načíta analytika
+    strip = "<script>(function(){var m=location.search.match(/[?&]t=([^&]+)/);if(m&&/ucet/.test(location.pathname)){window.__olt=decodeURIComponent(m[1]);history.replaceState(null,'',location.pathname);}})();</script>\n"
+    return (strip + "<script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(\".\");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement(\"script\")).type=\"text/javascript\",p.crossOrigin=\"anonymous\",p.async=!0,p.src=s.api_host.replace(\".i.posthog.com\",\"-assets.i.posthog.com\")+\"/static/array.js\",(r=t.getElementsByTagName(\"script\")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a=\"posthog\",u.people=u.people||[],u.toString=function(t){var e=\"posthog\";return\"posthog\"!==a&&(e+=\".\"+a),t||(e+=\" (stub)\"),e},u.people.toString=function(){return u.toString(1)+\".people (stub)\"},o=\"init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId reset get_distinct_id get_session_id set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug\".split(\" \"),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);"
             f"posthog.init('{key}',{{api_host:'{SITE['posthog_host']}',defaults:'2026-08-30',cookieless_mode:'always',"
             "disable_session_recording:true,person_profiles:'identified_only'});</script>\n")
 
@@ -101,6 +103,7 @@ def header(active=""):
     <a class="logo" href="index.html" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"></a>
     <div class="header-right">
       <a class="btn btn-white cart-btn" href="kosik.html" aria-label="Košík, položiek: 0" data-cart-link>Košík <span class="cart-count" data-cart-count>0</span></a>
+      <a class="link" href="ucet.html"{cur("ucet")}>Účet</a>
       <a class="link" href="objednavka.html#kontakt">Kontakt</a>
       <button class="burger" type="button" aria-label="Otvoriť menu" aria-expanded="false" aria-controls="mobilne-menu" data-burger>{BURGER}</button>
     </div>
@@ -146,6 +149,7 @@ def header(active=""):
       <a href="co-je-pre-mna.html">Čo je pre mňa?</a>
       <a href="poukazy.html">Darčekové poukazy</a>
       <a href="index.html#firmy">Pre firmy</a>
+      <a href="ucet.html">Môj účet</a>
       <a href="objednavka.html#kontakt">Kontakt</a>
     </div>
     <a class="btn btn-white btn-lg btn-block" href="kosik.html" data-cart-link>Košík <span class="cart-count" data-cart-count>0</span></a>
@@ -201,7 +205,7 @@ def footer():
     <div class="footer-cols">
       <div><span class="label">Produkty</span><a href="frostbox.html">frostbox.</a><a href="ruby.html">ruby.</a><a href="tempo.html">tempo.</a><a href="co-je-pre-mna.html">Čo je pre mňa?</a><a href="realizacie.html">Realizácie</a><a href="poukazy.html">Darčekové poukazy</a></div>
       <div><span class="label">OFF.</span><a href="{SITE["studio_url"]}">OFF. Studio Banská Bystrica</a><a href="{SITE["studio_url"]}">OFF. Contrast Studio Bratislava</a><a href="{SITE["studio_url"]}">Recovery Room by OFF.</a><a href="index.html#firmy">Pre firmy</a><a href="o-nas.html">O nás</a><a href="blog.html">Blog</a></div>
-      <div><span class="label">Kontakt</span><a href="objednavka.html">Napísať dopyt</a><a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>{(f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else "")}{ig}</div>
+      <div><span class="label">Kontakt</span><a href="ucet.html">Môj účet</a><a href="objednavka.html">Napísať dopyt</a><a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>{(f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else "")}{ig}</div>
     </div>
   </div>
   <div class="footer-legal">

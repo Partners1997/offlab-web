@@ -219,6 +219,22 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
     box.querySelector('button').focus();
   });
 
+  /* registrácia s 5 % zľavou (úvod) */
+  var su = document.querySelector('[data-signup]');
+  if (su) su.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var er = su.querySelector('[data-signup-err]'), ok = su.querySelector('[data-signup-ok]'), b = su.querySelector('button[type=submit]');
+    er.hidden = true;
+    var email = su.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { er.textContent = 'Vyplň platný e-mail.'; er.hidden = false; return; }
+    if (!su.consent.checked) { er.textContent = 'Zľava je za odber noviniek, zaškrtni súhlas.'; er.hidden = false; return; }
+    b.disabled = true; b.textContent = 'Posielam…';
+    fetch('/api/ucet/odkaz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: email, consent: true, web: su.web.value }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'Nepodarilo sa odoslať.'); }); })
+      .then(function () { track('offlab_signup_requested', { consent: true, from: 'home' }); b.hidden = true; ok.textContent = 'Hotovo. Na ' + email + ' sme poslali odkaz, klikni naň do 30 minút a zľava je tvoja.'; ok.hidden = false; })
+      .catch(function (x) { er.textContent = x.message; er.hidden = false; b.disabled = false; b.textContent = 'Chcem 5 % zľavu'; });
+  });
+
   /* objednávka: predvyplnenie a odoslanie */
   var form = document.querySelector('[data-order-form]');
   if (form) {
@@ -389,6 +405,22 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
     if (!c0.length) { location.replace('kosik.html'); return; }
     if (/zrusene=1/.test(location.search)) { var cm = document.querySelector('[data-cancel-msg]'); if (cm) cm.hidden = false; }
 
+    /* klientska zóna v pokladni: predvyplnenie a uvítacia zľava */
+    var acctBox = co.querySelector('[data-acct-box]');
+    var acct = null;
+    if (acctBox) fetch('/api/ucet/ja?lite=1', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      acctBox.hidden = false;
+      if (!j) { acctBox.innerHTML = '<span><b>Nový zákazník? 5 % na prvú objednávku.</b> <a href="ucet.html?registracia=1">Zaregistruj sa</a> alebo sa <a href="ucet.html?prihlasenie=1">prihlás</a>, košík ti ostane.</span>'; return; }
+      acct = j;
+      var map = { name: 'name', phone: 'phone', street: 'street', city: 'city', zip: 'zip', company: 'company', ico: 'ico', dic: 'dic', icdph: 'icdph' };
+      Object.keys(map).forEach(function (k) { var el = form.querySelector('[name="' + k + '"]'); if (el && !el.value && j.profile[k]) el.value = j.profile[k]; });
+      var em = form.querySelector('[name="email"]'); if (em && !em.value) em.value = j.email;
+      if (j.profile.company) { var tg = form.querySelector('[data-company-toggle]'); if (tg && !tg.checked) tg.click(); }
+      acctBox.innerHTML = j.welcome
+        ? '<label class="consent" style="color:#fff"><input type="checkbox" data-welcome checked><span><b>Uvítacia zľava ' + j.welcomePct + ' % na túto objednávku.</b> Odpočíta sa na platobnej stránke. Nedá sa spojiť s darčekovým poukazom, ak ho chceš uplatniť, zľavu odškrtni.</span></label>'
+        : '<span>Prihlásený ako <b>' + esc(j.email) + '</b>. Objednávku nájdeš vo <a href="ucet.html">svojom účte</a>.</span>';
+    }).catch(function () {});
+
     var opts = needsInstall(c0) ? ['install', 'pickup'] : ['packeta-point', 'packeta-home', 'pickup'];
     if (!SHOP.packeta_api_key) opts = opts.filter(function (o) { return o !== 'packeta-point'; });
     shipBox.innerHTML = opts.map(function (k, i) {
@@ -459,6 +491,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
         shipping: sk,
         packeta: packetaPoint,
         method: (form.querySelector('input[name="method"]:checked') || {}).value || 'card',
+        welcome: !!(acct && acct.welcome && (co.querySelector('[data-welcome]') || {}).checked),
         customer: {
           name: v('name'), email: v('email'), phone: v('phone'), street: v('street'), city: v('city'), zip: v('zip'),
           company: company ? v('company') : '', ico: company ? v('ico') : '', dic: company ? v('dic') : '', icdph: company ? v('icdph') : '',

@@ -2,6 +2,7 @@
 // Ceny berie výhradne zo súboru catalog.mjs (generuje ho src/build.py),
 // nikdy nie z prehliadača. Kľúč: premenná prostredia STRIPE_SECRET_KEY v Netlify.
 import CATALOG from "./catalog.mjs";
+import * as A from "../../lib/account.mjs";
 
 const STRIPE = "https://api.stripe.com/v1";
 const MAX_QTY = 10;
@@ -119,8 +120,17 @@ export default async (req) => {
   const c = v.customer;
 
   try {
+    // klientska zóna: uvítacia zľava na prvú objednávku a uloženie údajov do účtu
+    const acctEmail = A.sessionEmail(req);
+    const acct = acctEmail ? await A.findAccount(acctEmail).catch(() => null) : null;
+    let welcome = false;
+    if (acct && body.welcome === true) {
+      if (A.normEmail(c.email) !== acctEmail) return json(400, { error: `Uvítacia zľava platí pre e-mail tvojho účtu (${acctEmail}). Zmeň e-mail v objednávke alebo zľavu odškrtni.` });
+      welcome = await A.welcomeEligible(acct);
+    }
     const tax = await taxRate();
     const address = { line1: c.street, city: c.city, postal_code: c.zip, country: "SK" };
+    if (acct) await A.updateAccount(acct.id, { name: c.name, phone: c.phone, address, metadata: { firma: c.company, ico: c.ico, dic: c.dic, icdph: c.icdph } }).catch(() => {});
     const customer = await stripe("/customers", {
       name: c.company ? `${c.company} (${c.name})` : c.name,
       email: c.email,
@@ -194,6 +204,11 @@ export default async (req) => {
         },
       },
     };
+    if (welcome) {
+      delete params.allow_promotion_codes; // Stripe nedovolí zľavu a pole na kód naraz
+      params.discounts = { 0: { coupon: await A.welcomeCoupon() } };
+      params.metadata.uvitacia_zlava = "1";
+    }
     if (v.method === "transfer") {
       params.payment_method_types = { 0: "customer_balance" };
       params.payment_method_options = {

@@ -788,3 +788,60 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .ig-body p{margin:0;font-size:17px;line-height:1.45}
 .ig-link{font-size:14px;color:var(--beige,#c9a27e)}
 .ref-who{margin-top:16px;color:var(--white,#fff)}.ref-who b{font-weight:600}
+
+/* klientska zóna */
+.uc-wrap{max-width:1080px}
+#ucet{display:flex;flex-direction:column;gap:28px}
+.uc-login{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px;align-items:start}
+.uc-login-txt{display:flex;flex-direction:column;gap:16px}
+.uc-perks{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--muted)}
+.uc-perks li{padding-left:20px;position:relative}
+.uc-perks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--beige)}
+.uc-perks b{color:#fff}
+.uc-form{display:flex;flex-direction:column;gap:22px;background:#111;border:1px solid var(--line);border-radius:16px;padding:28px}
+.uc-form.wide{max-width:none}
+.uc-sent{display:flex;flex-direction:column;gap:16px;align-items:flex-start;max-width:560px}
+.uc-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.uc-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:#8a5a40;border-radius:16px;padding:22px 26px}
+.uc-banner.off{background:#161616;border:1px solid var(--line)}
+.uc-banner div{display:flex;flex-direction:column;gap:4px;max-width:560px}
+.uc-banner b{font-size:19px}
+.uc-banner span{font-size:14px;color:rgba(255,255,255,.82)}
+.uc-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.uc-tabs button{background:transparent;border:1px solid transparent;color:var(--muted);font:inherit;font-size:15px;padding:9px 16px;border-radius:999px;cursor:pointer}
+.uc-tabs button[aria-selected="true"]{background:#fff;color:#000}
+.uc-tabs button:focus-visible,.btn-sm:focus-visible{outline:2px solid var(--beige);outline-offset:2px}
+.uc-body{display:flex;flex-direction:column;gap:14px}
+.uc-order,.uc-card{background:#111;border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.uc-order-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.uc-order-h>div:first-child{display:flex;flex-direction:column;gap:2px}
+.uc-order-h .muted{font-size:13px}
+.uc-order-r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.uc-order-r b{font-size:18px}
+.uc-items{margin:0;line-height:1.6}
+.uc-kv{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 24px}
+.uc-kv dt{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.uc-kv dd{margin:0;font-size:15px}
+.uc-code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.04em}
+.uc-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{padding:8px 16px;font-size:14px;min-height:0}
+.uc-pill{display:inline-flex;padding:4px 12px;border-radius:999px;font-size:13px;background:rgba(255,255,255,.1);color:#fff;white-space:nowrap}
+.uc-pill.st-odoslana{background:#2c4a63}.uc-pill.st-dorucena{background:#2f5a3c}.uc-pill.st-potvrdena{background:#5a4a2a}.uc-pill.st-zrusena,.uc-pill.st-vratena{background:#4a2a2a}.uc-pill.warn{background:#6b4a1f}
+.uc-empty{display:flex;flex-direction:column;gap:16px;align-items:flex-start;padding:28px 0;color:var(--muted)}
+.uc-switch{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.uc-switch p{margin:4px 0 0;font-size:14px}
+/* výzva na registráciu na úvode */
+.signup{margin:120px var(--pad) 0;padding:48px;background:#8a5a40;border-radius:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
+.signup-txt{display:flex;flex-direction:column;gap:14px}
+.signup .h2 .dot{color:#000}
+.signup-txt .label{color:rgba(255,255,255,.75)}
+.signup-txt p{margin:0;color:rgba(255,255,255,.88);max-width:460px}
+.signup-form{display:flex;flex-direction:column;gap:20px;position:relative}
+.signup .consent{color:rgba(255,255,255,.85)}
+.signup .consent input{accent-color:#000}
+.signup .form-error{color:#fff;font-weight:600}
+.signup-ok{margin:0;font-weight:600}
+/* účet v pokladni */
+.acct-box{background:#161616;border:1px solid var(--line);border-radius:12px;padding:14px 18px;font-size:14px;color:var(--muted)}
+.acct-box a{color:#fff}.acct-box b{color:#fff}
+@media (max-width:860px){.uc-login,.signup{grid-template-columns:1fr;gap:28px}.signup{padding:28px 22px;margin-top:80px}.uc-form{padding:22px}}
