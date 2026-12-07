@@ -1,6 +1,7 @@
 """Blog OFF. Lab: články z content/blog/*.md (front matter + jednoduchý markdown)."""
 import glob, html, json, os, re
 from data import SITE
+from wavelengths import wavelength_chart
 from layout import clean_path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -42,6 +43,8 @@ def md_to_html(md):
         s = line.strip()
         if not s:
             flush(); continue
+        if s == "{{vlnove-dlzky}}":
+            flush(); out.append(wavelength_chart(title=False)); continue
         m = re.match(r"^(#{2,3})\s+(.*)", s)
         if m:
             flush()

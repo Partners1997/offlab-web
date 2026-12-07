@@ -9,6 +9,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from data import RUBY_SPECS, RUBY_COMMON, REALIZACIE, REALIZACIE_KAT, RUBY_ITEMS, SITE, PRODUCTS, FROSTBOX_MODELS, ORDER_OPTIONS, art, LINE_ART, SHOP, VAT_RATE  # noqa: E402
 from legal import terms_html, complaints_html, withdrawal_html  # noqa: E402
 from blog import load_posts, blog_index, blog_post  # noqa: E402
+from wavelengths import wavelength_chart  # noqa: E402
 from layout import (clean_path, _v, page, cta_band, insta, dot, ARROW, PLUS, ICON_CHECK, ICON_PIN, ICON_CLOCK)  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -738,7 +739,7 @@ def panel_details(it):
     <h3>Prečo práve tento</h3>
     {pts(sp["why"])}
     <h3>8 vlnových dĺžok v jednom paneli</h3>
-    {pts(["**Červené svetlo (630 až 670 nm)** pôsobí hlavne v koži", "**Blízke infračervené (810 až 1060 nm)** preniká hlbšie, do svalov a kĺbov", "**Každú vlnovú dĺžku** zapneš, vypneš alebo stlmíš zvlášť", '**Viac o red light** v článku <a href="red-light-terapia-ako-funguje.html">Red light terapia: ako funguje</a>'])}
+    {pts(["**Červené svetlo (630 až 670 nm)** pôsobí hlavne v koži", "**Blízke infračervené (810 až 1060 nm)** preniká hlbšie, do svalov a kĺbov", "**Každú vlnovú dĺžku** zapneš, vypneš alebo stlmíš zvlášť", '**Čo robí ktorá** nájdeš v grafe nižšie a v článku <a href="red-light-terapia-ako-funguje.html">Red light terapia: ako funguje</a>'])}
   </div>
   <div class="pm-spec">
     <h3>Technické parametre</h3>
@@ -773,6 +774,7 @@ def ruby_item(it):
 </section>
 {variant("detail", it["kind"], _ruby_name(it), tag, it.get("long", it["use"]), rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
 {panel_details(it) if it["kind"] == "panel" else ""}
+{wavelength_chart() if it["kind"] == "panel" else ""}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie veľkosti</span><div>{others}</div></div></section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
@@ -822,7 +824,7 @@ def ruby():
     {ruby_cards("stand")}
   </div>
 </section>
-<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
+{wavelength_chart()}<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
     <h2 class="h2">ruby<span class="dot">.</span> glow</h2>
     <p style="margin:0;max-width:520px;color:#D6D6D6">Red light maska na tvár. Nasadíš, zapneš a oddychuješ.</p>

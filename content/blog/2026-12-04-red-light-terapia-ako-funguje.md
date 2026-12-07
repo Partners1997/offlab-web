@@ -20,6 +20,8 @@ Prakticky sa používajú dve pásma:
 
 Panely ruby. majú 8 vlnových dĺžok od 630 do 1060 nm, teda obe pásma naraz.
 
+{{vlnove-dlzky}}
+
 ## Ako to funguje v bunke
 
 Hlavným prijímačom svetla je enzým v mitochondriách, cytochróm c oxidáza. Je to posledný krok dýchacieho reťazca, ktorý bunke vyrába energiu. Michael Hamblin, ktorý fotobiomoduláciu dlhé roky skúmal na Harvard Medical School, zhrnul vedúcu hypotézu takto: svetlo uvoľní z enzýmu oxid dusnatý, ktorý ho brzdí. Bunka potom vyrába viac ATP, teda energie. Následne sa spustia signály, ktoré podporujú opravu tkaniva a tlmia zápal.
