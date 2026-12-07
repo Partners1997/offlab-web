@@ -722,3 +722,75 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
     document.querySelectorAll('[data-ref-kat]').forEach(function(el){ el.hidden = !(f==='all' || el.getAttribute('data-ref-kat')===f); });
   }); });
 })();
+
+/* ruby.: interaktívny graf vlnových dĺžok */
+(function(){
+  var root = document.querySelector('[data-wl]'); if(!root) return;
+  var rows = [].slice.call(root.querySelectorAll('.wl-row'));
+  var cards = [].slice.call(root.querySelectorAll('.wl-cards li'));
+  var modes = [].slice.call(root.querySelectorAll('.md li[data-nms]'));
+  var info = root.querySelector('.wl-info');
+  var hint = info ? info.innerHTML : '';
+  var chart = root.querySelector('.wl-chart');
+  var pinned = null, mode = null;
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function paint(active){
+    var on = active && active.length;
+    chart.classList.toggle('wl-focus', !!on);
+    rows.forEach(function(r){ r.classList.toggle('is-on', !!on && active.indexOf(r.getAttribute('data-nm')) > -1); });
+    cards.forEach(function(c){ c.classList.toggle('is-on', !!on && active.indexOf(c.getAttribute('data-nm')) > -1); });
+  }
+  function show(r){
+    if(!info) return;
+    if(!r){
+      if(mode){ var m = modes.filter(function(x){ return x.getAttribute('data-mode') === mode; })[0];
+        info.innerHTML = '<div class="wl-info-mode"><b>Režim ' + esc(mode) + '</b><span>' + m.getAttribute('data-nms').split(',').map(function(n){ return n + ' nm'; }).join(' · ') + '. Ťukni na riadok pre detail vlnovej dĺžky.</span></div>'; }
+      else info.innerHTML = hint;
+      return;
+    }
+    var c = getComputedStyle(r).getPropertyValue('--c');
+    info.innerHTML = '<div class="wl-info-row" style="--c:' + c + '"><b class="wl-info-nm">' + r.getAttribute('data-nm') + ' nm</b>' +
+      '<div><span>Kam preniká</span>' + esc(r.getAttribute('data-where')) + '</div>' +
+      '<div><span>Na čo sa používa</span>' + esc(r.getAttribute('data-use')) + '</div>' +
+      '<div class="wl-info-depth"><span>Hĺbka</span><i style="width:' + r.getAttribute('data-depth') + '%"></i></div></div>';
+  }
+  function modeNms(){ var m = modes.filter(function(x){ return x.getAttribute('data-mode') === mode; })[0]; return m ? m.getAttribute('data-nms').split(',') : null; }
+  function refresh(hover){
+    var r = hover || pinned;
+    if(r){ paint([r.getAttribute('data-nm')]); show(r); }
+    else { paint(modeNms()); show(null); }
+  }
+  rows.forEach(function(r){
+    r.addEventListener('mouseenter', function(){ refresh(r); });
+    r.addEventListener('mouseleave', function(){ refresh(null); });
+    r.addEventListener('focus', function(){ refresh(r); });
+    r.addEventListener('blur', function(){ refresh(null); });
+    function pin(){ pinned = (pinned === r) ? null : r; rows.forEach(function(x){ x.setAttribute('aria-pressed', x === pinned ? 'true' : 'false'); }); refresh(null); }
+    r.addEventListener('click', pin);
+    r.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pin(); } });
+  });
+  cards.forEach(function(c){
+    var r = rows.filter(function(x){ return x.getAttribute('data-nm') === c.getAttribute('data-nm'); })[0];
+    c.addEventListener('mouseenter', function(){ refresh(r); });
+    c.addEventListener('mouseleave', function(){ refresh(null); });
+  });
+  modes.forEach(function(m){
+    function pick(){
+      var name = m.getAttribute('data-mode');
+      mode = (mode === name) ? null : name; pinned = null;
+      rows.forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+      modes.forEach(function(x){ var on = x.getAttribute('data-mode') === mode; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.classList.toggle('is-sel', on); });
+      refresh(null);
+      if(mode && chart.getBoundingClientRect().top > window.innerHeight * .6) chart.scrollIntoView({behavior: 'smooth', block: 'center'});
+    }
+    m.addEventListener('click', pick);
+    m.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); } });
+  });
+  /* animácia pri zobrazení */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)) return;
+  root.classList.add('wl-anim');
+  rows.forEach(function(r, i){ r.querySelectorAll('.wl-svg path').forEach(function(p){ var L = 3000; p.style.strokeDasharray = L; p.style.strokeDashoffset = L; p.style.transitionDelay = (i * .08) + 's'; }); });
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .25});
+  [chart].concat([].slice.call(root.querySelectorAll('.md'))).forEach(function(el){ io.observe(el); });
+})();

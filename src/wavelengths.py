@@ -90,8 +90,9 @@ def modes():
     cards = []
     for i, (name, levels, rows) in enumerate(MODES, 1):
         dl = "".join(f"<p><b>{k}:</b> {nb(v).replace(' nm', '&nbsp;nm')}</p>" for k, v in rows)
-        cards.append(f'<li><div class="md-vis">{_screen(levels)}<span class="md-n">{i}</span></div><h3>{name}</h3>{dl}</li>')
-    return f'<ul class="md">{"".join(cards)}</ul>'
+        nms = ",".join(str(k) for k, v in levels.items() if v)
+        cards.append(f'<li role="button" tabindex="0" aria-pressed="false" data-nms="{nms}" data-mode="{name}"><div class="md-vis">{_screen(levels)}<span class="md-n">{i}</span></div><h3>{name}</h3>{dl}</li>')
+    return f'<p class="md-hint">Vyber režim a v grafe nižšie uvidíš, ktoré vlnové dĺžky pracujú.</p><ul class="md">{"".join(cards)}</ul>'
 
 
 def wavelength_chart(title=True):
@@ -104,16 +105,17 @@ def wavelength_chart(title=True):
         for i, (g, nm, color, depth, _, _) in enumerate(WAVES):
             if g != grp:
                 continue
-            rows.append(f'<div class="wl-row"><span class="wl-nm" style="--c:{color}">{nm}&nbsp;nm</span>'
+            w = WAVES[i]
+            rows.append(f'<div class="wl-row" role="button" tabindex="0" data-nm="{nm}" data-where="{nb(w[4])}" data-use="{nb(w[5])}" data-depth="{int(depth*100)}" style="--c:{color}" aria-label="{nm} nm: {w[4]}"><span class="wl-nm" style="--c:{color}">{nm}&nbsp;nm</span>'
                         f'<div class="wl-lane" style="--cols:{cols}"><div class="wl-grid">{grid}</div>{_lane(i, nm, color, depth)}</div></div>')
     cards = "".join(
-        f'<li style="--c:{color}"><div class="wl-c-nm">{nm}&nbsp;nm</div>'
+        f'<li data-nm="{nm}" style="--c:{color}"><div class="wl-c-nm">{nm}&nbsp;nm</div>'
         f'<div class="wl-c-k"><span>Kam preniká</span>{nb(where)}</div>'
         f'<div class="wl-c-k"><span>Na čo sa používa</span>{nb(use)}</div></li>'
         for _, nm, color, _, where, use in WAVES)
     h = ('<div class="wl-top"><h2 class="h2">8 vlnových dĺžok<span class="dot">.</span></h2>'
          '<p>' + nb('Každá vlnová dĺžka preniká inak hlboko. Červené svetlo zostáva v koži, blízke infračervené ide až do svalov a kĺbov. Panely ruby. RL PRO majú všetkých osem a každú zapneš alebo stlmíš zvlášť.') + '</p></div>') if title else ""
-    return f'''<section class="wl" aria-label="Vlnové dĺžky a hĺbka prieniku">
+    return f'''<section class="wl" data-wl aria-label="Vlnové dĺžky a hĺbka prieniku">
   {h}
   {modes()}
   <h3 class="wl-sub">Kam ktorá vlnová dĺžka dosiahne</h3>
@@ -121,6 +123,7 @@ def wavelength_chart(title=True):
     <div class="wl-head"><span class="wl-h1">Vlnová dĺžka</span><div class="wl-zones" style="--cols:{cols}">{head}</div></div>
     <div class="wl-axis"><span></span><span>Hĺbka prieniku →</span></div>
     {"".join(rows)}
+    <div class="wl-info" aria-live="polite"><span class="wl-info-hint">Prejdi myšou alebo ťukni na vlnovú dĺžku a uvidíš, kam dosiahne a na čo sa používa.</span></div>
   </div>
   <ul class="wl-cards">{cards}</ul>
   <p class="wl-note">{nb("Orientačné rozdelenie podľa štúdií fotobiomodulácie a údajov výrobcu. Skutočná hĺbka závisí od pokožky, vzdialenosti od panela a intenzity. Panely ruby. nie sú zdravotnícke pomôcky.")}</p>
