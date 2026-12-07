@@ -4,7 +4,7 @@ Blog OFF. Lab: pravidlá pre nové články
 - Formát: ## a ### nadpisy, odseky, zoznamy "- " a "1. ", **tučné**, [odkaz](url). Interné odkazy bez lomky (frostbox.html, ruby-rl-pro-600.html).
 - Kontrola: python3 src/build.py musí prejsť; nepoužívať tvrdenia o OFF. Studio, ktoré nie sú v tomto webe.
 Fronta tém:
-1. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox) – hlavné kľúčové slovo: ochladzovacia vaňa, ochladzovacia vaňa s chladičom, cena; odkaz na frostbox.html
+1. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox) – hlavné kľúčové slovo: ochladzovacia vaňa, ochladzovacia vaňa s chladičom, cena; odkaz na frostbox.html [hotovo 2026-12-07]
 2. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox)
 3. Kontrastná terapia: sauna a chlad, protokol (frostbox)
 4. Kompresné nohavice po tréningu: fungujú? (tempo)
