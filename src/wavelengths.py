@@ -5,15 +5,15 @@ import re
 import random
 
 # hranice vrstiev (podiel šírky osi)
-ZONES = [("Pokožka", 0.0, 0.16), ("Škára", 0.16, 0.40), ("Podkožie", 0.40, 0.60),
+ZONES = [("Pokožka", 0.0, 0.16), ("Hlbšia koža", 0.16, 0.40), ("Podkožie", 0.40, 0.60),
          ("Svaly", 0.60, 0.84), ("Kĺby a šľachy", 0.84, 1.0)]
 
 WAVES = [
     # nm, farba, hĺbka (0–1), kam, na čo
     ("red", 630, "#FF6A2B", 0.22, "Pokožka", "Starostlivosť o pleť a rovnomernejší tón pokožky"),
-    ("red", 650, "#FF4433", 0.28, "Pokožka a vrchná škára", "Pleť po slnku, upokojenie podráždenej pokožky"),
-    ("red", 660, "#EE2A35", 0.34, "Škára", "Najskúmanejšia červená: kolagén a pružnosť pleti"),
-    ("red", 670, "#C9203A", 0.40, "Hlbšia škára", "Obnova pokožky a vlasová pokožka"),
+    ("red", 650, "#FF4433", 0.28, "Pokožka a vrchná vrstva kože", "Pleť po slnku, upokojenie podráždenej pokožky"),
+    ("red", 660, "#EE2A35", 0.34, "Hlbšia vrstva kože", "Najskúmanejšia červená: kolagén a pružnosť pleti"),
+    ("red", 670, "#C9203A", 0.40, "Najhlbšia vrstva kože", "Obnova pokožky a vlasová pokožka"),
     ("nir", 810, "#E5489A", 0.74, "Svaly", "Energia v bunkách a regenerácia po tréningu"),
     ("nir", 830, "#B455F5", 0.80, "Svaly a šľachy", "Svalová únava a zotavenie po záťaži"),
     ("nir", 850, "#9147C9", 0.86, "Hlbšie svaly a kĺby", "Stuhnutosť po tréningu a pohyblivosť"),
@@ -61,7 +61,7 @@ def _cols():
 MODES = [
     ("Červené svetlo", {630: 100, 650: 100, 660: 100, 670: 100},
      [("Spektrum", "viditeľné, 630, 650, 660 a 670 nm"),
-      ("Prienik", "koža, pokožka a škára"),
+      ("Prienik", "pokožka a hlbšie vrstvy kože"),
       ("Na čo", "tvorba kolagénu, pružnosť a celkový vzhľad pleti"),
       ("Používa sa na", "starostlivosť o pleť, rovnomernejší tón a jemnejšiu textúru pokožky")]),
     ("Blízke infračervené (NIR)", {810: 100, 830: 100, 850: 100, 1060: 100},
