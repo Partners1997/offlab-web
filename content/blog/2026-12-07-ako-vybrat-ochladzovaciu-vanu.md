@@ -24,7 +24,7 @@ Voda v nádobe bez chladenia sa skôr či neskôr vyrovná s teplotou okolia. V 
 
 Chladič funguje ako malé tepelné čerpadlo. Odoberá z vody teplo a drží ju na nastavenej teplote, takže si vaňu nastavíš raz a potom už len vlezieš dnu. Existujú dva typy.
 
-**Samostatný chladič** stojí vedľa vane a s ňou ho spájajú hadice. Výhoda je, že ho vieš pripojiť aj k inej nádobe a pri servise sa rieši len chladič. Takto funguje [Chiller Ultra](chiller-ultra.html): 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny, vie aj ohrievať do 40 °C a má krytie IPX5, takže môže stáť vonku.
+**Samostatný chladič** stojí vedľa vane a s ňou ho spájajú hadice. Výhoda je, že pri servise sa rieši len chladič a vaňu môžeš mať aj nafukovaciu. Takto funguje [Chiller Ultra](chiller-ultra.html), ktorý pripojíš k vaniam frostbox., frostbox. steel a frostbox. air dodanými hadicami do 5 minút: 300 litrov vody vychladí z 20 na 3 °C za 3,5 hodiny, vie aj ohrievať do 40 °C a má krytie IPX5, takže môže stáť vonku.
 
 **Integrovaný chladič** je zabudovaný priamo vo vani. Zaberá menej miesta, nevidíš hadice a vaňu len zapojíš do zásuvky.
 
