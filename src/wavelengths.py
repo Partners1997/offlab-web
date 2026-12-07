@@ -58,6 +58,42 @@ def _cols():
     return " ".join(f"{(b - a) * 100:.0f}fr" for _, a, b in ZONES)
 
 
+MODES = [
+    ("Červené svetlo", {630: 100, 650: 100, 660: 100, 670: 100},
+     [("Spektrum", "viditeľné, 630, 650, 660 a 670 nm"),
+      ("Prienik", "koža, pokožka a škára"),
+      ("Na čo", "tvorba kolagénu, pružnosť a celkový vzhľad pleti"),
+      ("Používa sa na", "starostlivosť o pleť, rovnomernejší tón a jemnejšiu textúru pokožky")]),
+    ("Blízke infračervené (NIR)", {810: 100, 830: 100, 850: 100, 1060: 100},
+     [("Spektrum", "neviditeľné, tesne za červenou: 810, 830, 850 a 1060 nm"),
+      ("Prienik", "hlboko do tkanív, k svalom a kĺbom"),
+      ("Na čo", "regenerácia po záťaži, pohodlie svalov a kĺbov, prekrvenie, energia v bunkách"),
+      ("Používa sa na", "športovú aj každodennú regeneráciu a dni s vyššou fyzickou záťažou")]),
+    ("Kombinácia", {630: 65, 650: 60, 660: 70, 670: 55, 810: 75, 830: 70, 850: 80, 1060: 60},
+     [("Spektrum", "viditeľné aj neviditeľné, všetkých 8 vlnových dĺžok od 630 do 1060 nm"),
+      ("Prienik", "koža aj hlboké tkanivá naraz"),
+      ("Na čo", "pleť aj regenerácia v jednom sedení"),
+      ("Prečo", "8 vlnových dĺžok pokryje širšie spektrum. Každú nastavíš zvlášť, od vypnutej po plný výkon, takže si režim poskladáš podľa seba")]),
+]
+
+
+def _screen(levels):
+    bars = []
+    for _, nm, color, *_ in WAVES:
+        v = levels.get(nm, 0)
+        fill = f'<i style="height:{max(v, 4)}%;background:{color if v else "#262626"};{"box-shadow:0 0 14px " + color if v else ""}"></i>'
+        bars.append(f'<div class="md-bar"><b>{f"{v} %" if v else "0"}</b><div class="md-track">{fill}</div><span>{nm}</span></div>')
+    return f'<div class="md-screen" aria-hidden="true"><div class="md-brand">ruby<span class="dot">.</span> RL PRO</div><div class="md-bars">{"".join(bars)}</div></div>'
+
+
+def modes():
+    cards = []
+    for i, (name, levels, rows) in enumerate(MODES, 1):
+        dl = "".join(f"<p><b>{k}:</b> {nb(v).replace(' nm', '&nbsp;nm')}</p>" for k, v in rows)
+        cards.append(f'<li><div class="md-vis">{_screen(levels)}<span class="md-n">{i}</span></div><h3>{name}</h3>{dl}</li>')
+    return f'<ul class="md">{"".join(cards)}</ul>'
+
+
 def wavelength_chart(title=True):
     cols = _cols()
     head = "".join(f"<span>{n}</span>" for n, _, _ in ZONES)
@@ -79,6 +115,8 @@ def wavelength_chart(title=True):
          '<p>' + nb('Každá vlnová dĺžka preniká inak hlboko. Červené svetlo zostáva v koži, blízke infračervené ide až do svalov a kĺbov. Panely ruby. RL PRO majú všetkých osem a každú zapneš alebo stlmíš zvlášť.') + '</p></div>') if title else ""
     return f'''<section class="wl" aria-label="Vlnové dĺžky a hĺbka prieniku">
   {h}
+  {modes()}
+  <h3 class="wl-sub">Kam ktorá vlnová dĺžka dosiahne</h3>
   <div class="wl-chart">
     <div class="wl-head"><span class="wl-h1">Vlnová dĺžka</span><div class="wl-zones" style="--cols:{cols}">{head}</div></div>
     <div class="wl-axis"><span></span><span>Hĺbka prieniku →</span></div>
