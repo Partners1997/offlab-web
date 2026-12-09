@@ -948,3 +948,28 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 .prep-dims li span{color:var(--muted-2)}
 @media (max-width:1200px){.prep-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.prep{padding:48px var(--pad)}.prep-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}}
+/* frostbox: v cene + mesačné náklady */
+.incl{padding:72px var(--pad);border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.incl-l,.cost{display:flex;flex-direction:column;gap:16px}
+.incl-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.incl-list li{background:var(--panel);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:4px;position:relative;padding-left:46px}
+.incl-list li::before{content:"";position:absolute;left:18px;top:21px;width:14px;height:8px;border-left:2px solid var(--beige);border-bottom:2px solid var(--beige);transform:rotate(-45deg)}
+.incl-list b{font-weight:600;font-size:16px}.incl-list span{font-size:13px;color:var(--muted-2);line-height:1.45}
+.cost{background:var(--panel);border-radius:18px;padding:28px}
+.cost-sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.cost-sum b{font-family:var(--display);font-weight:800;font-size:44px;line-height:1;color:#fff}
+.cost-sum span{color:var(--muted-2);font-size:14px}
+.cost-rows{list-style:none;margin:0;padding:0;border-top:1px solid #2A2A2A}
+.cost-rows li{display:grid;grid-template-columns:150px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid #2A2A2A;font-size:14px}
+.cost-rows .cost-k{color:var(--muted-2);font-size:13px}.cost-rows b{font-weight:600;white-space:nowrap}
+.cost-ctrl{display:flex;flex-direction:column;gap:12px;font-size:14px;color:#D6D6D6}
+.cost-ctrl label{display:grid;grid-template-columns:140px 1fr 96px;align-items:center;gap:12px}
+.cost-ctrl label:last-child{grid-template-columns:140px 90px 1fr}
+.cost-ctrl input[type=range]{accent-color:var(--beige);width:100%}
+.cost-ctrl input[type=number]{background:#0B0B0B;border:1px solid #333;border-radius:8px;color:#fff;padding:8px 10px;font:inherit;width:90px}
+.cost-ctrl output{color:#fff;font-weight:600;text-align:right}
+.cost-note{margin:0;font-size:13px;color:var(--muted-2);line-height:1.5}
+@media (max-width:1000px){.incl{grid-template-columns:1fr}}
+@media (max-width:560px){.incl{padding:48px var(--pad)}.incl-list{grid-template-columns:1fr}.cost{padding:20px}.cost-rows li{grid-template-columns:1fr auto}.cost-rows .cost-k{grid-column:1;grid-row:2}.cost-rows b{grid-row:1/3;grid-column:2}.cost-ctrl label,.cost-ctrl label:last-child{grid-template-columns:1fr auto}.cost-ctrl input[type=range]{grid-column:1/-1;grid-row:2}}
+.cost-first{margin:-6px 0 4px;font-size:14px;color:var(--beige)}
+@media (max-width:560px){.cost-ctrl label:last-child{grid-template-columns:1fr 80px auto}.cost-ctrl label:last-child input{width:80px}}

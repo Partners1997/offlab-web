@@ -794,3 +794,28 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold: .25});
   [chart].concat([].slice.call(root.querySelectorAll('.md'))).forEach(function(el){ io.observe(el); });
 })();
+
+/* frostbox.: kalkulačka mesačných nákladov */
+(function(){
+  var c = document.querySelector('[data-cost]'); if(!c) return;
+  var h = c.querySelector('[data-in-h]'), f = c.querySelector('[data-in-f]'), pr = c.querySelector('[data-in-p]');
+  var PUMP_KWH = 0.12 * 24 * 30, FILTER = 15.9;
+  function eur(v){ return Math.round(v).toLocaleString('sk-SK') + ' €'; }
+  function num(v){ return String(v).replace('.', ','); }
+  function calc(){
+    var hours = parseFloat(h.value) || 0, filters = parseInt(f.value, 10) || 0;
+    var price = parseFloat(String(pr.value).replace(',', '.')); if(!(price > 0)) price = 0.2;
+    var pump = PUMP_KWH * price, cool = hours * 30 * 1 * price, filt = filters * FILTER;
+    c.querySelector('[data-out-h]').textContent = num(hours) + ' h';
+    c.querySelector('[data-out-f]').textContent = filters + '× mesačne';
+    c.querySelector('[data-cost-h]').textContent = num(hours);
+    c.querySelector('[data-cost-f]').textContent = filters;
+    c.querySelector('[data-cost-pump]').textContent = eur(pump);
+    c.querySelector('[data-cost-cool]').textContent = eur(cool);
+    c.querySelector('[data-cost-filt]').textContent = eur(filt);
+    c.querySelector('[data-cost-total]').textContent = eur(pump + cool + filt);
+    c.querySelector('[data-cost-first]').textContent = 'Kým minieš 12 filtrov z balenia (' + (filters === 1 ? '12' : '6') + ' mesiacov), len ' + eur(pump + cool) + ' mesačne za elektrinu.';
+  }
+  [h, f, pr].forEach(function(el){ el.addEventListener('input', calc); });
+  calc();
+})();

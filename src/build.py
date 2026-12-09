@@ -663,7 +663,7 @@ def frostbox():
     <div class="prep-c"><span class="prep-n">02</span><h3>Vzduch okolo chladiča</h3><p>Chladič potrebuje dýchať. <b>Chiller Ultra:</b> aspoň 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch. <b>frostbox. steel pro:</b> 100&nbsp;cm vpredu, 20&nbsp;cm po bokoch. Nezakrývaj ho.</p></div>
     <div class="prep-c"><span class="prep-n">03</span><h3>Vnútri alebo vonku</h3><p><b>Chiller Ultra</b> má krytie IPX5 a&nbsp;beží aj pri −10&nbsp;°C, takže môže stáť vonku. <b>frostbox. steel pro</b> patrí do interiéru alebo vykúreného priestoru, pri mraze treba vodu vypustiť.</p></div>
     <div class="prep-c"><span class="prep-n">04</span><h3>Podlaha a&nbsp;cesta</h3><p>Liter vody váži kilogram, plná vaňa má <b>niekoľko stoviek kilogramov</b>. Potrebuje rovnú a&nbsp;pevnú plochu. Zmeraj aj dvere a&nbsp;chodbu, vaňa musí prejsť najužšou stranou.</p></div>
-    <div class="prep-c"><span class="prep-n">05</span><h3>Elektrina a&nbsp;hluk</h3><p>Chladič pri chladení berie <b>asi 1&nbsp;kWh za hodinu</b> a&nbsp;chladí 2 až&nbsp;3 hodiny denne. To je 60 až&nbsp;90&nbsp;kWh mesačne, pri cene 0,20&nbsp;€ za kWh zhruba <b>12 až&nbsp;18 € mesačne</b>. Chiller Ultra má 50&nbsp;dB, ako tichý rozhovor.</p></div>
+    <div class="prep-c"><span class="prep-n">05</span><h3>Hluk</h3><p>Chiller Ultra má <b>50&nbsp;dB</b>, ako tichý rozhovor. Do spálne ho nedávaj, na terasu, do garáže alebo technickej miestnosti áno. Koľko ťa vaňa stojí mesačne, nájdeš nižšie.</p></div>
   </div>
   <div class="prep-dims">
     <span class="label muted">Najužšia strana, ktorou vaňa prejde dverami</span>
@@ -674,6 +674,37 @@ def frostbox():
       <li><b>frostbox. steel pro</b><span>78&nbsp;cm</span></li>
       <li><b>frostbox. air</b><span>zbalená v&nbsp;taške</span></li>
     </ul>
+  </div>
+</section>
+
+<section class="incl" id="v-cene">
+  <div class="incl-l">
+    <span class="label muted">V cene každej frostbox.</span>
+    <h2 class="h2">Čo dostaneš<span class="dot">.</span></h2>
+    <ul class="incl-list">
+      <li><b>Vaňa s chladičom</b><span>Chiller Ultra alebo integrovaný chladič podľa modelu</span></li>
+      <li><b>12 filtrov</b><span>Zásoba na 6 až 12 mesiacov</span></li>
+      <li><b>Termokryt na mieru</b><span>Drží chlad, nečistoty a lístie mimo vody</span></li>
+      <li><b>Logo na mieru</b><span>Tvoje meno, logo firmy alebo klubu na vani</span></li>
+      <li><b>Doprava a inštalácia</b><span>Dovezieme, zapojíme a ukážeme ti, ako ju používať</span></li>
+      <li><b>Záruka 2 roky</b><span>Servis zo Slovenska</span></li>
+    </ul>
+  </div>
+  <div class="cost" data-cost>
+    <span class="label muted">Elektrina a filtre</span>
+    <h2 class="h2">Mesačná prevádzka<span class="dot">.</span></h2>
+    <div class="cost-sum"><b data-cost-total>48 €</b><span>mesačne</span></div><p class="cost-first" data-cost-first>Kým minieš 12 filtrov z balenia, len 32 € mesačne za elektrinu.</p>
+    <ul class="cost-rows">
+      <li><span>Čerpadlo a filtrácia</span><span class="cost-k">120 W nonstop · 86 kWh</span><b data-cost-pump>17 €</b></li>
+      <li><span>Chladenie</span><span class="cost-k">1 kWh za hodinu · <output data-cost-h>2 až 3</output> h denne</span><b data-cost-cool>12 až 18 €</b></li>
+      <li><span>Filtre</span><span class="cost-k">15,90 € · <output data-cost-f>1 až 2</output>× mesačne</span><b data-cost-filt>16 až 32 €</b></li>
+    </ul>
+    <div class="cost-ctrl">
+      <label>Chladenie denne <input type="range" min="1" max="5" step="0.5" value="2.5" data-in-h><output data-out-h>2,5 h</output></label>
+      <label>Výmena filtra <input type="range" min="1" max="2" step="1" value="1" data-in-f><output data-out-f>1× mesačne</output></label>
+      <label>Cena elektriny <input type="number" min="0.05" max="0.6" step="0.01" value="0.20" data-in-p inputmode="decimal"> € za kWh</label>
+    </div>
+    <p class="cost-note">Prvých 6 až 12 mesiacov filtre neplatíš, 12 ich je v cene. Potom stojí výmena 15,90 € s DPH. Čerpadlo beží nonstop, chladič len kým vodu schladí, v lete dlhšie, v zime kratšie.</p>
   </div>
 </section>
 
