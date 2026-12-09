@@ -929,3 +929,22 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){.wl-info-row{grid-template-columns:1fr 1fr;gap:12px}.wl-info-row>b{grid-column:1/-1}.wl-info-depth{grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.wl-row.is-on .wl-nm::before{animation:none}}
 .wl-info-mode{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.wl-info-mode b{font-family:var(--display);font-weight:800;font-size:20px}.wl-info-mode span{color:var(--muted-2);font-size:13px}
+/* frostbox: pás dôvery a pred kúpou */
+.trust{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.trust li{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:10px;padding:10px 12px;font-size:13px;color:#D6D6D6;line-height:1.3}
+.trust li svg{width:18px;height:18px;flex:none;color:var(--beige)}
+.trust b{color:#fff;font-weight:600}
+.prep{padding:72px var(--pad);border-top:1px solid var(--line)}
+.prep-top{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:36px}
+.prep-top p{margin:0;color:#D6D6D6}
+.prep-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.prep-c{background:var(--panel);border-radius:16px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px}
+.prep-n{font-family:var(--display);font-weight:800;font-size:14px;color:var(--beige)}
+.prep-c h3{font-family:var(--display);font-weight:700;font-size:19px;margin:0;line-height:1.15}
+.prep-c p{margin:0;font-size:14px;line-height:1.55;color:#D6D6D6}.prep-c b{color:#fff;font-weight:600}
+.prep-dims{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.prep-dims ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.prep-dims li{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.prep-dims li span{color:var(--muted-2)}
+@media (max-width:1200px){.prep-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.prep{padding:48px var(--pad)}.prep-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}}

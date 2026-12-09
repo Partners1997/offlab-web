@@ -616,8 +616,13 @@ def frostbox():
         <button class="btn btn-white btn-lg btn-block" type="button" data-add>Do košíka</button>
         <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
       </div>
-      <a class="btn btn-beige btn-lg btn-block" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a>
-      <p class="cta-note">Dovoz a inštalácia sú v cene. Termín dohodneme po objednávke telefonicky.</p>
+      <a class="btn btn-beige btn-lg btn-block" href="https://offstudio.sk/prva-navsteva?utm_source=offlab&amp;utm_medium=web&amp;utm_campaign=frostbox" target="_blank" rel="noopener">Najprv si ju vyskúšaj v OFF. Studio</a>
+      <ul class="trust">
+        <li>{ICON_PIN}<span><b>Doprava a inštalácia</b> v cene</span></li>
+        <li>{ICON_CHECK}<span><b>Záruka</b> 2 roky</span></li>
+        <li>{ICON_PIN}<span><b>Servis</b> zo Slovenska</span></li>
+        <li>{ICON_CHECK}<span><b>Overené</b> v OFF. Studio</span></li>
+      </ul>
     </div>
     <div class="spec-tiles">
       <div class="spec-tile"><b>3 °C</b><span>Najnižšia teplota</span></div>
@@ -644,6 +649,31 @@ def frostbox():
     <div class="fact"><span>Farba</span><b data-m-color_text>{m0["color_text"]}</b></div>
     <div class="fact"><span>Ovládanie</span><b>Displej a mobilná appka</b></div>
     <div class="fact"><span>Inštalácia</span><b>Dovezieme a zapojíme</b></div>
+  </div>
+</section>
+
+<section class="prep" id="pred-kupou">
+  <div class="prep-top">
+    <span class="label muted">Pred kúpou</span>
+    <h2 class="h2">Kam ju postavíš<span class="dot">.</span></h2>
+    <p>Skontroluj si týchto päť vecí. Ak si nie si istý, <a href="mailto:daniel@offlab.sk?subject=Miesto%20pre%20frostbox.">pošli nám fotku miesta</a> a&nbsp;povieme ti, či to pôjde.</p>
+  </div>
+  <div class="prep-grid">
+    <div class="prep-c"><span class="prep-n">01</span><h3>Zásuvka</h3><p><b>230&nbsp;V, 16&nbsp;A&nbsp;s&nbsp;uzemnením</b> a&nbsp;prúdovým chráničom. Ideálne samostatný okruh, ktorý nezdieľa s&nbsp;rýchlovarnou kanvicou ani práčkou.</p></div>
+    <div class="prep-c"><span class="prep-n">02</span><h3>Vzduch okolo chladiča</h3><p>Chladič potrebuje dýchať. <b>Chiller Ultra:</b> aspoň 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch. <b>frostbox. steel pro:</b> 100&nbsp;cm vpredu, 20&nbsp;cm po bokoch. Nezakrývaj ho.</p></div>
+    <div class="prep-c"><span class="prep-n">03</span><h3>Vnútri alebo vonku</h3><p><b>Chiller Ultra</b> má krytie IPX5 a&nbsp;beží aj pri −10&nbsp;°C, takže môže stáť vonku. <b>frostbox. steel pro</b> patrí do interiéru alebo vykúreného priestoru, pri mraze treba vodu vypustiť.</p></div>
+    <div class="prep-c"><span class="prep-n">04</span><h3>Podlaha a&nbsp;cesta</h3><p>Liter vody váži kilogram, plná vaňa má <b>niekoľko stoviek kilogramov</b>. Potrebuje rovnú a&nbsp;pevnú plochu. Zmeraj aj dvere a&nbsp;chodbu, vaňa musí prejsť najužšou stranou.</p></div>
+    <div class="prep-c"><span class="prep-n">05</span><h3>Elektrina a&nbsp;hluk</h3><p>Chladič pri chladení berie <b>asi 1&nbsp;kWh za hodinu</b> a&nbsp;chladí 2 až&nbsp;3 hodiny denne. To je 60 až&nbsp;90&nbsp;kWh mesačne, pri cene 0,20&nbsp;€ za kWh zhruba <b>12 až&nbsp;18 € mesačne</b>. Chiller Ultra má 50&nbsp;dB, ako tichý rozhovor.</p></div>
+  </div>
+  <div class="prep-dims">
+    <span class="label muted">Najužšia strana, ktorou vaňa prejde dverami</span>
+    <ul>
+      <li><b>frostbox.</b><span>66&nbsp;cm</span></li>
+      <li><b>frostbox. pro</b><span>71&nbsp;cm</span></li>
+      <li><b>frostbox. steel</b><span>61&nbsp;cm</span></li>
+      <li><b>frostbox. steel pro</b><span>78&nbsp;cm</span></li>
+      <li><b>frostbox. air</b><span>zbalená v&nbsp;taške</span></li>
+    </ul>
   </div>
 </section>
 
