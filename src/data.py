@@ -102,7 +102,7 @@ PRODUCTS = [
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> RL PRO 2000", "desc": "Red light panel · 189 × 58 cm", "price": "3 329 € s DPH", "art": "panel", "photo": "ruby-rl-pro-2000", "href": "ruby-rl-pro-2000.html"},
     {"line": "ruby", "name": "Stojan MS 300", "desc": "Stojan na panel · pre RL PRO 100 až 600", "price": "289 € s DPH", "art": "stand", "photo": "ruby-ms-300", "href": "ruby-stojan-ms-300.html"},
     {"line": "ruby", "name": "Stojan MS 300 PRO", "desc": "Stojan na panel · pre RL PRO 1000 až 2000", "price": "739 € s DPH", "art": "stand", "photo": "ruby-ms-300-pro", "href": "ruby-stojan-ms-300-pro.html"},
-    {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> bed", "desc": "Red light posteľ · 9 vlnových dĺžok · pre štúdiá", "price": "14 990 € s DPH", "art": "panel", "photo": "ruby-bed", "href": "ruby-bed.html"},
+    {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> bed", "desc": "Posteľ s horným panelom · 9 vlnových dĺžok · pre štúdiá", "price": "14 990 € s DPH", "art": "panel", "photo": "ruby-bed", "href": "ruby-bed.html"},
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> glow", "desc": "Red light maska · 4 vlnové dĺžky", "price": "299 € s DPH", "art": "mask", "photo": "ruby-glow", "href": "ruby-glow.html"},
     {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> pro", "desc": "Kompresné nohavice · 8 komôr, jedna jednotka", "price": "619 € s DPH", "art": "pants", "photo": "tempo-pro", "href": "tempo.html#pro"},
     {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> air", "desc": "Kompresné nohavice · bezdrôtové", "price": "549 € s DPH", "art": "pants_air", "photo": "tempo-air", "href": "tempo.html#air"},

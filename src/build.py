@@ -889,12 +889,12 @@ def ruby():
 {wavelength_chart()}<section class="variant" id="bed" style="padding-top:56px;padding-bottom:56px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
     <h2 class="h2">ruby<span class="dot">.</span> bed</h2>
-    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light posteľ na celé telo pre štúdiá, fitness a wellness. Klient si ľahne, 9 vlnových dĺžok urobí zvyšok.</p>
+    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light posteľ s horným panelom pre štúdiá, fitness a wellness. Klient si ľahne a svetlo má zospodu aj zhora.</p>
   </div>
   <div class="grid-products" style="padding:0">
     <a class="p-card" href="ruby-bed.html">
       <div class="img has-photo">{photo("ruby-bed", "ruby. bed red light posteľ na celé telo", sizes="(max-width: 760px) 100vw, 33vw")}</div>
-      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> bed</span><span class="d">Red light posteľ · 9 vlnových dĺžok · pre štúdiá</span><span class="pr">14 990 € s DPH</span></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> bed</span><span class="d">Posteľ s horným panelom · 9 vlnových dĺžok · pre štúdiá</span><span class="pr">14 990 € s DPH</span></div>
     </a>
   </div>
 </section>
@@ -998,40 +998,41 @@ def chiller_page():
                 "Chladič Chiller Ultra k ochladzovacej vani: 300 l vody z 20 na 3 °C za 3,5 h, ohrev do 40 °C, filter a ozón, IPX5 aj do exteriéru. 2 490 € s DPH s dovozom.",
                 "chiller-ultra.html", "frostbox", body, ld)
 
-BED_ROWS = [("Model", "RL PRO 2000 L-B"), ("Rozmery", "190 × 70,5 × 68 cm"),
-            ("Diódy", "1 152 dvojčipových LED"),
+BED_ROWS = [("V sete", "posteľ RL PRO 2000 L-B a horný panel RL PRO 2000 L na stojane"),
+            ("Posteľ", "190 × 70,5 × 68 cm, 1 152 LED, 183,9 mW/cm² na povrchu"),
+            ("Horný panel", "192 × 64 cm, 1 152 LED, 135,2 mW/cm² na 15 cm"),
+            ("Výška panela", "108 až 156 cm nad zemou, nastaviteľná"),
             ("Vlnové dĺžky", "9: 480, 590, 630, 660, 670, 810, 830, 850 a 1060 nm"),
-            ("Intenzita na povrchu", "183,9 mW/cm², z toho NIR 173,1 mW/cm²"),
             ("Nastavenie", "každá vlnová dĺžka 0 až 100 %, pulz 1 až 10 000 Hz"),
             ("Ovládanie", "dotykový displej, appka cez Bluetooth, diaľkový ovládač"),
             ("Časovač", "1 až 30 minút, prednastavené scény"),
-            ("Nosnosť", "do 200 kg"), ("Hmotnosť", "160 kg, na kolieskach"),
-            ("Príkon", "1 650 W, zásuvka 230 V na samostatnom 16 A okruhu"),
+            ("Nosnosť postele", "do 200 kg"), ("Hmotnosť", "posteľ 160 kg, panel so stojanom 127 kg, oboje na kolieskach"),
+            ("Príkon", "2 × 1 650 W, každý kus na samostatnom 16 A okruhu"),
             ("Farba", "čierna alebo biela"),
-            ("V&nbsp;balení", "opierka hlavy v tvare U, 2 mäkké podušky, ochranné okuliare, diaľkový ovládač, kábel, návod"),
+            ("V&nbsp;balení", "opierka hlavy v tvare U, 2 mäkké podušky, ochranné okuliare, 2 diaľkové ovládače, káble, návod"),
             ("Doručenie", "dovezieme, zložíme, zapojíme a zaškolíme personál"),
             ("Záruka", "2 roky")]
 
 
 def bed_page():
-    gal = gallery_tiles([("ruby-bed-g1", "Red light posteľ ruby. bed v recovery štúdiu"),
-                         ("ruby-bed-g2", "Klient leží na red light posteli ruby. bed"),
-                         ("ruby-bed-biela", "ruby. bed v bielej farbe"),
-                         ("ruby-bed", "ruby. bed so zapnutými diódami")])
+    gal = gallery_tiles([("ruby-bed-g1", "ruby. bed s horným panelom v recovery štúdiu"),
+                         ("ruby-bed-g2", "Klient leží medzi posteľou a horným panelom ruby. bed"),
+                         ("ruby-bed-g3", "Samotná posteľ ruby. bed bez horného panela"),
+                         ("ruby-bed-biela", "Posteľ ruby. bed v bielej farbe")])
     rows = "".join(f"<li><span>{k}</span><span>{re.sub(r'(?<=\s)([aAiIkKoOsSuUvVzZ]) ', r'\1&nbsp;', v)}</span></li>" for k, v in BED_ROWS)
     body = f'''<section class="line-hero" style="padding-bottom:32px">
   <div style="display:flex;flex-direction:column;gap:16px">
     <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. bed</div>
-    <h1 class="h1">ruby<span class="dot">.</span> bed<span class="h1-kw">Red light posteľ na celé telo</span></h1>
+    <h1 class="h1">ruby<span class="dot">.</span> bed<span class="h1-kw">Red light posteľ s horným panelom</span></h1>
   </div>
 </section>
 <section class="variant" id="bed">
   <div class="variant-in">
-    <div class="img has-photo sq">{photo("ruby-bed", "Red light posteľ ruby. bed so zapnutými diódami", sizes="(max-width: 900px) 100vw, 60vw", eager=True, priority=True)}</div>
+    <div class="img has-photo sq">{photo("ruby-bed", "Red light posteľ ruby. bed s horným panelom", sizes="(max-width: 900px) 100vw, 60vw", eager=True, priority=True)}</div>
     <div class="variant-txt">
       <span class="label" style="color:#C9B39E">Pre štúdiá, fitness a wellness</span>
       <h2 class="n">ruby<span class="dot">.</span> bed</h2>
-      {pts(["**Klient si ľahne a nič nedrží**, svetlo pracuje na celej zadnej strane tela", "**9 vlnových dĺžok** od modrej 480&nbsp;nm po blízke infračervené 1060&nbsp;nm", "**Každú vlnovú dĺžku a pulz** nastavíš zvlášť, alebo zvolíš hotovú scénu", "**183,9 mW/cm² na povrchu**, najvyššia intenzita v rade ruby.", "**Ovládanie z displeja, appky aj diaľkovým ovládačom**, viac postelí spustíš naraz", "**Na kolieskach**, presunieš ju tam, kde ju práve potrebuješ"])}
+      {pts(["**Svetlo zospodu aj zhora**: posteľ svieti na chrbát, horný panel na hruď a nohy", "**Klient si ľahne a nič nedrží**, za jedno sedenie má svetlo na celom tele", "**9 vlnových dĺžok** od modrej 480&nbsp;nm po blízke infračervené 1060&nbsp;nm", "**Každú vlnovú dĺžku a pulz** nastavíš zvlášť, alebo zvolíš hotovú scénu", "**183,9 mW/cm² na povrchu postele**, najvyššia intenzita v rade ruby.", "**Posteľ aj panel spustíš naraz** z displeja, appky alebo diaľkovým ovládačom", "**Horný panel na stojane s kolieskami** odsunieš, keď posteľ používaš samostatne"])}
       <ul>{rows}</ul>
       <div class="price-row"><span class="price">14 990 € s DPH</span></div>
       <p style="margin:0;color:#8A8A8A;font-size:14px">Bez DPH 12 186,99 €. Pre firmy pripravíme ponuku na mieru aj s tréningom personálu.</p>
@@ -1042,17 +1043,17 @@ def bed_page():
 </section>
 <section class="air-gal"><div class="pdp-thumbs">{gal}</div></section>
 <section class="detail-band" style="padding-bottom:0">
-  <div class="l"><p class="statement">Služba, na ktorú sa klienti vracajú<span class="dot">.</span> <span class="grey">Jedno sedenie trvá 10 až 20 minút a klient pri ňom len leží. Posteľ zvládne desiatky sedení denne bez obsluhy navyše.</span></p></div>
+  <div class="l"><p class="statement">Služba, na ktorú sa klienti vracajú<span class="dot">.</span> <span class="grey">Jedno sedenie trvá 10 až 20 minút, klient pri ňom len leží a svetlo má zospodu aj zhora. Posteľ zvládne desiatky sedení denne bez obsluhy navyše.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom. Pri modrom svetle vždy používaj ochranné okuliare.</p></div>
 </section>
 <section class="variant"><div class="ruby-chips"><span class="label muted">Panely ruby.</span><div>{"".join(f'<a class="chip" href="{x["slug"]}">{x["name"]}</a>' for x in RUBY_ITEMS if x["kind"] == "panel")}</div></div></section>
 {from_blog("ruby")}{cta_band()}
 '''
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-        _product("ruby. bed", "Red light posteľ na celé telo, 9 vlnových dĺžok, 1 152 LED", "14990.00", "ruby-bed.html", photo="ruby-bed", sku="ruby-bed"),
+        _product("ruby. bed", "Red light posteľ s horným panelom, 9 vlnových dĺžok, 2 × 1 152 LED", "14990.00", "ruby-bed.html", photo="ruby-bed", sku="ruby-bed"),
         breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), ("ruby. bed", "ruby-bed.html")])]}, ensure_ascii=False) + '</script>\n'
     return page("ruby. bed red light posteľ pre štúdiá | OFF. Lab",
-                "Red light posteľ ruby. bed pre štúdiá, fitness a wellness: 1 152 LED, 9 vlnových dĺžok, 183,9 mW/cm², displej aj appka. 14 990 € s DPH s dovozom a inštaláciou.",
+                "Red light posteľ ruby. bed s horným panelom pre štúdiá, fitness a wellness: svetlo zospodu aj zhora, 9 vlnových dĺžok, displej aj appka. 14 990 € s DPH s dovozom a inštaláciou.",
                 "ruby-bed.html", "ruby", body, ld)
 
 
