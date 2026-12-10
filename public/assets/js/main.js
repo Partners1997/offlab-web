@@ -819,3 +819,31 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
   [h, f, pr].forEach(function(el){ el.addEventListener('input', calc); });
   calc();
 })();
+
+/* ruby. bed: kalkulačka návratnosti */
+(function(){
+  var c = document.querySelector('[data-roi]'); if(!c) return;
+  var BED = parseFloat(c.getAttribute('data-roi-price')) || 14990, PREP = 5;
+  function q(s){ return c.querySelector('[data-roi-' + s + ']'); }
+  var iLen = q('in-len'), iPrice = q('in-price'), iN = q('in-n'), iD = q('in-d');
+  function fmt(v){ return Math.round(v).toLocaleString('sk-SK').replace(/\s/g, ' '); }
+  function dec(v){ return (Math.round(v * 10) / 10).toLocaleString('sk-SK', {maximumFractionDigits: 1}); }
+  function months(v){ var r = Math.round(v * 10) / 10; if(r % 1) return 'mesiaca'; if(r === 1) return 'mesiac'; return r < 5 ? 'mesiace' : 'mesiacov'; }
+  function dur(min){ var h = Math.floor(min / 60), m = Math.round(min % 60); return (h ? h + ' h' : '') + (h && m ? ' ' : '') + (m || !h ? m + ' min' : ''); }
+  function calc(){
+    var len = +iLen.value, price = +iPrice.value, n = +iN.value, d = +iD.value;
+    var day = price * n, month = day * d, need = Math.ceil(BED / price), days = need / n, mo = days / d;
+    q('out-len').textContent = len + ' min'; q('out-price').textContent = price + ' €';
+    q('out-n').textContent = n; q('out-d').textContent = d;
+    q('day').textContent = fmt(day) + ' €'; q('month').textContent = fmt(month) + ' €';
+    q('n').textContent = fmt(need); q('h').textContent = dur(len * n);
+    q('months').textContent = dec(mo); q('unit').textContent = months(mo);
+    var dd = Math.ceil(days);
+    q('first').textContent = 'Po ' + fmt(need) + ' sedeniach, to je ' + fmt(dd) + (dd === 1 ? ' deň' : dd < 5 ? ' dni' : ' dní') + ' prevádzky.';
+    var busy = n * (len + PREP), w = q('warn');
+    if(busy > 14 * 60){ w.hidden = false; w.textContent = 'S 5 minútami na prípravu medzi klientmi by posteľ musela bežať ' + dur(busy) + ' denne. Skontroluj, či to zvládneš v otváracích hodinách.'; }
+    else w.hidden = true;
+  }
+  [iLen, iPrice, iN, iD].forEach(function(el){ el.addEventListener('input', calc); });
+  calc();
+})();

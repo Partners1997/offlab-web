@@ -1025,6 +1025,32 @@ def bed_page():
     </div>
   </div>
 </section>
+<section class="incl roi" id="navratnost" data-roi data-roi-price="14990">
+  <div class="incl-l">
+    <span class="label muted">Pre štúdiá a fitness</span>
+    <h2 class="h2">Kedy sa ti posteľ vráti<span class="dot">.</span></h2>
+    <p style="margin:0;color:#D6D6D6;max-width:520px">Nastav si dĺžku a cenu sedenia a počet klientov za deň. Hneď uvidíš, koľko posteľ zarobí a za koľko mesiacov zaplatí sama seba.</p>
+    <ul class="incl-list roi-stats">
+      <li><span>Tržba za deň</span><b data-roi-day>150 €</b></li>
+      <li><span>Tržba za mesiac</span><b data-roi-month>3 900 €</b></li>
+      <li><span>Sedení na zaplatenie postele</span><b data-roi-n>1 000</b></li>
+      <li><span>Posteľ svieti denne</span><b data-roi-h>3 h 20 min</b></li>
+    </ul>
+  </div>
+  <div class="cost">
+    <span class="label muted">Návratnosť</span>
+    <div class="cost-sum"><b data-roi-months>3,8</b><span data-roi-unit>mesiaca</span></div>
+    <p class="cost-first" data-roi-first>Po 1 000 sedeniach, to je 100 dní prevádzky.</p>
+    <div class="cost-ctrl">
+      <label>Dĺžka sedenia <input type="range" min="10" max="30" step="5" value="20" data-roi-in-len><output data-roi-out-len>20 min</output></label>
+      <label>Cena sedenia <input type="range" min="5" max="50" step="1" value="15" data-roi-in-price><output data-roi-out-price>15 €</output></label>
+      <label>Sedení za deň <input type="range" min="1" max="30" step="1" value="10" data-roi-in-n><output data-roi-out-n>10</output></label>
+      <label>Otvorené dní v mesiaci <input type="range" min="10" max="31" step="1" value="26" data-roi-in-d><output data-roi-out-d>26</output></label>
+    </div>
+    <p class="cost-warn" data-roi-warn hidden></p>
+    <p class="cost-note">Orientačný výpočet: tržba za sedenia proti cene postele 14 990 € s DPH. Nepočíta nájom, energiu ani personál. Ak si platiteľ DPH, pomer vychádza rovnako aj bez DPH.</p>
+  </div>
+</section>
 <section class="air-gal"><div class="pdp-thumbs">{gal}</div></section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Služba, na ktorú sa klienti vracajú<span class="dot">.</span> <span class="grey">Jedno sedenie trvá 10 až 20 minút, klient pri ňom len leží a svetlo má zospodu aj zhora. Posteľ zvládne desiatky sedení denne bez obsluhy navyše.</span></p></div>
