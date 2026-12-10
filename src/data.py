@@ -241,3 +241,9 @@ RUBY_COMMON = [
     ("Napätie", "100 až 240 V, bežná zásuvka"),
     ("V balení", "panel, napájací kábel, ochranné okuliare, návod"),
 ]
+
+# Skladom: počet kusov podľa sku (pri veľkostiach podľa veľkosti). Ručne aktualizovať.
+STOCK = {
+    "tempo-air": {"M": 2, "L": 3},
+    "tempo-beat": 5,
+}

@@ -741,6 +741,15 @@ def frostbox():
 
 
 # ---------------------------------------------------------------- rad (ruby., tempo.)
+def stock_badge(sku):
+    from data import STOCK
+    st = STOCK.get(sku)
+    if not st:
+        return ""
+    txt = " · ".join(f"{k}&nbsp;{v}&nbsp;ks" for k, v in st.items()) if isinstance(st, dict) else f"{st}&nbsp;ks"
+    return f'<span class="stock"><i></i>Skladom: {txt}</span>'
+
+
 def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, extra="", choices=None, img_photo=None):
     rows = [(k, v) for k, v in rows if "[" not in v]
     lis = "".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in rows)
@@ -758,7 +767,7 @@ def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, 
       {pts(text) if not isinstance(text, str) else f'<p style="margin:0;color:#D6D6D6">{text}</p>'}
       {extra}
       {"<ul>" + lis + "</ul>" if lis else ""}
-      <div class="price-row"><span class="price">{price}</span></div>
+      <div class="price-row"><span class="price">{price}</span>{stock_badge(order_key)}</div>
       {buy_block(sku=None if choices else order_key, choices=choices)}
     </div>
   </div>
