@@ -59,7 +59,8 @@ def pts(x, cls="pts"):
     """Popis produktu v bodoch. Zoznam reťazcov, **text** = tučné. Reťazec vráti bez zmeny."""
     if isinstance(x, str):
         return x
-    b = lambda t: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    nb = lambda t: re.sub(r"(?<=[\s>(])([aAiIkKoOsSuUvVzZ]) ", r"\1&nbsp;", " " + t)[1:]
+    b = lambda t: nb(re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t))
     return f'<ul class="{cls}">' + "".join(f"<li>{b(i)}</li>" for i in x) + "</ul>"
 
 
@@ -868,7 +869,7 @@ def ruby():
     body = f'''<section class="line-hero">
   <div style="display:flex;flex-direction:column;gap:16px">
     <div class="label crumbs"><a href="produkty.html">Produkty</a> / Svetlo</div>
-    <h1 class="h1">ruby<span class="dot">.</span><span class="h1-kw">Red light panely a maska</span></h1>
+    <h1 class="h1">ruby<span class="dot">.</span><span class="h1-kw">Red light panely, posteľ a maska</span></h1>
   </div>
   <p>Červené svetlo ako súčasť tvojej dennej rutiny. Ráno pri káve, po tréningu alebo večer pri čítaní. To isté svetlo, aké poznáš z OFF. Studio.</p>
 </section>
@@ -885,7 +886,19 @@ def ruby():
     {ruby_cards("stand")}
   </div>
 </section>
-{wavelength_chart()}<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
+{wavelength_chart()}<section class="variant" id="bed" style="padding-top:56px;padding-bottom:56px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
+    <h2 class="h2">ruby<span class="dot">.</span> bed</h2>
+    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light posteľ na celé telo pre štúdiá, fitness a wellness. Klient si ľahne, 9 vlnových dĺžok urobí zvyšok.</p>
+  </div>
+  <div class="grid-products" style="padding:0">
+    <a class="p-card" href="ruby-bed.html">
+      <div class="img has-photo">{photo("ruby-bed", "ruby. bed red light posteľ na celé telo", sizes="(max-width: 760px) 100vw, 33vw")}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> bed</span><span class="d">Red light posteľ · 9 vlnových dĺžok · pre štúdiá</span><span class="pr">14 990 € s DPH</span></div>
+    </a>
+  </div>
+</section>
+<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
     <h2 class="h2">ruby<span class="dot">.</span> glow</h2>
     <p style="margin:0;max-width:520px;color:#D6D6D6">Red light maska na tvár. Nasadíš, zapneš a oddychuješ.</p>
@@ -984,6 +997,63 @@ def chiller_page():
     return page("Chladič Chiller Ultra k ľadovej vani | OFF. Lab",
                 "Chladič Chiller Ultra k ochladzovacej vani: 300 l vody z 20 na 3 °C za 3,5 h, ohrev do 40 °C, filter a ozón, IPX5 aj do exteriéru. 2 490 € s DPH s dovozom.",
                 "chiller-ultra.html", "frostbox", body, ld)
+
+BED_ROWS = [("Model", "RL PRO 2000 L-B"), ("Rozmery", "190 × 70,5 × 68 cm"),
+            ("Diódy", "1 152 dvojčipových LED"),
+            ("Vlnové dĺžky", "9: 480, 590, 630, 660, 670, 810, 830, 850 a 1060 nm"),
+            ("Intenzita na povrchu", "183,9 mW/cm², z toho NIR 173,1 mW/cm²"),
+            ("Nastavenie", "každá vlnová dĺžka 0 až 100 %, pulz 1 až 10 000 Hz"),
+            ("Ovládanie", "dotykový displej, appka cez Bluetooth, diaľkový ovládač"),
+            ("Časovač", "1 až 30 minút, prednastavené scény"),
+            ("Nosnosť", "do 200 kg"), ("Hmotnosť", "160 kg, na kolieskach"),
+            ("Príkon", "1 650 W, zásuvka 230 V na samostatnom 16 A okruhu"),
+            ("Farba", "čierna alebo biela"),
+            ("V&nbsp;balení", "opierka hlavy v tvare U, 2 mäkké podušky, ochranné okuliare, diaľkový ovládač, kábel, návod"),
+            ("Doručenie", "dovezieme, zložíme, zapojíme a zaškolíme personál"),
+            ("Záruka", "2 roky")]
+
+
+def bed_page():
+    gal = gallery_tiles([("ruby-bed-g1", "Red light posteľ ruby. bed v recovery štúdiu"),
+                         ("ruby-bed-g2", "Klient leží na red light posteli ruby. bed"),
+                         ("ruby-bed-biela", "ruby. bed v bielej farbe"),
+                         ("ruby-bed", "ruby. bed so zapnutými diódami")])
+    rows = "".join(f"<li><span>{k}</span><span>{re.sub(r'(?<=\s)([aAiIkKoOsSuUvVzZ]) ', r'\1&nbsp;', v)}</span></li>" for k, v in BED_ROWS)
+    body = f'''<section class="line-hero" style="padding-bottom:32px">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. bed</div>
+    <h1 class="h1">ruby<span class="dot">.</span> bed<span class="h1-kw">Red light posteľ na celé telo</span></h1>
+  </div>
+</section>
+<section class="variant" id="bed">
+  <div class="variant-in">
+    <div class="img has-photo sq">{photo("ruby-bed", "Red light posteľ ruby. bed so zapnutými diódami", sizes="(max-width: 900px) 100vw, 60vw", eager=True, priority=True)}</div>
+    <div class="variant-txt">
+      <span class="label" style="color:#C9B39E">Pre štúdiá, fitness a wellness</span>
+      <h2 class="n">ruby<span class="dot">.</span> bed</h2>
+      {pts(["**Klient si ľahne a nič nedrží**, svetlo pracuje na celej zadnej strane tela", "**9 vlnových dĺžok** od modrej 480&nbsp;nm po blízke infračervené 1060&nbsp;nm", "**Každú vlnovú dĺžku a pulz** nastavíš zvlášť, alebo zvolíš hotovú scénu", "**183,9 mW/cm² na povrchu**, najvyššia intenzita v rade ruby.", "**Ovládanie z displeja, appky aj diaľkovým ovládačom**, viac postelí spustíš naraz", "**Na kolieskach**, presunieš ju tam, kde ju práve potrebuješ"])}
+      <ul>{rows}</ul>
+      <div class="price-row"><span class="price">14 990 € s DPH</span></div>
+      <p style="margin:0;color:#8A8A8A;font-size:14px">Bez DPH 12 186,99 €. Pre firmy pripravíme ponuku na mieru aj s tréningom personálu.</p>
+      {buy_block(sku="ruby-bed")}
+      <a class="btn btn-beige btn-lg btn-block" href="mailto:daniel@offlab.sk?subject=Ponuka%20ruby.%20bed">Vyžiadať ponuku pre firmu</a>
+    </div>
+  </div>
+</section>
+<section class="air-gal"><div class="pdp-thumbs">{gal}</div></section>
+<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="statement">Služba, na ktorú sa klienti vracajú<span class="dot">.</span> <span class="grey">Jedno sedenie trvá 10 až 20 minút a klient pri ňom len leží. Posteľ zvládne desiatky sedení denne bez obsluhy navyše.</span></p></div>
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom. Pri modrom svetle vždy používaj ochranné okuliare.</p></div>
+</section>
+<section class="variant"><div class="ruby-chips"><span class="label muted">Panely ruby.</span><div>{"".join(f'<a class="chip" href="{x["slug"]}">{x["name"]}</a>' for x in RUBY_ITEMS if x["kind"] == "panel")}</div></div></section>
+{from_blog("ruby")}{cta_band()}
+'''
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+        _product("ruby. bed", "Red light posteľ na celé telo, 9 vlnových dĺžok, 1 152 LED", "14990.00", "ruby-bed.html", photo="ruby-bed", sku="ruby-bed"),
+        breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), ("ruby. bed", "ruby-bed.html")])]}, ensure_ascii=False) + '</script>\n'
+    return page("ruby. bed red light posteľ pre štúdiá | OFF. Lab",
+                "Red light posteľ ruby. bed pre štúdiá, fitness a wellness: 1 152 LED, 9 vlnových dĺžok, 183,9 mW/cm², displej aj appka. 14 990 € s DPH s dovozom a inštaláciou.",
+                "ruby-bed.html", "ruby", body, ld)
 
 
 def glow_page():
@@ -1564,7 +1634,7 @@ def feeds():
 
 
 def extras():
-    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "chiller-ultra.html", "frostbox-air.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "ruby-bed.html", "chiller-ultra.html", "frostbox-air.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     today = __import__("datetime").date.today().isoformat()
@@ -1591,6 +1661,7 @@ if __name__ == "__main__":
     for it in RUBY_ITEMS:
         write(it["slug"], ruby_item(it))
     write("ruby-glow.html", glow_page())
+    write("ruby-bed.html", bed_page())
     write("chiller-ultra.html", chiller_page())
     write("frostbox-air.html", air_page())
     write("tempo.html", tempo())

@@ -116,6 +116,18 @@ export default {
    "delivery": "parcel",
    "url": "ruby-glow.html"
   },
+  "ruby-bed": {
+   "name": "ruby. bed",
+   "price": 1499000,
+   "delivery": "install",
+   "options": {
+    "farba": [
+     "čierna",
+     "biela"
+    ]
+   },
+   "url": "ruby-bed.html"
+  },
   "tempo-pro": {
    "name": "tempo. pro",
    "price": 61900,
