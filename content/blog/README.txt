@@ -5,7 +5,7 @@ Blog OFF. Lab: pravidlá pre nové články
 - Kontrola: python3 src/build.py musí prejsť; nepoužívať tvrdenia o OFF. Studio, ktoré nie sú v tomto webe.
 Fronta tém:
 1. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox) – hlavné kľúčové slovo: ochladzovacia vaňa, ochladzovacia vaňa s chladičom, cena; odkaz na frostbox.html [hotovo 2026-12-07]
-2. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox)
+2. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox) [hotovo 2026-12-10]
 3. Kontrastná terapia: sauna a chlad, protokol (frostbox)
 4. Kompresné nohavice po tréningu: fungujú? (tempo)
 5. Masážna pištoľ: ako a kedy ju použiť (tempo)
