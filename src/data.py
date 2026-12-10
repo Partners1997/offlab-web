@@ -106,7 +106,7 @@ PRODUCTS = [
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> glow", "desc": "Red light maska · 4 vlnové dĺžky", "price": "299 € s DPH", "art": "mask", "photo": "ruby-glow", "href": "ruby-glow.html"},
     {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> pro", "desc": "Kompresné nohavice · 8 komôr, jedna jednotka", "price": "619 € s DPH", "art": "pants", "photo": "tempo-pro", "href": "tempo.html#pro"},
     {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> air", "desc": "Kompresné nohavice · bezdrôtové", "price": "549 € s DPH", "art": "pants_air", "photo": "tempo-air", "href": "tempo.html#air"},
-    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat", "desc": "Masážna pištoľ · väčšia", "price": "219 € s DPH", "art": "gun", "href": "tempo.html#beat"},
+    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat", "desc": "Masážna pištoľ · hot & cold", "price": "219 € s DPH", "art": "gun", "photo": "tempo-beat", "href": "tempo.html#beat"},
     {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat mini", "desc": "Masážna pištoľ · menšia", "price": "119 € s DPH", "art": "gun_mini", "photo": "tempo-beat-mini", "href": "tempo.html#beat-mini"},
 ]
 
