@@ -120,12 +120,6 @@ export default {
    "name": "ruby. bed",
    "price": 1499000,
    "delivery": "install",
-   "options": {
-    "farba": [
-     "čierna",
-     "biela"
-    ]
-   },
    "url": "ruby-bed.html"
   },
   "tempo-pro": {
