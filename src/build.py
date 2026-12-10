@@ -1008,7 +1008,7 @@ BED_ROWS = [("V&nbsp;sete", "posteľ RL PRO 2000 L-B a horný panel RL PRO 2000 
             ("Časovač", "1 až 30 minút, prednastavené scény"),
             ("Nosnosť postele", "do 200 kg"), ("Hmotnosť", "posteľ 160 kg, panel so stojanom 127 kg, oboje na kolieskach"),
             ("Príkon", "2 × 1 650 W, každý kus na samostatnom 16 A okruhu"),
-            ("Farba", "čierna"),
+            ("Farba", "čierna alebo biela"),
             ("V&nbsp;balení", "opierka hlavy v tvare U, 2 mäkké podušky, ochranné okuliare, 2 diaľkové ovládače, káble, návod"),
             ("Doručenie", "dovezieme, zložíme, zapojíme a zaškolíme personál"),
             ("Záruka", "2 roky")]

@@ -145,7 +145,7 @@ SHOP = {
         "ms-300":             {"name": "Stojan MS 300",        "price": 28900,  "delivery": "parcel",  "url": "ruby-stojan-ms-300.html"},
         "ms-300-pro":         {"name": "Stojan MS 300 PRO",    "price": 73900,  "delivery": "install", "url": "ruby-stojan-ms-300-pro.html"},
         "ruby-glow":          {"name": "ruby. glow",           "price": 29900,  "delivery": "parcel",  "url": "ruby-glow.html"},
-        "ruby-bed":           {"name": "ruby. bed",            "price": 1499000, "delivery": "install", "url": "ruby-bed.html"},
+        "ruby-bed":           {"name": "ruby. bed",            "price": 1499000, "delivery": "install", "options": {"farba": ["čierna", "biela"]}, "url": "ruby-bed.html"},
         "tempo-pro":          {"name": "tempo. pro",           "price": 61900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo.html#pro"},
         "tempo-air":          {"name": "tempo. air",           "price": 54900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo.html#air"},
         "tempo-beat":         {"name": "tempo. beat",          "price": 21900,  "delivery": "parcel",  "url": "tempo.html#beat"},
