@@ -876,41 +876,25 @@ def ruby():
 <section class="variant" id="panely" style="padding-bottom:56px">
   <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
     <h2 class="h2">ruby<span class="dot">.</span> panely</h2>
-    <p style="margin:0;max-width:520px;color:#D6D6D6">Panel na stenu alebo stojan. Postavíš sa pred neho a necháš svetlo pracovať, časovač ho vypne sám. Všetky veľkosti majú 8 vlnových dĺžok od 630 do 1060 nm, dotykový displej, mobilnú appku a 2 roky záruku.</p>
+    <p style="margin:0;max-width:520px;color:#D6D6D6">Panel na stenu alebo stojan. Postavíš sa pred neho a necháš svetlo pracovať, časovač ho vypne sám. Panely majú 8 vlnových dĺžok od 630 do 1060 nm, dotykový displej, mobilnú appku a 2 roky záruku. Pre tvár je maska glow, pre štúdiá posteľ bed.</p>
   </div>
   <div class="grid-products" style="padding:0">
     {ruby_cards("panel")}
+    <a class="p-card" href="ruby-glow.html" id="glow">
+      <div class="img has-photo">{photo("ruby-glow", "ruby. glow red light maska na tvár", sizes="(max-width: 760px) 100vw, 33vw")}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> glow</span><span class="d">Red light maska na tvár · 4 vlnové dĺžky</span><span class="pr">299 € s DPH</span></div>
+    </a>
+    <a class="p-card" href="ruby-bed.html" id="bed">
+      <div class="img has-photo">{photo("ruby-bed", "ruby. bed red light posteľ na celé telo", sizes="(max-width: 760px) 100vw, 33vw")}</div>
+      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> bed</span><span class="d">Posteľ s horným panelom · pre štúdiá</span><span class="pr">14 990 € s DPH</span></div>
+    </a>
   </div>
   <h3 class="label muted" style="margin:48px 0 28px">Stojany</h3>
   <div class="grid-products" style="padding:0">
     {ruby_cards("stand")}
   </div>
 </section>
-{wavelength_chart()}<section class="variant" id="bed" style="padding-top:56px;padding-bottom:56px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
-    <h2 class="h2">ruby<span class="dot">.</span> bed</h2>
-    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light posteľ s horným panelom pre štúdiá, fitness a wellness. Klient si ľahne a svetlo má zospodu aj zhora.</p>
-  </div>
-  <div class="grid-products" style="padding:0">
-    <a class="p-card" href="ruby-bed.html">
-      <div class="img has-photo">{photo("ruby-bed", "ruby. bed red light posteľ na celé telo", sizes="(max-width: 760px) 100vw, 33vw")}</div>
-      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> bed</span><span class="d">Posteľ s horným panelom · 9 vlnových dĺžok · pre štúdiá</span><span class="pr">14 990 € s DPH</span></div>
-    </a>
-  </div>
-</section>
-<section class="variant" id="glow" style="padding-top:0;padding-bottom:56px">
-  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:28px">
-    <h2 class="h2">ruby<span class="dot">.</span> glow</h2>
-    <p style="margin:0;max-width:520px;color:#D6D6D6">Red light maska na tvár. Nasadíš, zapneš a oddychuješ.</p>
-  </div>
-  <div class="grid-products" style="padding:0">
-    <a class="p-card" href="ruby-glow.html">
-      <div class="img has-photo">{photo("ruby-glow", "ruby. glow red light maska na tvár", sizes="(max-width: 760px) 100vw, 33vw")}</div>
-      <div style="display:flex;flex-direction:column;gap:2px"><span class="n">ruby<span class="dot">.</span> glow</span><span class="d">Red light maska · 4 vlnové dĺžky</span><span class="pr">299 € s DPH</span></div>
-    </a>
-  </div>
-</section>
-<section class="detail-band" style="padding-bottom:0">
+{wavelength_chart()}<section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri citlivosti na svetlo, užívaní liekov, ktoré ju zvyšujú, alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
 </section>
