@@ -998,7 +998,7 @@ def chiller_page():
                 "Chladič Chiller Ultra k ochladzovacej vani: 300 l vody z 20 na 3 °C za 3,5 h, ohrev do 40 °C, filter a ozón, IPX5 aj do exteriéru. 2 490 € s DPH s dovozom.",
                 "chiller-ultra.html", "frostbox", body, ld)
 
-BED_ROWS = [("V sete", "posteľ RL PRO 2000 L-B a horný panel RL PRO 2000 L na stojane"),
+BED_ROWS = [("V&nbsp;sete", "posteľ RL PRO 2000 L-B a horný panel RL PRO 2000 L na stojane"),
             ("Posteľ", "190 × 70,5 × 68 cm, 1 152 LED, 183,9 mW/cm² na povrchu"),
             ("Horný panel", "192 × 64 cm, 1 152 LED, 135,2 mW/cm² na 15 cm"),
             ("Výška panela", "108 až 156 cm nad zemou, nastaviteľná"),
