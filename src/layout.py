@@ -131,7 +131,7 @@ def header(active=""):
       </div>
     </div>
     <div class="mega-cards">
-      {mega_card("frostbox.html", dot("frostbox."), [("Ľadové vane", [("frostbox.", "frostbox.html?model=frostbox"), ("frostbox. steel", "frostbox.html?model=frostbox-steel"), ("frostbox. steel pro", "frostbox.html?model=frostbox-steel-pro"), ("frostbox. pro", "frostbox.html?model=frostbox-pro"), ("frostbox. air nafukovacia", "frostbox-air.html")])], "tub", [("Chladič Chiller Ultra", "chiller-ultra.html"), ("Podložka drops.", "frostbox.html#prislusenstvo")])}
+      {mega_card("frostbox.html", dot("frostbox."), [("Ľadové vane", [("frostbox.", "frostbox.html"), ("frostbox. steel", "frostbox-steel.html"), ("frostbox. steel pro", "frostbox-steel-pro.html"), ("frostbox. pro", "frostbox-pro.html"), ("frostbox. air nafukovacia", "frostbox-air.html")])], "tub", [("Chladič Chiller Ultra", "chiller-ultra.html"), ("Podložka drops.", "frostbox.html#prislusenstvo")])}
       {mega_card("ruby.html", dot("ruby."), [("Red light panely", [("Panely RL PRO 100 až 2000", "ruby.html#panely")]), ("Maska na tvár", [("ruby. glow", "ruby-glow.html")]), ("Pre štúdiá", [("ruby. bed posteľ", "ruby-bed.html")])], "panel", [("Stojany MS 300 a MS 300 PRO", "ruby-stojan-ms-300.html")])}
       {mega_card("tempo.html", dot("tempo."), [("Kompresné nohavice", [("tempo. pro", "tempo-pro.html"), ("tempo. air bezdrôtové", "tempo-air.html")]), ("Masážne pištole", [("tempo. beat hot &amp; cold", "tempo-beat.html"), ("tempo. beat mini", "tempo-beat-mini.html")])], "pants")}
     </div>

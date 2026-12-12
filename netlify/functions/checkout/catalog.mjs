@@ -24,19 +24,19 @@ export default {
      "Čierna"
     ]
    },
-   "url": "frostbox.html?model=frostbox-pro"
+   "url": "frostbox-pro.html"
   },
   "frostbox-steel": {
    "name": "frostbox. steel",
    "price": 489000,
    "delivery": "install",
-   "url": "frostbox.html?model=frostbox-steel"
+   "url": "frostbox-steel.html"
   },
   "frostbox-steel-pro": {
    "name": "frostbox. steel pro",
    "price": 609000,
    "delivery": "install",
-   "url": "frostbox.html?model=frostbox-steel-pro"
+   "url": "frostbox-steel-pro.html"
   },
   "chiller-ultra": {
    "name": "Chiller Ultra",

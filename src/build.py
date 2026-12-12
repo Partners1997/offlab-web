@@ -249,7 +249,7 @@ def home():
       <div class="temp"><b>8</b><span>vlnových dĺžok</span></div>
       <div class="cap"><b>ruby<span class="dot">.</span> RL PRO 2000</b><span>Red light panel na celé telo</span></div>
     </a>
-    <a class="hero-slide has-photo hero-fit" href="frostbox.html?model=frostbox-pro" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true">
+    <a class="hero-slide has-photo hero-fit" href="frostbox-pro.html" aria-label="frostbox. pro ochladzovacia vaňa" tabindex="-1" aria-hidden="true">
       {photo("frostbox-pro", "frostbox. pro, biela ochladzovacia vaňa s integrovaným chladičom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>3&nbsp;°C</b><span>aj v lete</span></div>
       <div class="cap"><b>frostbox<span class="dot">.</span> pro</b><span>Ochladzovacia vaňa s integrovaným chladičom</span></div>
@@ -495,9 +495,9 @@ TEMPO_LD = '<script type="application/ld+json">' + json.dumps({"@context": "http
 
 FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     _product("frostbox.", "Kompozitná ochladzovacia vaňa s chladičom Chiller Ultra", "4290.00", "frostbox.html", photo="frostbox", sku="frostbox"),
-    _product("frostbox. pro", "Kompozitná ochladzovacia vaňa s integrovaným chladičom", "7390.00", "frostbox.html?model=frostbox-pro", photo="frostbox-pro", sku="frostbox-pro"),
-    _product("frostbox. steel", "Nerezová ochladzovacia vaňa s chladičom Chiller Ultra", "4890.00", "frostbox.html?model=frostbox-steel", photo="frostbox-steel", sku="frostbox-steel"),
-    _product("frostbox. steel pro", "Nerezová ochladzovacia vaňa s integrovaným chladičom", "6090.00", "frostbox.html?model=frostbox-steel-pro", photo="frostbox-steel-pro", sku="frostbox-steel-pro"),
+    _product("frostbox. pro", "Kompozitná ochladzovacia vaňa s integrovaným chladičom", "7390.00", "frostbox-pro.html", photo="frostbox-pro", sku="frostbox-pro"),
+    _product("frostbox. steel", "Nerezová ochladzovacia vaňa s chladičom Chiller Ultra", "4890.00", "frostbox-steel.html", photo="frostbox-steel", sku="frostbox-steel"),
+    _product("frostbox. steel pro", "Nerezová ochladzovacia vaňa s integrovaným chladičom", "6090.00", "frostbox-steel-pro.html", photo="frostbox-steel-pro", sku="frostbox-steel-pro"),
     _product("podložka drops.", "Protišmyková podložka pod vaňu alebo saunu", "309.00", "frostbox.html#prislusenstvo", photo="drops", sku="drops"),
 ]}, ensure_ascii=False) + '</script>\n'
 
@@ -570,7 +570,15 @@ def from_blog(product):
 
 FAQ_FROSTBOX_LD = '<script type="application/ld+json">' + '{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ako vybrať ochladzovaciu vaňu domov?", "acceptedAnswer": {"@type": "Answer", "text": "Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití."}}, {"@type": "Question", "name": "Aký je rozdiel medzi modelmi frostbox.?", "acceptedAnswer": {"@type": "Answer", "text": "frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery každého modelu nájdeš vyššie pri výbere."}}, {"@type": "Question", "name": "Potrebujem na vaňu niečo špeciálne?", "acceptedAnswer": {"@type": "Answer", "text": "Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene."}}, {"@type": "Question", "name": "Aká teplota je na otužovanie najlepšia?", "acceptedAnswer": {"@type": "Answer", "text": "Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku Ako začať s ľadovou vaňou."}}, {"@type": "Question", "name": "Aká je záruka a dá sa vaňa vyskúšať?", "acceptedAnswer": {"@type": "Answer", "text": "Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň."}}]}' + '</script>\n'
 
-def frostbox():
+FB_META = {
+    "frostbox": ("Ochladzovacia vaňa s chladičom frostbox. | OFF. Lab", "frostbox. drží 3 °C aj v lete. Ochladzovacia vaňa s chladičom, filtráciou a ozónom. 4 pevné modely a nafukovacia air. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.", "Ochladzovacia vaňa s chladičom"),
+    "frostbox-pro": ("Ochladzovacia vaňa frostbox. pro s integrovaným chladičom | OFF. Lab", "frostbox. pro: kompozitná ochladzovacia vaňa s chladičom zabudovaným vo vani, 3 až 40 °C, biela alebo čierna. 7 390 € s DPH s dovozom a inštaláciou.", "Vaňa s integrovaným chladičom"),
+    "frostbox-steel": ("Nerezová ochladzovacia vaňa frostbox. steel | OFF. Lab", "frostbox. steel: nerezová ochladzovacia vaňa s chladičom Chiller Ultra, 3 až 40 °C, filtrácia a ozón. 4 890 € s DPH s dovozom a inštaláciou.", "Nerezová vaňa s chladičom Chiller Ultra"),
+    "frostbox-steel-pro": ("Nerezová vaňa frostbox. steel pro s integrovaným chladičom | OFF. Lab", "frostbox. steel pro: nerezová ochladzovacia vaňa s integrovaným chladičom a najmenším pôdorysom, do interiéru. 6 090 € s DPH s dovozom a inštaláciou.", "Nerezová vaňa s integrovaným chladičom"),
+}
+
+
+def frostbox(mid="frostbox"):
     models_js = []
     for m in FROSTBOX_MODELS:
         d = dict(m)
@@ -579,23 +587,26 @@ def frostbox():
         d["galleryHtml"] = gallery_tiles(m.get("gallery", []))
         d.pop("gallery", None)
         models_js.append(d)
-    m0 = FROSTBOX_MODELS[0]
+    m0 = next(m for m in FROSTBOX_MODELS if m["id"] == mid)
+    models_js.sort(key=lambda d: d["id"] != mid)
+    models_js = sorted(models_js, key=lambda d: [x["id"] for x in FROSTBOX_MODELS].index(d["id"]))
+    m0js = next(d for d in models_js if d["id"] == mid)
     model_btns = ""
     for i, m in enumerate(FROSTBOX_MODELS):
-        model_btns += f'''<button type="button" class="model-btn" data-model="{m["id"]}" aria-pressed="{"true" if i == 0 else "false"}"><span class="box{" has-thumb" if m.get("photo") else ""}">{('<img src="assets/img/' + m["photo"] + '-700.webp" alt="" width="96" height="96" loading="lazy" decoding="async">') if m.get("photo") else art(m["art"], width="7")}</span>{m["short"]}</button>'''
-    data_script = f'<script>window.OFFLAB_MODELS={json.dumps(models_js, ensure_ascii=False)};</script>\n'
+        model_btns += f'''<button type="button" class="model-btn" data-model="{m["id"]}" aria-pressed="{"true" if m["id"] == mid else "false"}"><span class="box{" has-thumb" if m.get("photo") else ""}">{('<img src="assets/img/' + m["photo"] + '-700.webp" alt="" width="96" height="96" loading="lazy" decoding="async">') if m.get("photo") else art(m["art"], width="7")}</span>{m["short"]}</button>'''
+    data_script = f'<script>window.OFFLAB_MODELS={json.dumps(models_js, ensure_ascii=False)};window.OFFLAB_MODEL_DEFAULT="{mid}";</script>\n'
     body = f'''<section class="pdp">
   <div class="pdp-gallery">
     <div class="pdp-main{' has-photo' if m0.get('photo') else ''}">
-      <div data-m-art style="width:54%">{models_js[0]["artSvg"]}</div>
+      <div data-m-art style="width:54%">{m0js["artSvg"]}</div>
     </div>
-    <div class="pdp-thumbs" data-m-gallery>{models_js[0]["galleryHtml"]}</div>
+    <div class="pdp-thumbs" data-m-gallery>{m0js["galleryHtml"]}</div>
   </div>
 
   <div class="pdp-info" data-sticky="frostbox." data-sticky-name-from="[data-m-name]" data-sticky-action="cart-try">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="produkty.html?rad=frostbox">Chlad</a></div>
-      <h1 class="pdp-title"><span data-m-name>{dot("frostbox.")}</span><span class="h1-kw">Ochladzovacia vaňa s chladičom</span></h1>
+      <h1 class="pdp-title"><span data-m-name>{m0js["nameHtml"]}</span><span class="h1-kw">{FB_META[mid][2]}</span></h1>
       <div class="pdp-tags label"><span>3–40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
       <div class="price-row"><span class="price" data-m-price data-sticky-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
       {delivery_note("frostbox")}
@@ -612,7 +623,7 @@ def frostbox():
       </div>
     </fieldset>
     <div style="display:flex;flex-direction:column;gap:10px">
-      <div class="buy" data-buy data-sku="frostbox" data-frostbox-buy style="display:flex;flex-direction:column;gap:10px">
+      <div class="buy" data-buy data-sku="{mid}" data-frostbox-buy style="display:flex;flex-direction:column;gap:10px">
         <button class="btn btn-white btn-lg btn-block" type="button" data-add>Do košíka</button>
         <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
       </div>
@@ -623,7 +634,7 @@ def frostbox():
         <li>{ICON_PIN}<span><b>Servis</b> zo Slovenska</span></li>
         <li>{ICON_CHECK}<span><b>Overené</b> v OFF. Studio</span></li>
       </ul>
-      {refs_for("frostbox.html?model=frostbox-pro", "frostbox.html?model=frostbox-steel-pro", "frostbox.html?model=frostbox-steel", label="Kde ich nájdeš")}
+      {refs_for("frostbox-pro.html", "frostbox-steel-pro.html", "frostbox-steel.html", label="Kde ich nájdeš")}
     </div>
     <div style="display:flex;flex-direction:column;gap:14px" class="pdp-about">
       <p style="font-size:17px">Tri minúty vo vode s teplotou 3 °C. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
@@ -652,10 +663,10 @@ def frostbox():
   </div>
   <div class="fb-table" role="table" aria-label="Porovnanie modelov frostbox.">
     <div class="fb-row fb-head" role="row"><span role="columnheader">Model</span><span role="columnheader">Chladič</span><span role="columnheader">Materiál</span><span role="columnheader">Rozmery vane (cm)</span><span role="columnheader">Miesto okolo</span><span role="columnheader">Cena s DPH</span></div>
-    <a class="fb-row" role="row" href="frostbox.html?model=frostbox"><b role="cell">frostbox<span class="dot">.</span></b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">200&nbsp;×&nbsp;80&nbsp;×&nbsp;66</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;290 €</b></a>
-    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-steel"><b role="cell">frostbox<span class="dot">.</span> steel</b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">150&nbsp;×&nbsp;77&nbsp;×&nbsp;61</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;890 €</b></a>
-    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-steel-pro"><b role="cell">frostbox<span class="dot">.</span> steel pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">113&nbsp;×&nbsp;78&nbsp;×&nbsp;183</span><span role="cell" data-l="Miesto okolo">100&nbsp;cm vpredu, 20&nbsp;cm po bokoch, len do interiéru</span><b role="cell" data-l="Cena">6&nbsp;090 €</b></a>
-    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-pro"><b role="cell">frostbox<span class="dot">.</span> pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">195&nbsp;×&nbsp;80&nbsp;×&nbsp;71</span><span role="cell" data-l="Miesto okolo">upresníme podľa miesta</span><b role="cell" data-l="Cena">7&nbsp;390 €</b></a>
+    <a class="fb-row" role="row" href="frostbox.html"><b role="cell">frostbox<span class="dot">.</span></b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">200&nbsp;×&nbsp;80&nbsp;×&nbsp;66</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;290 €</b></a>
+    <a class="fb-row" role="row" href="frostbox-steel.html"><b role="cell">frostbox<span class="dot">.</span> steel</b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">150&nbsp;×&nbsp;77&nbsp;×&nbsp;61</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;890 €</b></a>
+    <a class="fb-row" role="row" href="frostbox-steel-pro.html"><b role="cell">frostbox<span class="dot">.</span> steel pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">113&nbsp;×&nbsp;78&nbsp;×&nbsp;183</span><span role="cell" data-l="Miesto okolo">100&nbsp;cm vpredu, 20&nbsp;cm po bokoch, len do interiéru</span><b role="cell" data-l="Cena">6&nbsp;090 €</b></a>
+    <a class="fb-row" role="row" href="frostbox-pro.html"><b role="cell">frostbox<span class="dot">.</span> pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">195&nbsp;×&nbsp;80&nbsp;×&nbsp;71</span><span role="cell" data-l="Miesto okolo">upresníme podľa miesta</span><b role="cell" data-l="Cena">7&nbsp;390 €</b></a>
     <a class="fb-row" role="row" href="frostbox-air.html"><b role="cell">frostbox<span class="dot">.</span> air</b><span role="cell" data-l="Chladič">bez chladiča, alebo set s Chiller Ultra</span><span role="cell" data-l="Materiál">drop-stitch PVC, nafukovacia</span><span role="cell" data-l="Rozmery">160&nbsp;×&nbsp;80&nbsp;×&nbsp;70</span><span role="cell" data-l="Miesto okolo">po použití ju zbalíš do tašky</span><b role="cell" data-l="Cena">699 € / set 2&nbsp;990 €</b></a>
   </div>
   <p class="cost-note">Všetky pevné modely: doprava, inštalácia, termokryt a&nbsp;logo na mieru, 12 filtrov a&nbsp;2 roky záruka v&nbsp;cene.</p>
@@ -756,9 +767,7 @@ def frostbox():
 </section>
 {from_blog("frostbox")}{cta_band()}
 '''
-    return page("Ochladzovacia vaňa s chladičom frostbox. | OFF. Lab",
-                "frostbox. drží 3 °C aj v lete. Ochladzovacia vaňa s chladičom, filtráciou a ozónom. 4 modely. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.",
-                "frostbox.html", "frostbox", body, data_script + FROSTBOX_LD + FAQ_FROSTBOX_LD)
+    return page(FB_META[mid][0], FB_META[mid][1], f"{mid}.html", "frostbox", body, data_script + FROSTBOX_LD + (FAQ_FROSTBOX_LD if mid == "frostbox" else ""))
 
 
 # ---------------------------------------------------------------- rad (ruby., tempo.)
@@ -896,7 +905,7 @@ def ruby_item(it):
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [_product(("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"], tag + " " + it["size"], f'{SHOP["products"][sku]["price"]/100:.2f}', it["slug"], photo=it.get("photo"), sku=sku),
         breadcrumb([("Domov", "index.html"), ("Svetlo", "ruby.html"), (it["name"], it["slug"])])]}, ensure_ascii=False) + '</script>\n'
     plain = ("ruby. " + it["name"]) if it["kind"] == "panel" else it["name"]
-    title = f'{plain} · {it["size"]} | OFF. Lab'
+    title = (f'Red light panel {plain} · {it["size"]} | OFF. Lab' if it["kind"] == "panel" else f'{it["name"]} na red light panel ruby. | OFF. Lab')
     if it["kind"] == "panel":
         desc = f'{tag} ruby. {it["name"]}, {it["size"]}, {RUBY_SPECS[sku]["leds"]} LED, 8 vlnových dĺžok. {it["use"]} Cena {it["price"]} s DPH.'
     else:
@@ -1277,9 +1286,9 @@ def compare():
 {cta_band()}
 '''
     adv_data = [
-        ("frostbox.html?model=frostbox", "frostbox", "frostbox.", 4290, ["trening", "rano"], ["dom", "firma"], "Ľadová voda 3 °C kedykoľvek, chladič Chiller Ultra stojí vedľa vane."),
-        ("frostbox.html?model=frostbox-steel-pro", "frostbox-steel-pro", "frostbox. steel pro", 6090, ["trening", "firma"], ["dom", "firma"], "Nerez a integrovaný chladič, najmenší pôdorys z pevných vaní."),
-        ("frostbox.html?model=frostbox-pro", "frostbox-pro", "frostbox. pro", 7390, ["trening", "rano", "firma"], ["dom", "firma"], "Chladič zabudovaný vo vani, stačí zásuvka. Používa ju futbalová reprezentácia."),
+        ("frostbox.html", "frostbox", "frostbox.", 4290, ["trening", "rano"], ["dom", "firma"], "Ľadová voda 3 °C kedykoľvek, chladič Chiller Ultra stojí vedľa vane."),
+        ("frostbox-steel-pro.html", "frostbox-steel-pro", "frostbox. steel pro", 6090, ["trening", "firma"], ["dom", "firma"], "Nerez a integrovaný chladič, najmenší pôdorys z pevných vaní."),
+        ("frostbox-pro.html", "frostbox-pro", "frostbox. pro", 7390, ["trening", "rano", "firma"], ["dom", "firma"], "Chladič zabudovaný vo vani, stačí zásuvka. Používa ju futbalová reprezentácia."),
         ("frostbox-air.html", "frostbox-air", "frostbox. air", 699, ["trening", "rano", "cesty"], ["byt", "dom", "firma"], "Nafukovacia, po použití ju zbalíš do tašky. S chladičom v sete za 2 990 €."),
         ("ruby-rl-pro-300.html", "ruby-rl-pro-300", "ruby. RL PRO 300", 959, ["rano", "vecer"], ["byt", "dom"], "Úzky panel na stenu, svetlo na trup alebo tvár za 10 minút."),
         ("ruby-rl-pro-1000.html", "ruby-rl-pro-1000", "ruby. RL PRO 1000", 2690, ["rano", "vecer", "trening"], ["dom", "firma"], "Panel na celé telo. So stojanom ho postavíš vedľa postele aj masážneho stola."),
@@ -1337,7 +1346,7 @@ def firm_form(title="Vyžiadať ponuku", lead="Stačí kontakt, mesto a typ prev
 FIRM_SETS = [
     ("Malá regenerácia", "Šatňa klubu alebo fitko", [("2×", "tempo. pro", "tempo-pro.html", 61900), ("2×", "tempo. beat", "tempo-beat.html", 21900)]),
     ("Chlad, svetlo, kompresia", "Fitko alebo menšie štúdio", [("1×", "frostbox. air + Chiller Ultra", "frostbox-air.html", 299000), ("1×", "tempo. pro", "tempo-pro.html", 61900), ("1×", "ruby. RL PRO 600", "ruby-rl-pro-600.html", 159000)]),
-    ("Regeneračná zóna", "Klub, hotel, wellness", [("1×", "frostbox. steel pro", "frostbox.html?model=frostbox-steel-pro", 609000), ("1×", "ruby. RL PRO 1200", "ruby-rl-pro-1200.html", 299000), ("1×", "stojan MS 300 PRO", "ruby-stojan-ms-300-pro.html", 73900), ("2×", "tempo. pro", "tempo-pro.html", 61900)]),
+    ("Regeneračná zóna", "Klub, hotel, wellness", [("1×", "frostbox. steel pro", "frostbox-steel-pro.html", 609000), ("1×", "ruby. RL PRO 1200", "ruby-rl-pro-1200.html", 299000), ("1×", "stojan MS 300 PRO", "ruby-stojan-ms-300-pro.html", 73900), ("2×", "tempo. pro", "tempo-pro.html", 61900)]),
 ]
 
 
@@ -1875,7 +1884,7 @@ def feeds():
 
 
 def extras():
-    urls = ["", "produkty.html", "frostbox.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "ruby-bed.html", "chiller-ultra.html", "frostbox-air.html", "tempo.html", "co-je-pre-mna.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
+    urls = ["", "produkty.html", "frostbox.html", "frostbox-pro.html", "frostbox-steel.html", "frostbox-steel-pro.html", "ruby.html", *[it["slug"] for it in RUBY_ITEMS], "ruby-glow.html", "ruby-bed.html", "chiller-ultra.html", "frostbox-air.html", "tempo.html", "tempo-pro.html", "tempo-air.html", "tempo-beat.html", "tempo-beat-mini.html", "co-je-pre-mna.html", "pre-firmy.html", "realizacie.html", "o-nas.html", "blog.html", *[p["file"] for p in POSTS], "poukazy.html", "objednavka.html", "ochrana-sukromia.html", "obchodne-podmienky.html", "reklamacny-poriadok.html", "odstupenie-od-zmluvy.html"]
     base = SITE["url"].rstrip("/")
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     today = __import__("datetime").date.today().isoformat()
@@ -1898,6 +1907,8 @@ if __name__ == "__main__":
     write("index.html", home())
     write("produkty.html", catalog())
     write("frostbox.html", frostbox())
+    for _m in ("frostbox-pro", "frostbox-steel", "frostbox-steel-pro"):
+        write(f"{_m}.html", frostbox(_m))
     write("ruby.html", ruby())
     for it in RUBY_ITEMS:
         write(it["slug"], ruby_item(it))

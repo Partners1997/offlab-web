@@ -184,7 +184,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
       var gal = document.querySelector('[data-m-gallery]');
       if (gal && m.galleryHtml != null) gal.innerHTML = m.galleryHtml;
       if (orderLink) orderLink.href = 'objednavka.html?produkt=frostbox&model=' + encodeURIComponent(m.name) + (m.colors ? '&farba=' + color : '');
-      if (history.replaceState) history.replaceState(null, '', m.id === 'frostbox' ? location.pathname : '?model=' + m.id);
+      if (history.replaceState) history.replaceState(null, '', m.id);
     }
     modelBtns.forEach(function (b) {
       b.addEventListener('click', function () { show(b.getAttribute('data-model')); });
@@ -198,7 +198,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
       });
     });
     var start = new URLSearchParams(location.search).get('model');
-    show(start || 'frostbox');
+    show(start || window.OFFLAB_MODEL_DEFAULT || 'frostbox');
   }
 
   /* zväčšenie fotky z galérie */
