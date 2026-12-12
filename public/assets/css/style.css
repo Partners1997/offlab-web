@@ -1124,3 +1124,5 @@ a.fb-row:hover{background:rgba(255,255,255,.03)}
 .post-table th,.post-table td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
 .post-table th{color:#8A8A8A;font-weight:500}
 @media (max-width:560px){.signup{padding:28px 20px;gap:24px;grid-template-columns:minmax(0,1fr)}.signup-txt,.signup-form{min-width:0}}
+.ref-extra{display:block;width:120px;border-radius:10px;overflow:hidden;cursor:zoom-in}
+.ref-extra img{display:block;width:100%;height:auto}

@@ -176,7 +176,7 @@ REALIZACIE = [
      "co": "Recovery Room by OFF.: vaňa, sauna, tempo. nohavice a tempo. beat", "href": "tempo.html", "photo": "realizacia-szlh-u17", "portrait": True,
      "text": "Mobilná regeneračná zóna priamo pri tíme. Chlad, teplo, kompresia a masáž na jednom mieste medzi tréningami a zápasmi."},
     {"id": "szlh-u20", "mono": "SZĽH", "kat": "sport", "pre": "Slovenská hokejová reprezentácia do 20 rokov", "kde": "Majstrovstvá sveta v Kanade",
-     "co": "5 párov tempo. air", "href": "tempo-air.html", "photo": "realizacia-szlh-u20", "portrait": True,
+     "co": "5 párov tempo. air", "href": "tempo-air.html", "photo": "realizacia-szlh-u20", "portrait": True, "extra": ("realizacia-szlh-u20-2", "Balenie nohavíc tempo. air do kufrov reprezentácie do 20 rokov"),
      "text": "Pred odletom na majstrovstvá sveta do Kanady si dvadsiatka pribalila 5 párov bezdrôtových nohavíc tempo. air. Regenerácia nôh po zápasoch aj počas presunov, bez káblov a hadíc."},
     {"id": "hkm-zvolen", "mono": "HKM", "kat": "sport", "pre": "HKM Zvolen", "kde": "Zvolen",
      "co": "ruby. red light panel na stojane", "href": "ruby.html", "photo": "realizacia-hkm-zvolen", "portrait": True,

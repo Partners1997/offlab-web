@@ -392,6 +392,7 @@ def realizacie():
     <p>{bdot(r["text"])}</p>
     <dl class="ref-meta"><div><dt>Čo</dt><dd>{bdot(r["co"])}</dd></div></dl>
     {f'<a class="ig-link" href="{r["ig"]}" target="_blank" rel="noopener">Pozrieť príspevok na Instagrame ↗</a>' if r.get("ig") else ""}
+    {f'<a class="ref-extra" href="assets/img/{r["extra"][0]}-1600.jpg" data-lightbox aria-label="Zväčšiť: {esc(r["extra"][1])}"><picture><source type="image/webp" srcset="assets/img/{r["extra"][0]}-900.webp"><img src="assets/img/{r["extra"][0]}-900.jpg" alt="{esc(r["extra"][1])}" width="768" height="1024" loading="lazy" decoding="async"></picture></a>' if r.get("extra") else ""}
   </div>
 </article>
 '''
