@@ -1126,3 +1126,5 @@ a.fb-row:hover{background:rgba(255,255,255,.03)}
 @media (max-width:560px){.signup{padding:28px 20px;gap:24px;grid-template-columns:minmax(0,1fr)}.signup-txt,.signup-form{min-width:0}}
 .ref-extra{display:block;width:120px;border-radius:10px;overflow:hidden;cursor:zoom-in}
 .ref-extra img{display:block;width:100%;height:auto}
+.mobile-body .lines .label{text-align:right;flex:0 1 auto;min-width:0}
+.mobile-body .lines .n{flex:none}

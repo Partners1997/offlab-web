@@ -146,17 +146,15 @@ def header(active=""):
     <nav class="lines" aria-label="Produktové rady">
       <a href="index.html"><span class="n">Domov</span></a>
       <a href="frostbox.html"><span class="n">frostbox<span class="dot">.</span></span><span class="label muted">Ľadové vane</span></a>
-      <a href="ruby.html"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Red light panely a maska</span></a>
-      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Kompresné nohavice a pištole</span></a>
+      <a href="ruby.html"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Red light</span></a>
+      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Kompresia a masáž</span></a>
       <a href="realizacie.html"><span class="n">Realizácie</span><span class="label muted">Kde nás nájdeš</span></a>
-      <a href="pre-firmy.html"><span class="n">Pre firmy</span><span class="label muted">Kluby, fitká, hotely</span></a>
+      <a href="pre-firmy.html"><span class="n">Pre firmy</span><span class="label muted">Kluby a fitká</span></a>
       <a href="poukazy.html"><span class="n">Poukazy</span><span class="label muted">Darček</span></a>
     </nav>
     <div class="small-links">
       <a href="produkty.html">Všetky produkty</a>
       <a href="co-je-pre-mna.html">Čo je pre mňa?</a>
-      <a href="poukazy.html">Darčekové poukazy</a>
-      <a href="pre-firmy.html">Pre firmy</a>
       <a href="ucet.html">Môj účet</a>
       <a href="objednavka.html#kontakt">Kontakt</a>
     </div>
