@@ -43,6 +43,18 @@ def md_to_html(md):
         s = line.strip()
         if not s:
             flush(); continue
+        if s.startswith("|") and s.endswith("|"):
+            flush()
+            cells = [c.strip() for c in s.strip("|").split("|")]
+            if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+                continue
+            if out and out[-1].startswith("<table") and not out[-1].endswith("</table>"):
+                out[-1] += "<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in cells) + "</tr>"
+            else:
+                out.append('<table class="post-table"><tr>' + "".join(f"<th>{_inline(c)}</th>" for c in cells) + "</tr>")
+            continue
+        if out and out[-1].startswith("<table") and not out[-1].endswith("</table>"):
+            out[-1] += "</table>"
         if s == "{{vlnove-dlzky}}":
             flush(); out.append(wavelength_chart(title=False)); continue
         m = re.match(r"^(#{2,3})\s+(.*)", s)
@@ -61,6 +73,7 @@ def md_to_html(md):
         if lst: flush()
         para.append(s)
     flush()
+    out = [o + "</table>" if o.startswith("<table") and not o.endswith("</table>") else o for o in out]
     return "\n".join(out), toc
 
 

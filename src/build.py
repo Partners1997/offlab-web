@@ -1205,7 +1205,7 @@ def tempo():
   <div class="l"><p class="statement">Ťažké nohy po zápase<span class="dot">?</span> <span class="grey">Pol hodina v nohaviciach a na druhý deň sa budeš cítiť ako nový.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
 </section>
-{cta_band()}
+{from_blog("tempo")}{cta_band()}
 '''
     return page("Kompresné nohavice a masážne pištole tempo. | OFF. Lab",
                 "Kompresné nohavice tempo. pro (619 €) a tempo. air (549 €), masážne pištole tempo. beat od 119 €. Porovnanie, veľkosti a regenerácia po tréningu doma.",
@@ -1228,7 +1228,7 @@ def tempo_detail(key):
 {TEMPO_SIZE_GUIDE if kind == "pants" else ""}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie z tempo.</span><div>{others}<a class="chip" href="tempo.html">Porovnať všetky</a></div></div></section>
 {TEMPO_WARN}
-{cta_band()}
+{from_blog("tempo")}{cta_band()}
 '''
     ld_item = [x for x in TEMPO_LD_ITEMS if x["sku"] == "tempo-" + key]
     ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": ld_item + [breadcrumb([("Domov", "index.html"), ("Kompresia", "tempo.html"), (TEMPO_NAMES[key], f"tempo-{key}.html")])]}, ensure_ascii=False) + '</script>\n'
