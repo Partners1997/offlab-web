@@ -138,7 +138,7 @@ export default {
      "L"
     ]
    },
-   "url": "tempo.html#pro"
+   "url": "tempo-pro.html"
   },
   "tempo-air": {
    "name": "tempo. air",
@@ -150,19 +150,19 @@ export default {
      "L"
     ]
    },
-   "url": "tempo.html#air"
+   "url": "tempo-air.html"
   },
   "tempo-beat": {
    "name": "tempo. beat",
    "price": 21900,
    "delivery": "parcel",
-   "url": "tempo.html#beat"
+   "url": "tempo-beat.html"
   },
   "tempo-beat-mini": {
    "name": "tempo. beat mini",
    "price": 11900,
    "delivery": "parcel",
-   "url": "tempo.html#beat-mini"
+   "url": "tempo-beat-mini.html"
   }
  },
  "shipping": {

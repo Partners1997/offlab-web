@@ -872,7 +872,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
   function name(b){
     var src = b.getAttribute('data-sticky-name-from'), n = src ? (document.querySelector(src) || {}).textContent : b.getAttribute('data-sticky');
     var extra = [];
-    b.querySelectorAll('[data-buy] select').forEach(function(s){ var o = s.options[s.selectedIndex]; if(o) extra.push(o.textContent.split(' · ')[0]); });
+    b.querySelectorAll('[data-buy] select').forEach(function(s){ var o = s.options[s.selectedIndex]; if(!o) return; var t = o.textContent.split(' · ')[0]; if(s.hasAttribute('data-sku') && n && t.indexOf(n.trim()) === 0){ n = t; } else extra.push(t); });
     var col = b.querySelector('[data-color][aria-pressed="true"]'); var cf = b.querySelector('[data-color-field]');
     if(col && !(cf && cf.hidden)) extra.push(col.textContent.trim());
     return (n || '').trim() + (extra.length ? ' · ' + extra.join(' · ') : '');
@@ -914,4 +914,44 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
   window.addEventListener('resize', update);
   document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-model],[data-color]')) setTimeout(function(){ cur = null; update(); }, 50); });
   update();
+})();
+
+/* staré odkazy /tempo#air a pod. vedú na detail produktu */
+(function(){
+  if(!/\/tempo(\.html)?$/.test(location.pathname)) return;
+  var map = {'#pro': 'tempo-pro', '#air': 'tempo-air', '#beat': 'tempo-beat', '#beat-mini': 'tempo-beat-mini'};
+  var t = map[location.hash]; if(t) location.replace(t + location.search);
+})();
+
+/* krátky poradca na /co-je-pre-mna */
+(function(){
+  var box = document.querySelector('[data-adv]'), data = window.OFFLAB_ADV; if(!box || !data) return;
+  var st = {}; box.querySelectorAll('[data-q]').forEach(function(q){ var on = q.querySelector('[aria-pressed="true"]'); st[q.getAttribute('data-q')] = on ? on.getAttribute('data-v') : null; });
+  function eur(v){ return v.toLocaleString('sk-SK').replace(/\s/g, ' ') + ' €'; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function render(){
+    var b = +st.budget || 99999;
+    var list = data.filter(function(p){ return p.sit.indexOf(st.sit) > -1 && p.space.indexOf(st.space) > -1 && p.price <= b; });
+    list.sort(function(a, c){ return a.sit.indexOf(st.sit) - c.sit.indexOf(st.sit) || c.price - a.price; });
+    /* rôzne rady, nech nie sú tri vane */
+    var out = [], seen = {};
+    list.forEach(function(p){ var line = p.name.split('.')[0]; if(out.length < 3 && !seen[line]){ seen[line] = 1; out.push(p); } });
+    list.forEach(function(p){ if(out.length < 3 && out.indexOf(p) < 0) out.push(p); });
+    var res = box.querySelector('[data-adv-res]');
+    if(!out.length){
+      res.innerHTML = '<div class="adv-none"><p>Na túto kombináciu nemáme jasný tip. Napíš nám, čo potrebuješ, a poradíme ti.</p><a class="btn btn-white" href="objednavka.html#dopyt">Chcem poradiť</a></div>';
+      return;
+    }
+    res.innerHTML = out.map(function(p){
+      return '<a class="adv-card" href="' + esc(p.href) + '"><img src="' + esc(p.img) + '" alt="" width="160" height="160" loading="lazy"><span class="adv-t"><b>' + esc(p.name) + '</b><span class="adv-p">' + eur(p.price) + ' s DPH</span><span class="adv-w">' + esc(p.why) + '</span></span></a>';
+    }).join('') + (st.sit === 'firma' || st.space === 'firma' ? '<a class="adv-firm" href="pre-firmy.html">Celá zóna pre firmu na kľúč →</a>' : '');
+  }
+  box.addEventListener('click', function(e){
+    var c = e.target.closest('[data-q] [data-v]'); if(!c) return;
+    var q = c.closest('[data-q]');
+    q.querySelectorAll('[data-v]').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    st[q.getAttribute('data-q')] = c.getAttribute('data-v');
+    render();
+  });
+  render();
 })();

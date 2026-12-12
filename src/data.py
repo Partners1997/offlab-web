@@ -104,10 +104,10 @@ PRODUCTS = [
     {"line": "ruby", "name": "Stojan MS 300 PRO", "desc": "Stojan na panel · pre RL PRO 1000 až 2000", "price": "739 € s DPH", "art": "stand", "photo": "ruby-ms-300-pro", "href": "ruby-stojan-ms-300-pro.html"},
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> bed", "desc": "Posteľ s horným panelom · 9 vlnových dĺžok · pre štúdiá", "price": "14 990 € s DPH", "art": "panel", "photo": "ruby-bed", "href": "ruby-bed.html"},
     {"line": "ruby", "name": "ruby<span class=\"dot\">.</span> glow", "desc": "Red light maska · 4 vlnové dĺžky", "price": "299 € s DPH", "art": "mask", "photo": "ruby-glow", "href": "ruby-glow.html"},
-    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> pro", "desc": "Kompresné nohavice · 8 komôr, jedna jednotka", "price": "619 € s DPH", "art": "pants", "photo": "tempo-pro", "href": "tempo.html#pro"},
-    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> air", "desc": "Kompresné nohavice · bezdrôtové", "price": "549 € s DPH", "art": "pants_air", "photo": "tempo-air", "href": "tempo.html#air"},
-    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat", "desc": "Masážna pištoľ · hot & cold", "price": "219 € s DPH", "art": "gun", "photo": "tempo-beat", "href": "tempo.html#beat"},
-    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat mini", "desc": "Masážna pištoľ · menšia", "price": "119 € s DPH", "art": "gun_mini", "photo": "tempo-beat-mini", "href": "tempo.html#beat-mini"},
+    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> pro", "desc": "Kompresné nohavice · 8 komôr, jedna jednotka", "price": "619 € s DPH", "art": "pants", "photo": "tempo-pro", "href": "tempo-pro.html"},
+    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> air", "desc": "Kompresné nohavice · bezdrôtové", "price": "549 € s DPH", "art": "pants_air", "photo": "tempo-air", "href": "tempo-air.html"},
+    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat", "desc": "Masážna pištoľ · hot & cold", "price": "219 € s DPH", "art": "gun", "photo": "tempo-beat", "href": "tempo-beat.html"},
+    {"line": "tempo", "name": "tempo<span class=\"dot\">.</span> beat mini", "desc": "Masážna pištoľ · na cesty", "price": "119 € s DPH", "art": "gun_mini", "photo": "tempo-beat-mini", "href": "tempo-beat-mini.html"},
 ]
 
 ORDER_OPTIONS = [
@@ -146,10 +146,10 @@ SHOP = {
         "ms-300-pro":         {"name": "Stojan MS 300 PRO",    "price": 73900,  "delivery": "install", "url": "ruby-stojan-ms-300-pro.html"},
         "ruby-glow":          {"name": "ruby. glow",           "price": 29900,  "delivery": "parcel",  "url": "ruby-glow.html"},
         "ruby-bed":           {"name": "ruby. bed",            "price": 1499000, "delivery": "install", "options": {"farba": ["čierna", "biela"]}, "url": "ruby-bed.html"},
-        "tempo-pro":          {"name": "tempo. pro",           "price": 61900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo.html#pro"},
-        "tempo-air":          {"name": "tempo. air",           "price": 54900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo.html#air"},
-        "tempo-beat":         {"name": "tempo. beat",          "price": 21900,  "delivery": "parcel",  "url": "tempo.html#beat"},
-        "tempo-beat-mini":    {"name": "tempo. beat mini",     "price": 11900,  "delivery": "parcel",  "url": "tempo.html#beat-mini"},
+        "tempo-pro":          {"name": "tempo. pro",           "price": 61900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo-pro.html"},
+        "tempo-air":          {"name": "tempo. air",           "price": 54900,  "delivery": "parcel",  "options": {"veľkosť": ["M", "L"]}, "url": "tempo-air.html"},
+        "tempo-beat":         {"name": "tempo. beat",          "price": 21900,  "delivery": "parcel",  "url": "tempo-beat.html"},
+        "tempo-beat-mini":    {"name": "tempo. beat mini",     "price": 11900,  "delivery": "parcel",  "url": "tempo-beat-mini.html"},
     },
     "shipping": {
         "install":       {"name": "Dovoz a inštalácia", "price": 0,   "note": "V cene. Termín dohodneme telefonicky."},
@@ -176,7 +176,7 @@ REALIZACIE = [
      "co": "Recovery Room by OFF.: vaňa, sauna, tempo. nohavice a tempo. beat", "href": "tempo.html", "photo": "realizacia-szlh-u17", "portrait": True,
      "text": "Mobilná regeneračná zóna priamo pri tíme. Chlad, teplo, kompresia a masáž na jednom mieste medzi tréningami a zápasmi."},
     {"id": "szlh-u20", "mono": "SZĽH", "kat": "sport", "pre": "Slovenská hokejová reprezentácia do 20 rokov", "kde": "Majstrovstvá sveta v Kanade",
-     "co": "5 párov tempo. air", "href": "tempo.html#air", "photo": "realizacia-szlh-u20", "portrait": True,
+     "co": "5 párov tempo. air", "href": "tempo-air.html", "photo": "realizacia-szlh-u20", "portrait": True,
      "text": "Pred odletom na majstrovstvá sveta do Kanady si dvadsiatka pribalila 5 párov bezdrôtových nohavíc tempo. air. Regenerácia nôh po zápasoch aj počas presunov, bez káblov a hadíc."},
     {"id": "hkm-zvolen", "mono": "HKM", "kat": "sport", "pre": "HKM Zvolen", "kde": "Zvolen",
      "co": "ruby. red light panel na stojane", "href": "ruby.html", "photo": "realizacia-hkm-zvolen", "portrait": True,

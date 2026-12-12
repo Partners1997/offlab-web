@@ -254,7 +254,7 @@ def home():
       <div class="temp"><b>3&nbsp;°C</b><span>aj v lete</span></div>
       <div class="cap"><b>frostbox<span class="dot">.</span> pro</b><span>Ochladzovacia vaňa s integrovaným chladičom</span></div>
     </a>
-    <a class="hero-slide has-photo hero-fit" href="tempo.html#air" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true">
+    <a class="hero-slide has-photo hero-fit" href="tempo-air.html" aria-label="tempo. air kompresné nohavice" tabindex="-1" aria-hidden="true">
       {photo("tempo-air", "tempo. air, bezdrôtové kompresné nohavice s ovládačom", sizes="(max-width: 900px) 100vw, 55vw")}
       <div class="temp"><b>Bez</b><span>káblov</span></div>
       <div class="cap"><b>tempo<span class="dot">.</span> air</b><span>Bezdrôtové kompresné nohavice</span></div>
@@ -485,12 +485,13 @@ def breadcrumb(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": _abs(u)} for i, (n, u) in enumerate(items)]}
 
 
-TEMPO_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
-    _product("tempo. pro", "Kompresné nohavice s jednou riadiacou jednotkou a 8 komorami, tlak 30 až 260 mmHg, 6 programov, ovládanie cez displej a appku", "619.00", "tempo.html#pro", photo="tempo-pro", sku="tempo-pro"),
-    _product("tempo. air", "Bezdrôtové kompresné nohavice s dvoma samostatnými jednotkami, 4 komory na každej nohe, tlak 30 až 240 mmHg, 5 programov", "549.00", "tempo.html#air", photo="tempo-air", sku="tempo-air"),
-    _product("tempo. beat", "Masážna pištoľ s hot & cold hlavicou: chlad 10 až 20 °C, teplo 42 až 50 °C, 5 rýchlostí, 5 nadstavcov, nabíjanie USB-C", "219.00", "tempo.html#beat", photo="tempo-beat", sku="tempo-beat"),
-    _product("tempo. beat mini", "Kompaktná masážna pištoľ s bezuhlíkovým motorom, 4 rýchlosťami a 4 nadstavcami, amplitúda 6 mm, batéria až na 8 hodín, nabíjanie cez USB-C, 840 g", "119.00", "tempo.html#beat-mini", photo="tempo-beat-mini", sku="tempo-beat-mini"),
-]}, ensure_ascii=False) + '</script>\n'
+TEMPO_LD_ITEMS = [
+    _product("tempo. pro", "Kompresné nohavice s jednou riadiacou jednotkou a 8 komorami, tlak 30 až 260 mmHg, 6 programov, ovládanie cez displej a appku", "619.00", "tempo-pro.html", photo="tempo-pro", sku="tempo-pro"),
+    _product("tempo. air", "Bezdrôtové kompresné nohavice s dvoma samostatnými jednotkami, 4 komory na každej nohe, tlak 30 až 240 mmHg, 5 programov", "549.00", "tempo-air.html", photo="tempo-air", sku="tempo-air"),
+    _product("tempo. beat", "Masážna pištoľ s hot & cold hlavicou: chlad 10 až 20 °C, teplo 42 až 50 °C, 5 rýchlostí, 5 nadstavcov, nabíjanie USB-C", "219.00", "tempo-beat.html", photo="tempo-beat", sku="tempo-beat"),
+    _product("tempo. beat mini", "Kompaktná masážna pištoľ s bezuhlíkovým motorom, 4 rýchlosťami a 4 nadstavcami, amplitúda 6 mm, batéria až na 8 hodín, nabíjanie cez USB-C, 840 g", "119.00", "tempo-beat-mini.html", photo="tempo-beat-mini", sku="tempo-beat-mini"),
+]
+TEMPO_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": TEMPO_LD_ITEMS}, ensure_ascii=False) + '</script>\n'
 
 FROSTBOX_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     _product("frostbox.", "Kompozitná ochladzovacia vaňa s chladičom Chiller Ultra", "4290.00", "frostbox.html", photo="frostbox", sku="frostbox"),
@@ -873,7 +874,9 @@ def ruby_item(it):
         sp = RUBY_SPECS[sku]
         rows = [("Rozmer", sp["dims"]), ("Počet LED", f'{sp["leds"]:,}'.replace(",", " ")), ("Intenzita", f'≥ {sp["irr"]} mW/cm² na 15 cm'), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "displej, appka, ovládač"), ("Záruka", "2 roky"), ("Doručenie", delivery)]
         st = next(x for x in RUBY_ITEMS if x["sku"] == it["stand"])
-        extra = f'<p style="margin:0;color:#BDBDBD">Stojan k tomuto panelu: <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]} s DPH)</p>'
+        both = eur(SHOP["products"][sku]["price"] + SHOP["products"][st["sku"]]["price"])
+        extra = f'''<div class="combo"><p style="margin:0;color:#BDBDBD">Panel so stojanom <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]}) spolu <b style="color:#fff">{both} s DPH</b>.</p>
+      <div class="buy buy-card" data-buy data-sku="{st["sku"]}"><button class="btn btn-outline" type="button" data-add>Pridať aj stojan {st["name"]}</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>'''
         tag = "Red light panel"
     else:
         rows = [("Určený", it["size"]), ("Poloha panelu", "zvislo aj vodorovne, otáčanie o 360°"), ("Výška", "elektricky, ovládačom" if sku == "ms-300-pro" else "nastaviteľná ručne"), ("Doručenie", delivery)]
@@ -1117,8 +1120,61 @@ def glow_page():
                 "ruby-glow.html", "ruby", body, ld)
 
 
+TEMPO_SIZES = '<p class="size-note" style="margin:0">Veľkosti: M do 180 cm · L nad 180 cm. V balení taška na prenášanie. <a href="tempo.html#velkost">Ako vybrať veľkosť</a></p>'
+TEMPO_NAMES = {"pro": "tempo. pro", "air": "tempo. air", "beat": "tempo. beat", "beat-mini": "tempo. beat mini"}
+
+
+def tempo_variant(key, detail=False):
+    sizes = TEMPO_SIZES
+    kw = dict(h="h1", crumbs=f'<a href="produkty.html">Produkty</a> / <a href="tempo.html">Kompresia</a> / {TEMPO_NAMES[key]}') if detail else {}
+    if key == "pro":
+        return variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", ["**8 komôr**, ktoré sa postupne stláčajú od chodidla nahor", "**Jedna riadiaca jednotka** pre obe nohy, ľahneš si a zapneš program", "**Tlak 30 až 260 mmHg**, jednotlivé komory vypneš alebo zosilníš", "**6 programov** a čas od 10 do 90 minút", "**Dotykový displej aj appka** na ovládanie"], [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro", **kw)
+    if key == "air":
+        return variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "**Farebný displej aj appka** na ovládanie"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air", refs=refs_for("tempo-air.html"), **kw)
+    if key == "beat":
+        return variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · hot &amp; cold", ["**Hot &amp; cold hlavica**: teplo pred tréningom na rozohriatie, chlad po ňom na upokojenie svalu", "**Chlad 20, 15 alebo 10 °C**, modré svetlo na hlavici", "**Teplo 42, 46 alebo 50 °C**, červené svetlo na hlavici", "**Teplo, chlad aj vibrácie zapneš zvlášť** alebo spolu, každé sa po 15 minútach samo vypne", "**5 rýchlostí a 5 nadstavcov** na lýtka, stehná, chrbát aj chodidlá"], [("Chlad", "20 / 15 / 10 °C"), ("Teplo", "42 / 46 / 50 °C"), ("Rýchlosti", "5, 1 800 až 3 000 ot./min"), ("Nadstavce", "5 vrátane hot &amp; cold hlavice"), ("Výkon", "35 W, bezuhlíkový motor"), ("Batéria", "2 400 mAh: masáž 3 až 4 h, chlad 3 až 4 h, teplo 8 až 9 h"), ("Nabíjanie", "USB-C, 4 až 6 h"), ("Hmotnosť", "776 g"), ("Rozmery", "202 × 169 × 52 mm")], "219 € s DPH", "tempo-beat", dark_img=True, img_photo="tempo-beat", **kw)
+    if key == "beat-mini":
+        return variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · na cesty", ["**Kompaktná a bez kábla**, zmestí sa do tašky na tréning aj do kufra", "**Batéria až na 8 hodín** masáže, dva články po 2&nbsp;000&nbsp;mAh", "**Nabíjaš ju cez USB-C** ako telefón, netreba vlastnú nabíjačku", "**4 rýchlosti a 4 nadstavce** na lýtka, stehná, chrbát aj plecia", "**Bezuhlíkový motor** s amplitúdou 6&nbsp;mm"], [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Motor", "bezuhlíkový"), ("Batéria", "2 × 2 000 mAh, 7,4 V, až 8 h"), ("Nabíjanie", "USB-C"), ("Hmotnosť", "840 g"), ("Farba", "čierna")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini", **kw)
+
+
+TEMPO_CMP = {
+    "pants": ("tempo. pro alebo tempo. air", "Rozdiel 70 €. pro má jednu riadiacu jednotku s hadicami a 8 komôr, air má na každej nohe vlastnú bezdrôtovú jednotku. Doma na gauči stačia obe, pro dáva viac tlaku a dlhšiu výdrž, air ťa nedrží pri jednotke.",
+              ["tempo-pro.html", "tempo-air.html"], ["tempo. pro", "tempo. air"],
+              [("Cena s DPH", "619 €", "549 €"), ("Riadenie", "jedna jednotka pre obe nohy, hadice", "vlastná jednotka na každej nohe, bez hadíc"),
+               ("Komory", "8 na nohu", "4 na nohu"), ("Tlak", "30 až 260 mmHg", "30 až 240 mmHg"), ("Programy", "6, čas 10 až 90 min", "5"),
+               ("Batéria", "8 a viac sedení po 15 min", "4 a viac sedení po 15 min"), ("Prenosnosť", "na doma a do šatne", "aj na cesty, voľne sa hýbeš"),
+               ("V balení", "nohavice, jednotka, taška", "nohavice, 2 jednotky, taška"), ("Veľkosti", "M · L", "M · L")]),
+    "guns": ("tempo. beat alebo tempo. beat mini", "beat má hot &amp; cold hlavicu, ktorá hreje aj chladí. beat mini je čistá masážna pištoľ na cesty s dlhšou výdržou.",
+             ["tempo-beat.html", "tempo-beat-mini.html"], ["tempo. beat", "tempo. beat mini"],
+             [("Cena s DPH", "219 €", "119 €"), ("Funkcie", "masáž, chlad 10 až 20 °C, teplo 42 až 50 °C", "masáž"),
+              ("Rýchlosti", "5", "4"), ("Nadstavce", "5 vrátane hot &amp; cold hlavice", "4"),
+              ("Výdrž", "masáž 3 až 4 h", "až 8 h"), ("Nabíjanie", "USB-C, 4 až 6 h", "USB-C"), ("Hmotnosť", "776 g", "840 g")]),
+}
+
+
+def tempo_cmp(kind, current=None):
+    title, lead, hrefs, names, rows = TEMPO_CMP[kind]
+    head = "".join(f'<th scope="col"><a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{n}</a></th>' for h, n in zip(hrefs, names))
+    trs = "".join(f'<tr><th scope="row">{k}</th><td>{a}</td><td>{b}</td></tr>' for k, a, b in rows)
+    return f'''<section class="t-cmp" id="porovnanie-{kind}">
+  <div class="prep-top"><span class="label muted">Porovnanie</span><h2 class="h2">{title}<span class="dot">?</span></h2><p>{lead}</p></div>
+  <table class="spec-table t-cmp-table"><thead><tr><th scope="col"><span class="sr">Parameter</span></th>{head}</tr></thead><tbody>{trs}</tbody></table>
+</section>'''
+
+
+TEMPO_SIZE_GUIDE = '''<section class="t-size" id="velkost">
+  <div class="prep-top"><span class="label muted">Veľkosť nohavíc</span><h2 class="h2">M alebo L<span class="dot">?</span></h2>
+  <p>Pri tempo. pro aj tempo. air rozhoduje výška. <b>M</b> je do 180&nbsp;cm, <b>L</b> nad 180&nbsp;cm. Nohavicu si natiahni až po slabiny, komory majú sedieť od chodidla po stehno.</p>
+  <p>Si na hranici 180&nbsp;cm, máš dlhšie nohy než trup alebo silné stehná? Napíš nám výšku a&nbsp;obvod stehna, poradíme. Alebo si obe veľkosti vyskúšaj v&nbsp;OFF. Studio.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-outline" href="objednavka.html?produkt=tempo-air#dopyt">Poradiť s veľkosťou</a></div></div>
+</section>'''
+
+TEMPO_WARN = '''<section class="detail-band" style="padding-bottom:0">
+  <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
+</section>'''
+
+
 def tempo():
-    sizes = '<p class="size-note" style="margin:0">Veľkosti: M do 180 cm · L nad 180 cm. V balení taška na prenášanie.</p>'
     body = f'''<section class="line-hero">
   <div style="display:flex;flex-direction:column;gap:16px">
     <div class="label crumbs"><a href="produkty.html">Produkty</a> / Kompresia</div>
@@ -1126,10 +1182,16 @@ def tempo():
   </div>
   <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
 </section>
-{variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", ["**8 komôr**, ktoré sa postupne stláčajú od chodidla nahor", "**Jedna riadiaca jednotka** pre obe nohy, ľahneš si a zapneš program", "**Tlak 30 až 260 mmHg**, jednotlivé komory vypneš alebo zosilníš", "**6 programov** a čas od 10 do 90 minút", "**Dotykový displej aj appka** na ovládanie"], [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
-{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "**Farebný displej aj appka** na ovládanie"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air", refs=refs_for("tempo.html#air"))}
-{variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · hot &amp; cold", ["**Hot &amp; cold hlavica**: teplo pred tréningom na rozohriatie, chlad po ňom na upokojenie svalu", "**Chlad 20, 15 alebo 10 °C**, modré svetlo na hlavici", "**Teplo 42, 46 alebo 50 °C**, červené svetlo na hlavici", "**Teplo, chlad aj vibrácie zapneš zvlášť** alebo spolu, každé sa po 15 minútach samo vypne", "**5 rýchlostí a 5 nadstavcov** na lýtka, stehná, chrbát aj chodidlá"], [("Chlad", "20 / 15 / 10 °C"), ("Teplo", "42 / 46 / 50 °C"), ("Rýchlosti", "5, 1 800 až 3 000 ot./min"), ("Nadstavce", "5 vrátane hot &amp; cold hlavice"), ("Výkon", "35 W, bezuhlíkový motor"), ("Batéria", "2 400 mAh: masáž 3 až 4 h, chlad 3 až 4 h, teplo 8 až 9 h"), ("Nabíjanie", "USB-C, 4 až 6 h"), ("Hmotnosť", "776 g"), ("Rozmery", "202 × 169 × 52 mm")], "219 € s DPH", "tempo-beat", dark_img=True, img_photo="tempo-beat")}
-{variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · na cesty", ["**Kompaktná a bez kábla**, zmestí sa do tašky na tréning aj do kufra", "**Batéria až na 8 hodín** masáže, dva články po 2&nbsp;000&nbsp;mAh", "**Nabíjaš ju cez USB-C** ako telefón, netreba vlastnú nabíjačku", "**4 rýchlosti a 4 nadstavce** na lýtka, stehná, chrbát aj plecia", "**Bezuhlíkový motor** s amplitúdou 6&nbsp;mm"], [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Motor", "bezuhlíkový"), ("Batéria", "2 × 2 000 mAh, 7,4 V, až 8 h"), ("Nabíjanie", "USB-C"), ("Hmotnosť", "840 g"), ("Farba", "čierna")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
+<section class="variant" style="padding-bottom:0"><div class="grid-products" style="padding:0">
+  {"".join(f'<a class="p-card" href="tempo-{k}.html"><div class="img has-photo">{photo("tempo-" + k, TEMPO_NAMES[k], sizes="(max-width: 760px) 50vw, 25vw")}</div><div style="display:flex;flex-direction:column;gap:2px"><span class="n">{bdot(TEMPO_NAMES[k])}</span><span class="d">{d}</span><span class="pr">{pr} s DPH</span></div></a>' for k, d, pr in [("pro", "Kompresné nohavice · 8 komôr", "619 €"), ("air", "Kompresné nohavice · bezdrôtové", "549 €"), ("beat", "Masážna pištoľ · hot &amp; cold", "219 €"), ("beat-mini", "Masážna pištoľ · na cesty", "119 €")])}
+</div></section>
+{tempo_cmp("pants")}
+{tempo_cmp("guns")}
+{TEMPO_SIZE_GUIDE}
+{tempo_variant("pro")}
+{tempo_variant("air")}
+{tempo_variant("beat")}
+{tempo_variant("beat-mini")}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Ťažké nohy po zápase<span class="dot">?</span> <span class="grey">Pol hodina v nohaviciach a na druhý deň sa budeš cítiť ako nový.</span></p></div>
   <div class="l"><p class="warn">Produkty nie sú zdravotnícke pomôcky. Pri problémoch s cievami, trombóze, zraneniach alebo v tehotenstve sa pred použitím poraď s lekárom.</p></div>
@@ -1137,8 +1199,31 @@ def tempo():
 {cta_band()}
 '''
     return page("Kompresné nohavice a masážne pištole tempo. | OFF. Lab",
-                "Kompresné nohavice tempo. pro (619 €) a tempo. air (549 €), masážne pištole tempo. beat od 119 €. Regenerácia po tréningu doma, vyskúšaj v OFF. Studio.",
+                "Kompresné nohavice tempo. pro (619 €) a tempo. air (549 €), masážne pištole tempo. beat od 119 €. Porovnanie, veľkosti a regenerácia po tréningu doma.",
                 "tempo.html", "tempo", body, TEMPO_LD)
+
+
+TEMPO_PAGES = {
+    "pro": ("Kompresné nohavice tempo. pro · 8 komôr | OFF. Lab", "Kompresné nohavice tempo. pro: 8 komôr, tlak 30 až 260 mmHg, 6 programov, displej aj appka. 619 € s DPH, taška v balení.", "pants"),
+    "air": ("Bezdrôtové kompresné nohavice tempo. air | OFF. Lab", "Bezdrôtové kompresné nohavice tempo. air: vlastná jednotka na každej nohe, 4 komory, tlak 30 až 240 mmHg, 5 programov. 549 € s DPH.", "pants"),
+    "beat": ("Masážna pištoľ tempo. beat · hot &amp; cold | OFF. Lab", "Masážna pištoľ tempo. beat s hlavicou, ktorá chladí na 10 °C a hreje na 50 °C. 5 rýchlostí, 5 nadstavcov, USB-C. 219 € s DPH.", "guns"),
+    "beat-mini": ("Malá masážna pištoľ tempo. beat mini | OFF. Lab", "Kompaktná masážna pištoľ tempo. beat mini: 4 rýchlosti, 4 nadstavce, batéria až 8 hodín, nabíjanie USB-C. 119 € s DPH.", "guns"),
+}
+
+
+def tempo_detail(key):
+    title, desc, kind = TEMPO_PAGES[key]
+    others = "".join(f'<a class="chip" href="tempo-{k}.html"{" aria-current=\"page\"" if k == key else ""}>{n}</a>' for k, n in TEMPO_NAMES.items())
+    body = f'''{tempo_variant(key, detail=True)}
+{tempo_cmp(kind, current=f"tempo-{key}.html")}
+{TEMPO_SIZE_GUIDE if kind == "pants" else ""}
+<section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie z tempo.</span><div>{others}<a class="chip" href="tempo.html">Porovnať všetky</a></div></div></section>
+{TEMPO_WARN}
+{cta_band()}
+'''
+    ld_item = [x for x in TEMPO_LD_ITEMS if x["sku"] == "tempo-" + key]
+    ld = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": ld_item + [breadcrumb([("Domov", "index.html"), ("Kompresia", "tempo.html"), (TEMPO_NAMES[key], f"tempo-{key}.html")])]}, ensure_ascii=False) + '</script>\n'
+    return page(title, desc, f"tempo-{key}.html", "tempo", body, ld)
 
 
 # ---------------------------------------------------------------- čo je pre mňa
@@ -1147,10 +1232,10 @@ def compare():
         return f'<a href="{href}">{t}</a>'
     rows = [
         ("Ráno, naštartovať deň", [a("frostbox.html", "frostbox."), a("ruby.html#panely", "ruby.")], None),
-        ("Po tréningu", [a("frostbox.html", "frostbox."), "–", a("tempo.html#pro", "tempo. pro") + a("tempo.html#beat", "tempo. beat")], None),
-        ("Večer, vypnúť", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo.html#pro", "tempo. pro")], None),
-        ("Na cestách", ["–", a("ruby-glow.html", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat-mini", "tempo. beat mini")], None),
-        ("Málo miesta doma", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo.html#air", "tempo. air") + a("tempo.html#beat", "tempo. beat")], None),
+        ("Po tréningu", [a("frostbox.html", "frostbox."), "–", a("tempo-pro.html", "tempo. pro") + a("tempo-beat.html", "tempo. beat")], None),
+        ("Večer, vypnúť", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo-pro.html", "tempo. pro")], None),
+        ("Na cestách", ["–", a("ruby-glow.html", "ruby. glow"), a("tempo-air.html", "tempo. air") + a("tempo-beat-mini.html", "tempo. beat mini")], None),
+        ("Málo miesta doma", ["–", a("ruby.html#panely", "ruby.") + a("ruby-glow.html", "ruby. glow"), a("tempo-air.html", "tempo. air") + a("tempo-beat.html", "tempo. beat")], None),
     ]
     trs = ""
     for label, cells, _ in rows:
@@ -1162,9 +1247,9 @@ def compare():
     body = f'''<section class="compare">
   <div class="compare-head">
     <h1 class="h2-xl">Čo je pre mňa?</h1>
-    <p>Začni tým, kedy chceš byť OFF. V riadku nájdeš svoj moment. V stĺpci produkt, ktorý k nemu sedí.</p>
+    <p>Vyber si moment, miesto a rozpočet. Ukážeme ti najviac tri veci, ktoré k tomu sedia. Odpoveď môžeš kedykoľvek zmeniť.</p>
   </div>
-  <div class="table-wrap">
+  <div class="table-wrap cmp-desktop">
     <table class="cmp">
       <thead><tr>
         <th scope="col"><span class="label">Kedy</span></th>
@@ -1175,6 +1260,15 @@ def compare():
       <tbody>{trs}</tbody>
     </table>
   </div>
+  <div class="adv" data-adv>
+    <div class="adv-q"><span class="label">1. Kedy chceš byť OFF<span class="dot">?</span></span><div class="adv-c" data-q="sit">
+      <button type="button" class="chip" data-v="trening" aria-pressed="true">Po tréningu</button><button type="button" class="chip" data-v="rano" aria-pressed="false">Ráno</button><button type="button" class="chip" data-v="vecer" aria-pressed="false">Večer, vypnúť</button><button type="button" class="chip" data-v="cesty" aria-pressed="false">Na cestách</button><button type="button" class="chip" data-v="firma" aria-pressed="false">Pre firmu alebo klub</button></div></div>
+    <div class="adv-q"><span class="label">2. Kde to bude<span class="dot">?</span></span><div class="adv-c" data-q="space">
+      <button type="button" class="chip" data-v="byt" aria-pressed="false">Byt, málo miesta</button><button type="button" class="chip" data-v="dom" aria-pressed="true">Dom, terasa, garáž</button><button type="button" class="chip" data-v="firma" aria-pressed="false">Fitko, štúdio, klub</button></div></div>
+    <div class="adv-q"><span class="label">3. Rozpočet<span class="dot">?</span></span><div class="adv-c" data-q="budget">
+      <button type="button" class="chip" data-v="300" aria-pressed="false">do 300 €</button><button type="button" class="chip" data-v="1000" aria-pressed="false">do 1 000 €</button><button type="button" class="chip" data-v="5000" aria-pressed="false">do 5 000 €</button><button type="button" class="chip" data-v="99999" aria-pressed="true">nerozhoduje</button></div></div>
+    <div class="adv-out" aria-live="polite"><span class="label muted" data-adv-title>Hodí sa ti</span><div class="adv-res" data-adv-res></div></div>
+  </div>
   <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
     <p class="muted" style="margin:0;font-size:14px">Nevieš sa rozhodnúť? Vyskúšaj si to v štúdiu.</p>
     <a class="btn btn-beige" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a>
@@ -1182,9 +1276,25 @@ def compare():
 </section>
 {cta_band()}
 '''
+    adv_data = [
+        ("frostbox.html?model=frostbox", "frostbox", "frostbox.", 4290, ["trening", "rano"], ["dom", "firma"], "Ľadová voda 3 °C kedykoľvek, chladič Chiller Ultra stojí vedľa vane."),
+        ("frostbox.html?model=frostbox-steel-pro", "frostbox-steel-pro", "frostbox. steel pro", 6090, ["trening", "firma"], ["dom", "firma"], "Nerez a integrovaný chladič, najmenší pôdorys z pevných vaní."),
+        ("frostbox.html?model=frostbox-pro", "frostbox-pro", "frostbox. pro", 7390, ["trening", "rano", "firma"], ["dom", "firma"], "Chladič zabudovaný vo vani, stačí zásuvka. Používa ju futbalová reprezentácia."),
+        ("frostbox-air.html", "frostbox-air", "frostbox. air", 699, ["trening", "rano", "cesty"], ["byt", "dom", "firma"], "Nafukovacia, po použití ju zbalíš do tašky. S chladičom v sete za 2 990 €."),
+        ("ruby-rl-pro-300.html", "ruby-rl-pro-300", "ruby. RL PRO 300", 959, ["rano", "vecer"], ["byt", "dom"], "Úzky panel na stenu, svetlo na trup alebo tvár za 10 minút."),
+        ("ruby-rl-pro-1000.html", "ruby-rl-pro-1000", "ruby. RL PRO 1000", 2690, ["rano", "vecer", "trening"], ["dom", "firma"], "Panel na celé telo. So stojanom ho postavíš vedľa postele aj masážneho stola."),
+        ("ruby-rl-pro-2000.html", "ruby-rl-pro-2000", "ruby. RL PRO 2000", 3329, ["trening", "firma"], ["dom", "firma"], "Najväčší panel, svetlo na celé telo naraz."),
+        ("ruby-glow.html", "ruby-glow", "ruby. glow", 299, ["vecer", "cesty"], ["byt", "dom"], "Maska na tvár bez kábla, ruky máš voľné."),
+        ("ruby-bed.html", "ruby-bed", "ruby. bed", 14990, ["firma"], ["firma"], "Posteľ so svetlom zospodu aj zhora, služba pre štúdiá a fitká."),
+        ("tempo-pro.html", "tempo-pro", "tempo. pro", 619, ["trening", "vecer", "firma"], ["byt", "dom", "firma"], "8 komôr a najvyšší tlak, ľahneš si po tréningu a zapneš program."),
+        ("tempo-air.html", "tempo-air", "tempo. air", 549, ["trening", "cesty", "vecer"], ["byt", "dom", "firma"], "Bez hadíc a káblov, voľne sa v nich hýbeš aj na cestách."),
+        ("tempo-beat.html", "tempo-beat", "tempo. beat", 219, ["trening", "rano"], ["byt", "dom", "firma"], "Masážna pištoľ, ktorá hreje pred tréningom a chladí po ňom."),
+        ("tempo-beat-mini.html", "tempo-beat-mini", "tempo. beat mini", 119, ["cesty", "trening"], ["byt", "dom", "firma"], "Malá pištoľ do tašky, batéria až na 8 hodín."),
+    ]
+    adv_js = '<script>window.OFFLAB_ADV=' + json.dumps([{"href": h, "img": f"assets/img/{img}-700.webp", "name": n, "price": pr, "sit": si, "space": sp, "why": w} for h, img, n, pr, si, sp, w in adv_data], ensure_ascii=False) + ';</script>\n'
     return page("Čo je pre mňa? Porovnanie produktov | OFF. Lab",
                 "Ľadová vaňa, red light panel alebo kompresné nohavice? Porovnaj produkty OFF. Lab podľa toho, kedy regeneruješ: ráno, po tréningu, večer aj na cestách.",
-                "co-je-pre-mna.html", "", body)
+                "co-je-pre-mna.html", "", body, adv_js)
 
 
 # ---------------------------------------------------------------- objednávka
@@ -1703,6 +1813,8 @@ if __name__ == "__main__":
     write("chiller-ultra.html", chiller_page())
     write("frostbox-air.html", air_page())
     write("tempo.html", tempo())
+    for _k in TEMPO_NAMES:
+        write(f"tempo-{_k}.html", tempo_detail(_k))
     write("co-je-pre-mna.html", compare())
     write("objednavka.html", order())
     write("dakujeme.html", thanks())

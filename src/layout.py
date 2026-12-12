@@ -81,13 +81,16 @@ def announce():
 '''
 
 
-def mega_card(href, name, models, kind, cls=""):
-    items = "".join(f"<span>{m}</span>" for m in models)
-    return f'''<a class="mega-card" href="{href}">
+def mega_card(href, name, groups, kind, acc=None):
+    """groups = [(nadpis, [(text, odkaz), ...]), ...], acc = príslušenstvo v rovnakom tvare ako položky."""
+    g = "".join(f'<span class="mega-grp">{t}</span>' + "".join(f'<a href="{h}">{x}</a>' for x, h in items) for t, items in groups)
+    if acc:
+        g += '<span class="mega-grp mega-acc">Príslušenstvo</span>' + "".join(f'<a class="acc" href="{h}">{x}</a>' for x, h in acc)
+    return f'''<div class="mega-card">
         {art(kind).replace('<svg ', '<svg class="art" ', 1)}
-        <div style="position:relative;display:flex;flex-direction:column;gap:10px"><span class="name">{name}</span><span class="models">{items}</span></div>
-        <span class="round">{ARROW}</span>
-      </a>'''
+        <div style="position:relative;display:flex;flex-direction:column;gap:10px"><a class="name" href="{href}">{name}</a><span class="models">{g}</span></div>
+        <a class="round" href="{href}" aria-label="Všetko z {name.split('<')[0]}">{ARROW}</a>
+      </div>'''
 
 
 def header(active=""):
@@ -97,11 +100,12 @@ def header(active=""):
   <div class="header-in">
     <nav class="nav-main" aria-label="Hlavné menu">
       <a class="nav-home" href="index.html"{cur("home")}>Domov</a>
-      <span class="nav-dd" data-mega-wrap="frostbox"><a href="frostbox.html"{' aria-current="page"' if active=="frostbox" else ""}>Chlad</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Chlad" data-mega="frostbox">{CHEV}</button></span>
-      <span class="nav-dd" data-mega-wrap="ruby"><a href="ruby.html"{' aria-current="page"' if active=="ruby" else ""}>Svetlo</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Svetlo" data-mega="ruby">{CHEV}</button></span>
-      <span class="nav-dd" data-mega-wrap="tempo"><a href="tempo.html"{' aria-current="page"' if active=="tempo" else ""}>Kompresia</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Kompresia" data-mega="tempo">{CHEV}</button></span>
+      <span class="nav-dd" data-mega-wrap="frostbox"><a href="frostbox.html"{' aria-current="page"' if active=="frostbox" else ""}>Ľadové vane</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Ľadové vane" data-mega="frostbox">{CHEV}</button></span>
+      <span class="nav-dd" data-mega-wrap="ruby"><a href="ruby.html"{' aria-current="page"' if active=="ruby" else ""}>Red light</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Red light" data-mega="ruby">{CHEV}</button></span>
+      <span class="nav-dd" data-mega-wrap="tempo"><a href="tempo.html"{' aria-current="page"' if active=="tempo" else ""}>Kompresia a masáž</a><button type="button" class="nav-chev" aria-expanded="false" aria-controls="mega" aria-label="Rozbaliť Kompresia a masáž" data-mega="tempo">{CHEV}</button></span>
       <a href="realizacie.html"{cur("realizacie")}>Realizácie</a>
-      <a href="poukazy.html"{cur("poukazy")}>Darčekové poukazy</a>
+      <a href="pre-firmy.html"{cur("firmy")}>Pre firmy</a>
+      <a href="poukazy.html"{cur("poukazy")}>Poukazy</a>
     </nav>
     <a class="logo" href="index.html" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"></a>
     <div class="header-right">
@@ -114,22 +118,22 @@ def header(active=""):
   <div class="mega" id="mega" hidden data-mega-panel>
     <div class="mega-side">
       <div class="mega-lines">
-        <a href="frostbox.html" data-mega-line="frostbox">frostbox.<small>Chlad</small></a>
-        <a href="ruby.html" data-mega-line="ruby">ruby.<small>Svetlo</small></a>
-        <a href="tempo.html" data-mega-line="tempo">tempo.<small>Kompresia</small></a>
+        <a href="frostbox.html" data-mega-line="frostbox">frostbox.<small>Ľadové vane</small></a>
+        <a href="ruby.html" data-mega-line="ruby">ruby.<small>Red light panely a maska</small></a>
+        <a href="tempo.html" data-mega-line="tempo">tempo.<small>Kompresné nohavice a pištole</small></a>
       </div>
       <div class="mega-links">
         <a href="produkty.html">Všetky produkty</a>
         <a href="co-je-pre-mna.html">Čo je pre mňa?</a>
         <a href="realizacie.html">Realizácie</a>
         <a href="poukazy.html">Darčekové poukazy</a>
-        <a href="index.html#firmy">Pre firmy</a>
+        <a href="pre-firmy.html">Pre firmy</a>
       </div>
     </div>
     <div class="mega-cards">
-      {mega_card("frostbox.html", dot("frostbox."), ["frostbox.", "frostbox. pro", "frostbox. steel", "frostbox. steel pro", "frostbox. air"], "tub")}
-      {mega_card("ruby.html", dot("ruby."), ["ruby. panely", "ruby. bed", "ruby. glow"], "panel")}
-      {mega_card("tempo.html", dot("tempo."), ["tempo. pro", "tempo. air", "tempo. beat"], "pants")}
+      {mega_card("frostbox.html", dot("frostbox."), [("Ľadové vane", [("frostbox.", "frostbox.html?model=frostbox"), ("frostbox. steel", "frostbox.html?model=frostbox-steel"), ("frostbox. steel pro", "frostbox.html?model=frostbox-steel-pro"), ("frostbox. pro", "frostbox.html?model=frostbox-pro"), ("frostbox. air nafukovacia", "frostbox-air.html")])], "tub", [("Chladič Chiller Ultra", "chiller-ultra.html"), ("Podložka drops.", "frostbox.html#prislusenstvo")])}
+      {mega_card("ruby.html", dot("ruby."), [("Red light panely", [("Panely RL PRO 100 až 2000", "ruby.html#panely")]), ("Maska na tvár", [("ruby. glow", "ruby-glow.html")]), ("Pre štúdiá", [("ruby. bed posteľ", "ruby-bed.html")])], "panel", [("Stojany MS 300 a MS 300 PRO", "ruby-stojan-ms-300.html")])}
+      {mega_card("tempo.html", dot("tempo."), [("Kompresné nohavice", [("tempo. pro", "tempo-pro.html"), ("tempo. air bezdrôtové", "tempo-air.html")]), ("Masážne pištole", [("tempo. beat hot &amp; cold", "tempo-beat.html"), ("tempo. beat mini", "tempo-beat-mini.html")])], "pants")}
     </div>
   </div>
 </header>
@@ -141,17 +145,18 @@ def header(active=""):
   <div class="mobile-body">
     <nav class="lines" aria-label="Produktové rady">
       <a href="index.html"><span class="n">Domov</span></a>
-      <a href="frostbox.html"><span class="n">frostbox<span class="dot">.</span></span><span class="label muted">Chlad</span></a>
-      <a href="ruby.html"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Svetlo</span></a>
-      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Kompresia</span></a>
+      <a href="frostbox.html"><span class="n">frostbox<span class="dot">.</span></span><span class="label muted">Ľadové vane</span></a>
+      <a href="ruby.html"><span class="n">ruby<span class="dot">.</span></span><span class="label muted">Red light panely a maska</span></a>
+      <a href="tempo.html"><span class="n">tempo<span class="dot">.</span></span><span class="label muted">Kompresné nohavice a pištole</span></a>
       <a href="realizacie.html"><span class="n">Realizácie</span><span class="label muted">Kde nás nájdeš</span></a>
+      <a href="pre-firmy.html"><span class="n">Pre firmy</span><span class="label muted">Kluby, fitká, hotely</span></a>
       <a href="poukazy.html"><span class="n">Poukazy</span><span class="label muted">Darček</span></a>
     </nav>
     <div class="small-links">
       <a href="produkty.html">Všetky produkty</a>
       <a href="co-je-pre-mna.html">Čo je pre mňa?</a>
       <a href="poukazy.html">Darčekové poukazy</a>
-      <a href="index.html#firmy">Pre firmy</a>
+      <a href="pre-firmy.html">Pre firmy</a>
       <a href="ucet.html">Môj účet</a>
       <a href="objednavka.html#kontakt">Kontakt</a>
     </div>
@@ -207,7 +212,7 @@ def footer():
     </div>
     <div class="footer-cols">
       <div><span class="label">Produkty</span><a href="frostbox.html">frostbox.</a><a href="ruby.html">ruby.</a><a href="tempo.html">tempo.</a><a href="co-je-pre-mna.html">Čo je pre mňa?</a><a href="realizacie.html">Realizácie</a><a href="poukazy.html">Darčekové poukazy</a></div>
-      <div><span class="label">OFF.</span><a href="{SITE["studio_url"]}">OFF. Studio Banská Bystrica</a><a href="{SITE["studio_url"]}">OFF. Contrast Studio Bratislava</a><a href="{SITE["studio_url"]}">Recovery Room by OFF.</a><a href="index.html#firmy">Pre firmy</a><a href="o-nas.html">O nás</a><a href="blog.html">Blog</a></div>
+      <div><span class="label">OFF.</span><a href="{SITE["studio_url"]}">OFF. Studio Banská Bystrica</a><a href="{SITE["studio_url"]}">OFF. Contrast Studio Bratislava</a><a href="{SITE["studio_url"]}">Recovery Room by OFF.</a><a href="pre-firmy.html">Pre firmy</a><a href="o-nas.html">O nás</a><a href="blog.html">Blog</a></div>
       <div><span class="label">Kontakt</span><a href="ucet.html">Môj účet</a><a href="objednavka.html">Napísať dopyt</a><a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a>{(f'<a href="mailto:{SITE["email"]}">{SITE["email"]}</a>' if SITE["email"] else "")}{ig}</div>
     </div>
   </div>
