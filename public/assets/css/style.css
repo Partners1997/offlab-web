@@ -983,3 +983,72 @@ picture.photo img{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:560px){.roi .cost-ctrl label,.roi .cost-ctrl label:last-child{grid-template-columns:1fr auto}.roi-stats{grid-template-columns:1fr 1fr}.roi-stats b{font-size:22px}}
 .stock{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#D6D6D6}
 .stock i{width:8px;height:8px;border-radius:50%;background:#5BBF7A;box-shadow:0 0 0 3px rgba(91,191,122,.18)}
+
+/* oznam: jeden riadok, mestá po kliknutí */
+.announce-text summary{list-style:none;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:12px;min-height:20px}
+.announce-text summary::-webkit-details-marker{display:none}
+.announce-more{text-decoration:underline;text-underline-offset:3px}
+.announce-text[open] .announce-more{text-decoration:none;opacity:.6}
+.announce-drop{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;padding-top:8px;text-transform:none;letter-spacing:0;font-weight:500;font-size:13px}
+.announce-drop a{font-weight:700}
+
+/* mobil: produkt skôr, hlavné tlačidlo bez rolovania */
+@media (max-width:900px){
+  .hero-split{display:flex;flex-direction:column}
+  .hero-txt{display:contents}
+  .hero-txt>*{margin-left:var(--pad);margin-right:var(--pad)}
+  .hero-txt .h1{order:1;margin-top:24px;margin-bottom:16px}
+  .hero-vis{order:2;min-height:0;height:min(58vw,300px);padding:0}
+  .hero-txt p{order:3;margin-top:16px;font-size:16px}
+  .hero-actions{order:4;margin-top:16px}
+  .hero-proof{order:5;margin-top:28px;margin-bottom:32px}
+  .hero-vis .temp{display:none}
+  .hero-vis .cap{left:16px;bottom:14px}.hero-vis .cap b{font-size:18px}.hero-vis .cap span{font-size:12px}
+  .hero-slide.hero-fit picture.photo{top:50%;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+  .hero-vis .hero-arrows{display:none}
+  .hero-vis .hero-dots{bottom:12px}
+  .hero-actions .btn-lg{padding-top:14px;padding-bottom:14px}
+}
+@media (max-width:560px){.hero-txt .h1{font-size:clamp(44px,13vw,60px)}}
+
+/* produkt: cena a nákup nad parametrami */
+.variant-txt .actions{margin-top:0}
+.dlv{margin:-10px 0 0!important;font-size:14px;color:#BDBDBD;line-height:1.5}
+.pdp-info .dlv{margin:0!important}
+.variant-txt .n .h1-kw,.variant-txt h1.n .h1-kw{display:block}
+.variant-txt .crumbs{margin-bottom:-8px}
+.model-link small{display:block;font-size:11px;color:var(--muted-2);font-weight:500}
+@media (max-width:760px){
+  .pdp-gallery .pdp-thumbs{display:flex;overflow-x:auto;gap:4px;scroll-snap-type:x mandatory}
+  .pdp-gallery .pdp-thumbs .g{flex:0 0 38%;scroll-snap-align:start}
+  .variant-txt{padding:24px var(--pad)}
+  .variant-txt .n{font-size:40px}
+}
+
+/* porovnanie frostbox. */
+.fb-cmp{padding:72px var(--pad);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:28px}
+.fb-table{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.fb-row{display:grid;grid-template-columns:1.1fr 1.4fr 1.2fr 1fr 1.6fr .9fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px;color:#D6D6D6}
+.fb-row b{color:#fff;font-weight:600}
+a.fb-row:hover{background:rgba(255,255,255,.03)}
+.fb-head{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:900px){
+  .fb-head{display:none}
+  .fb-row{grid-template-columns:1fr auto;gap:6px 16px;padding:18px 0}
+  .fb-row>b:first-child{grid-column:1;font-size:18px}
+  .fb-row>b:last-child{grid-column:2;grid-row:1;text-align:right}
+  .fb-row>span{grid-column:1/-1;font-size:14px}
+  .fb-row>span::before{content:attr(data-l) ": ";color:var(--muted)}
+}
+
+/* spodná lišta */
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(17,17,17,.97);border-top:1px solid #2A2A2A;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px)}
+.sbar[hidden]{display:none}
+.sbar-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sbar-t b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar-t span{font-size:13px;color:var(--beige-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar-a{display:flex;gap:8px;flex:none}
+.sbar-a .btn{padding:10px 16px;font-size:14px;min-height:44px}
+@media (min-width:901px){.sbar{display:none!important}}
+.ref-mini{margin:0!important;font-size:14px;color:#BDBDBD;line-height:1.6}
+.ref-mini b{color:#fff;font-weight:600}.ref-mini span{color:var(--muted-2)}

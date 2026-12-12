@@ -17,14 +17,17 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png?v=7cbcdefd">
 <link rel="preload" href="assets/fonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=f26c4f3e">
+<link rel="stylesheet" href="assets/css/style.css?v=134d26da">
 <script>(function(){var m=location.search.match(/[?&]t=([^&]+)/);if(m&&/ucet/.test(location.pathname)){window.__olt=decodeURIComponent(m[1]);history.replaceState(null,'',location.pathname);}})();</script>
 <script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId reset get_distinct_id get_session_id set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_tVhQWeL9WmxkHo2DemcDzLHtXHyzqyowiESCxGMjzvLK',{api_host:'https://eu.i.posthog.com',defaults:'2026-08-30',cookieless_mode:'always',disable_session_recording:true,person_profiles:'identified_only'});</script>
 </head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 <aside class="announce label" id="oznam" aria-label="Oznam" data-announce>
-  <div class="announce-text"><span>Najprv si to vyskúšaj v <a href="https://www.offstudio.sk">OFF. Studio</a></span><span aria-hidden="true">•</span><span>Banská Bystrica</span><span aria-hidden="true">•</span><span>Bratislava čoskoro</span></div>
+  <details class="announce-text">
+    <summary><span>Vyskúšaj v OFF. Studio</span><span class="announce-more" aria-hidden="true">Kde?</span></summary>
+    <div class="announce-drop"><span>Banská Bystrica: frostbox., ruby. RL PRO 2000, tempo. pro a tempo. air</span><span>Bratislava čoskoro</span><a href="https://www.offstudio.sk">Rezervovať návštevu</a></div>
+  </details>
   <button class="announce-close" type="button" aria-label="Zavrieť oznam" data-announce-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </aside>
 <header class="site-header" data-header>
@@ -162,9 +165,9 @@
 <section class="ref-gallery" data-ref-kat="studio"><figure class="ref-g"><picture><source type="image/webp" srcset="assets/img/realizacia-off-studio-2-900.webp?v=6879030a"><img src="assets/img/realizacia-off-studio-2-900.jpg?v=dbe57200" alt="Infrasauna a red light panel v OFF. Studio" width="1086" height="724" loading="lazy" decoding="async"></picture></figure><figure class="ref-g ref-g-tall"><picture><source type="image/webp" srcset="assets/img/realizacia-off-studio-3-900.webp?v=f2d0d9cf"><img src="assets/img/realizacia-off-studio-3-900.jpg?v=c8f7ec43" alt="Red light panel nad lehátkom v OFF. Studio" width="756" height="1040" loading="lazy" decoding="async"></picture></figure></section>
 
 <section class="ref-list">
-  <div class="ref-filter" role="group" aria-label="Filtrovať realizácie"><button type="button" class="chip" aria-pressed="true" data-ref-filter="all">Všetko <small>11</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="sport">Šport <small>4</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="fitness">Fitness <small>2</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="studio">Štúdiá <small>1</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="domov">Domov <small>4</small></button></div>
+  <div class="ref-filter" role="group" aria-label="Filtrovať realizácie"><button type="button" class="chip" aria-pressed="true" data-ref-filter="all">Všetko <small>12</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="sport">Šport <small>5</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="fitness">Fitness <small>2</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="studio">Štúdiá <small>1</small></button><button type="button" class="chip" aria-pressed="false" data-ref-filter="domov">Domov <small>4</small></button></div>
   <div class="ref-grid" data-ref-grid>
-<article class="ref-card ref-portrait" data-kat="sport">
+<article class="ref-card ref-portrait" id="sfz" data-kat="sport">
   <a class="ref-media" href="frostbox?model=frostbox-pro" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-sfz-900.webp?v=4b9b5f6d 900w, assets/img/realizacia-sfz-1600.webp?v=4b9b5f6d 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-sfz-1600.jpg?v=bd701c20" srcset="assets/img/realizacia-sfz-900.jpg?v=bd701c20 900w, assets/img/realizacia-sfz-1600.jpg?v=bd701c20 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Slovenská futbalová reprezentácia: frostbox. pro" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Šport · A mužstvo</span>
@@ -174,7 +177,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="sport">
+<article class="ref-card ref-portrait" id="szlh" data-kat="sport">
   <a class="ref-media" href="tempo" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-szlh-u17-900.webp?v=1162546a 900w, assets/img/realizacia-szlh-u17-1600.webp?v=1162546a 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-szlh-u17-1600.jpg?v=0ed0d34f" srcset="assets/img/realizacia-szlh-u17-900.jpg?v=0ed0d34f 900w, assets/img/realizacia-szlh-u17-1600.jpg?v=0ed0d34f 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Slovenská hokejová reprezentácia do 17 rokov: Recovery Room by OFF.: vaňa, sauna, tempo. nohavice a tempo. beat" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Šport · Hokej</span>
@@ -184,7 +187,17 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="sport">
+<article class="ref-card ref-portrait" id="szlh-u20" data-kat="sport">
+  <a class="ref-media" href="tempo#air" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-szlh-u20-900.webp?v=774a38fa 900w, assets/img/realizacia-szlh-u20-1600.webp?v=774a38fa 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-szlh-u20-1600.jpg?v=46d61d74" srcset="assets/img/realizacia-szlh-u20-900.jpg?v=46d61d74 900w, assets/img/realizacia-szlh-u20-1600.jpg?v=46d61d74 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Slovenská hokejová reprezentácia do 20 rokov: 5 párov tempo. air" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
+  <div class="ref-body">
+    <span class="label">Šport · Majstrovstvá sveta v Kanade</span>
+    <h3 class="ref-title"><a href="tempo#air">Slovenská hokejová reprezentácia do 20 rokov</a></h3>
+    <p>Pred odletom na majstrovstvá sveta do Kanady si dvadsiatka pribalila 5 párov bezdrôtových nohavíc tempo<span class="dot">.</span> air. Regenerácia nôh po zápasoch aj počas presunov, bez káblov a hadíc.</p>
+    <dl class="ref-meta"><div><dt>Čo</dt><dd>5 párov tempo<span class="dot">.</span> air</dd></div></dl>
+    
+  </div>
+</article>
+<article class="ref-card ref-portrait" id="hkm-zvolen" data-kat="sport">
   <a class="ref-media" href="ruby" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-hkm-zvolen-900.webp?v=8ab10465 900w, assets/img/realizacia-hkm-zvolen-1600.webp?v=8ab10465 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-hkm-zvolen-1600.jpg?v=6213014e" srcset="assets/img/realizacia-hkm-zvolen-900.jpg?v=6213014e 900w, assets/img/realizacia-hkm-zvolen-1600.jpg?v=6213014e 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="HKM Zvolen: ruby. red light panel na stojane" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Šport · Zvolen</span>
@@ -194,7 +207,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="sport">
+<article class="ref-card ref-portrait" id="love-them-running-club" data-kat="sport">
   <a class="ref-media" href="https://www.instagram.com/p/Dc0pqtwjF-h/" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-ltrc-900.webp?v=84afe32c 900w, assets/img/realizacia-ltrc-1600.webp?v=84afe32c 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-ltrc-1600.jpg?v=8afd5482" srcset="assets/img/realizacia-ltrc-900.jpg?v=8afd5482 900w, assets/img/realizacia-ltrc-1600.jpg?v=8afd5482 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Love Them Running Club: Recovery Room by OFF.: ochladzovacie vane po spoločnom behu" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Šport · Bratislava</span>
@@ -204,7 +217,7 @@
     <a class="ig-link" href="https://www.instagram.com/p/Dc0pqtwjF-h/" target="_blank" rel="noopener">Pozrieť príspevok na Instagrame ↗</a>
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="fitness">
+<article class="ref-card ref-portrait" id="bb-gym-11" data-kat="fitness">
   <a class="ref-media" href="frostbox?model=frostbox-steel-pro" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-bb-gym-11-900.webp?v=917e1250 900w, assets/img/realizacia-bb-gym-11-1600.webp?v=917e1250 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-bb-gym-11-1600.jpg?v=d0a6a5af" srcset="assets/img/realizacia-bb-gym-11-900.jpg?v=d0a6a5af 900w, assets/img/realizacia-bb-gym-11-1600.jpg?v=d0a6a5af 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="BB GYM 11: frostbox. steel pro" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Fitness · Fitness centrum</span>
@@ -214,7 +227,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="fitness">
+<article class="ref-card ref-portrait" id="dracula-gym" data-kat="fitness">
   <a class="ref-media" href="frostbox?model=frostbox-steel" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-dracula-gym-900.webp?v=e7b6b887 900w, assets/img/realizacia-dracula-gym-1600.webp?v=e7b6b887 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-dracula-gym-1600.jpg?v=a3d6def6" srcset="assets/img/realizacia-dracula-gym-900.jpg?v=a3d6def6 900w, assets/img/realizacia-dracula-gym-1600.jpg?v=a3d6def6 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Dracula Gym: frostbox. steel a Chiller Ultra" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Fitness · Fitness centrum</span>
@@ -224,7 +237,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="domov">
+<article class="ref-card ref-portrait" id="adrian-gula" data-kat="domov">
   <a class="ref-media" href="ruby-rl-pro-1000" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-adrian-gula-900.webp?v=fc68ae1b 900w, assets/img/realizacia-adrian-gula-1600.webp?v=fc68ae1b 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-adrian-gula-1600.jpg?v=84346e38" srcset="assets/img/realizacia-adrian-gula-900.jpg?v=84346e38 900w, assets/img/realizacia-adrian-gula-1600.jpg?v=84346e38 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Adrián Guľa: ruby. RL PRO 1000 a stojan MS 300 PRO" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Domov · Domáce wellness</span>
@@ -234,7 +247,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="domov">
+<article class="ref-card ref-portrait" id="dalibor-dvorsky" data-kat="domov">
   <a class="ref-media" href="ruby-rl-pro-1200" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-dalibor-dvorsky-900.webp?v=f9daaf4a 900w, assets/img/realizacia-dalibor-dvorsky-1600.webp?v=899506b0 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-dalibor-dvorsky-1600.jpg?v=7e832c82" srcset="assets/img/realizacia-dalibor-dvorsky-900.jpg?v=14df6f07 900w, assets/img/realizacia-dalibor-dvorsky-1600.jpg?v=7e832c82 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Dalibor Dvorský: ruby. RL PRO 1200 a stojan MS 300 PRO" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Domov · Domáce wellness</span>
@@ -244,7 +257,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="domov">
+<article class="ref-card ref-portrait" id="lucenec" data-kat="domov">
   <a class="ref-media" href="ruby-rl-pro-600" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-lucenec-900.webp?v=dcfe73a1 900w, assets/img/realizacia-lucenec-1600.webp?v=76104f54 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-lucenec-1600.jpg?v=1ebb5490" srcset="assets/img/realizacia-lucenec-900.jpg?v=10bec300 900w, assets/img/realizacia-lucenec-1600.jpg?v=1ebb5490 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Domácnosť mladého hokejistu: ruby. RL PRO 600 a stojan MS 300" width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Domov · Domáce wellness</span>
@@ -254,7 +267,7 @@
     
   </div>
 </article>
-<article class="ref-card ref-portrait" data-kat="domov">
+<article class="ref-card ref-portrait" id="ilava" data-kat="domov">
   <a class="ref-media" href="frostbox" tabindex="-1" aria-hidden="true"><picture class="ref-photo"><source type="image/webp" srcset="assets/img/realizacia-ilava-900.webp?v=39e4f58b 900w, assets/img/realizacia-ilava-1600.webp?v=e89f3675 1600w" sizes="(max-width: 760px) 100vw, 50vw"><img src="assets/img/realizacia-ilava-1600.jpg?v=21ea335e" srcset="assets/img/realizacia-ilava-900.jpg?v=aef60b53 900w, assets/img/realizacia-ilava-1600.jpg?v=21ea335e 1600w" sizes="(max-width: 760px) 100vw, 50vw" alt="Domácnosť v Ilave: frostbox. a podložka drops." width="768" height="1024" loading="lazy" decoding="async"></picture></a>
   <div class="ref-body">
     <span class="label">Domov · Ilava</span>
@@ -303,6 +316,6 @@
   </div>
 </footer>
 <script src="assets/js/shop-data.js?v=67deb4dc" defer></script>
-<script src="assets/js/main.js?v=1b4bf94e" defer></script>
+<script src="assets/js/main.js?v=d224d660" defer></script>
 </body>
 </html>

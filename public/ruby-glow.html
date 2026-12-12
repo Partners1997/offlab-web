@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="assets/img/favicon-180.png?v=7cbcdefd">
 <link rel="preload" href="assets/fonts/league-spartan-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=f26c4f3e">
+<link rel="stylesheet" href="assets/css/style.css?v=134d26da">
 <script>(function(){var m=location.search.match(/[?&]t=([^&]+)/);if(m&&/ucet/.test(location.pathname)){window.__olt=decodeURIComponent(m[1]);history.replaceState(null,'',location.pathname);}})();</script>
 <script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId reset get_distinct_id get_session_id set_config opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_tVhQWeL9WmxkHo2DemcDzLHtXHyzqyowiESCxGMjzvLK',{api_host:'https://eu.i.posthog.com',defaults:'2026-08-30',cookieless_mode:'always',disable_session_recording:true,person_profiles:'identified_only'});</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "ruby. glow", "description": "Red light maska na tvár so 4 vlnovými dĺžkami", "brand": {"@type": "Brand", "name": "OFF. Lab"}, "url": "https://offlab.sk/ruby-glow", "image": "https://offlab.sk/assets/img/ruby-glow-1200.jpg", "sku": "ruby-glow", "offers": {"@type": "Offer", "price": "299.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition", "url": "https://offlab.sk/ruby-glow", "seller": {"@type": "Organization", "name": "OFF contrast studio Bratislava s. r. o."}, "shippingDetails": {"@type": "OfferShippingDetails", "shippingRate": {"@type": "MonetaryAmount", "value": "3.90", "currency": "EUR"}, "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "SK"}, "deliveryTime": {"@type": "ShippingDeliveryTime", "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 2, "unitCode": "DAY"}, "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}}}, "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "SK", "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow", "merchantReturnDays": 14, "returnMethod": "https://schema.org/ReturnByMail", "returnFees": "https://schema.org/ReturnFeesCustomerResponsibility"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Domov", "item": "https://offlab.sk/"}, {"@type": "ListItem", "position": 2, "name": "Svetlo", "item": "https://offlab.sk/ruby"}, {"@type": "ListItem", "position": 3, "name": "ruby. glow", "item": "https://offlab.sk/ruby-glow"}]}]}</script>
@@ -25,7 +25,10 @@
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
 <aside class="announce label" id="oznam" aria-label="Oznam" data-announce>
-  <div class="announce-text"><span>Najprv si to vyskúšaj v <a href="https://www.offstudio.sk">OFF. Studio</a></span><span aria-hidden="true">•</span><span>Banská Bystrica</span><span aria-hidden="true">•</span><span>Bratislava čoskoro</span></div>
+  <details class="announce-text">
+    <summary><span>Vyskúšaj v OFF. Studio</span><span class="announce-more" aria-hidden="true">Kde?</span></summary>
+    <div class="announce-drop"><span>Banská Bystrica: frostbox., ruby. RL PRO 2000, tempo. pro a tempo. air</span><span>Bratislava čoskoro</span><a href="https://www.offstudio.sk">Rezervovať návštevu</a></div>
+  </details>
   <button class="announce-close" type="button" aria-label="Zavrieť oznam" data-announce-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </aside>
 <header class="site-header" data-header>
@@ -106,30 +109,27 @@
   </div>
 </div>
 <main id="obsah">
-<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty">Produkty</a> / <a href="ruby">Svetlo</a> / ruby. glow</div>
-    <h1 class="h1">ruby<span class="dot">.</span> glow<span class="h1-kw">Red light maska na tvár</span></h1>
-  </div>
-</section>
-<section class="variant" id="detail">
+<section class="variant" id="detail" data-sticky="ruby. glow" data-sticky-action="cart">
   <div class="variant-in">
-    <div class="img has-photo"><picture class="photo"><source type="image/webp" srcset="assets/img/ruby-glow-700.webp?v=6fd9ebf3 700w, assets/img/ruby-glow-1200.webp?v=80e01829 1200w" sizes="(max-width: 900px) 100vw, 60vw"><img src="assets/img/ruby-glow-1200.jpg?v=aba2a319" srcset="assets/img/ruby-glow-700.jpg?v=2a5f7770 700w, assets/img/ruby-glow-1200.jpg?v=aba2a319 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="ruby. glow red light maska" width="1200" height="1200" loading="lazy" decoding="async"></picture></div>
+    <div class="img has-photo"><picture class="photo"><source type="image/webp" srcset="assets/img/ruby-glow-700.webp?v=6fd9ebf3 700w, assets/img/ruby-glow-1200.webp?v=80e01829 1200w" sizes="(max-width: 900px) 100vw, 60vw"><img src="assets/img/ruby-glow-1200.jpg?v=aba2a319" srcset="assets/img/ruby-glow-700.jpg?v=2a5f7770 700w, assets/img/ruby-glow-1200.jpg?v=aba2a319 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="ruby. glow red light maska na tvár" width="1200" height="1200" loading="lazy" decoding="async"></picture></div>
     <div class="variant-txt">
-      <span class="label" style="color:#C9B39E">Red light maska</span>
-      <h2 class="n">ruby<span class="dot">.</span> glow</h2>
+      <div class="label crumbs"><a href="produkty">Produkty</a> / <a href="ruby">Svetlo</a> / ruby. glow</div>
+      <span class="label" style="color:#C9B39E">Red light maska na tvár</span>
+      <h1 class="n">ruby<span class="dot">.</span> glow</h1>
+      <div class="price-row"><span class="price" data-sticky-price>299 € s DPH</span></div>
+      <p class="dlv">Packeta, kuriér alebo osobný odber v&nbsp;Banskej Bystrici. Termín ti potvrdíme e-mailom.</p>
+      <div class="buy" data-buy data-sku="ruby-glow">
+        
+        <div class="actions"><button class="btn btn-white" type="button" data-add>Do košíka</button><a class="btn btn-outline" href="https://www.offstudio.sk">Vyskúšať v štúdiu</a></div>
+        <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
+      </div>
+      
       <ul class="pts"><li><b>Nasadíš, zapneš a&nbsp;oddychuješ</b>, ruky máš voľné</li><li><b>10 minút štyrikrát do týždňa</b>, podľa výrobcu</li><li><b>Bez kábla</b>, batéria na 40 minút</li></ul>
       <div class="modes">
         <div class="mode"><b>Glow Boost</b><span class="label muted">červené + blízke infračervené svetlo</span><p>Na rozjasnenie pleti a jej odpočinutý, pevnejší vzhľad. Hodí sa ako večerná rutina, keď chceš vypnúť.</p></div>
         <div class="mode"><b>Clear Skin</b><span class="label muted">modré + blízke infračervené svetlo</span><p>Pre pleť so sklonom k nečistotám a mastnote. Pomáha jej k čistejšiemu a vyrovnanejšiemu vzhľadu.</p></div>
       </div>
       <ul><li><span>Vlnové dĺžky</span><span>460, 665, 850 a 1064 nm</span></li><li><span>Diódy</span><span>236</span></li><li><span>Režimy</span><span>Glow Boost · Clear Skin</span></li><li><span>Batéria</span><span>40 min, nabíjanie cez USB 3,5 h</span></li><li><span>Hmotnosť</span><span>408 g, potravinársky silikón</span></li><li><span>Ovládanie</span><span>aj na diaľkovom ovládači</span></li></ul>
-      <div class="price-row"><span class="price">299 € s DPH</span></div>
-      <div class="buy" data-buy data-sku="ruby-glow">
-        
-        <div class="actions"><button class="btn btn-white" type="button" data-add>Do košíka</button><a class="btn btn-outline" href="https://www.offstudio.sk">Vyskúšať v štúdiu</a></div>
-        <p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p>
-      </div>
     </div>
   </div>
 </section>
@@ -180,6 +180,6 @@
   </div>
 </footer>
 <script src="assets/js/shop-data.js?v=67deb4dc" defer></script>
-<script src="assets/js/main.js?v=1b4bf94e" defer></script>
+<script src="assets/js/main.js?v=d224d660" defer></script>
 </body>
 </html>

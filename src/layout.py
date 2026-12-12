@@ -72,7 +72,10 @@ def head(title, desc, path, extra=""):
 
 def announce():
     return f'''<aside class="announce label" id="oznam" aria-label="Oznam" data-announce>
-  <div class="announce-text"><span>Najprv si to vyskúšaj v <a href="{SITE["studio_url"]}">OFF. Studio</a></span><span aria-hidden="true">•</span><span>Banská Bystrica</span><span aria-hidden="true">•</span><span>Bratislava čoskoro</span></div>
+  <details class="announce-text">
+    <summary><span>Vyskúšaj v OFF. Studio</span><span class="announce-more" aria-hidden="true">Kde?</span></summary>
+    <div class="announce-drop"><span>Banská Bystrica: frostbox., ruby. RL PRO 2000, tempo. pro a tempo. air</span><span>Bratislava čoskoro</span><a href="{SITE["studio_url"]}">Rezervovať návštevu</a></div>
+  </details>
   <button class="announce-close" type="button" aria-label="Zavrieť oznam" data-announce-close>{CLOSE}</button>
 </aside>
 '''

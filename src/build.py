@@ -236,7 +236,7 @@ def home():
     body = f'''<section class="hero-split">
   <div class="hero-txt">
     <h1 class="h1">Buď OFF<span class="dot">.</span><br><span style="color:var(--beige)">aj doma.</span></h1>
-    <p>Ochladzovacie vane, červené svetlo a regenerácia. To isté vybavenie, ktoré nájdeš v OFF. Studio. Pre tvoj domov, fitko alebo hotel.</p>
+    <p>Ľadové vane, červené svetlo a&nbsp;kompresia. Vyskúšaj si vybavenie v&nbsp;OFF. Studio a&nbsp;vyber si ho domov.</p>
     <div class="hero-actions"><a class="btn btn-white btn-lg" href="produkty.html">Pozrieť produkty</a><a class="btn btn-outline btn-lg" href="{SITE["studio_url"]}">Vyskúšať v OFF. Studio</a></div>
     <div class="hero-proof">
       <span class="hero-proof-lead">OFF<span class="dot">.</span> Lab spolupracuje s</span>
@@ -319,6 +319,7 @@ def home():
   <h2 class="h2">Kde nás už nájdeš<span class="dot">.</span></h2>
   <div class="proof-list">
     <div><b>Slovenská futbalová reprezentácia</b><span>A mužstvo</span></div>
+    <div><b>Slovenská hokejová reprezentácia</b><span>Do 20 rokov · majstrovstvá sveta v Kanade</span></div>
     <div><b>Slovenská hokejová reprezentácia</b><span>Do 17 rokov</span></div>
     <div><b>HKM Zvolen</b><span>Hokej</span></div>
     <div><b>OFF. Studio</b><span>Banská Bystrica</span></div>
@@ -383,7 +384,7 @@ def realizacie():
         for k, v in REALIZACIE_KAT if any(r["kat"] == k for r in REALIZACIE))
     cards = ""
     for i, r in enumerate(rest):
-        cards += f'''<article class="ref-card{" ref-wide" if i % 5 == 1 and not r.get("portrait") else ""}{" ref-portrait" if r.get("portrait") else ""}" data-kat="{r["kat"]}">
+        cards += f'''<article class="ref-card{" ref-wide" if i % 5 == 1 and not r.get("portrait") else ""}{" ref-portrait" if r.get("portrait") else ""}" id="{r["id"]}" data-kat="{r["kat"]}">
   <a class="ref-media" href="{r["href"]}" tabindex="-1" aria-hidden="true">{_ref_media(r, "(max-width: 760px) 100vw, 50vw")}</a>
   <div class="ref-body">
     <span class="label">{kat[r["kat"]]} · {esc(r["kde"])}</span>
@@ -590,20 +591,17 @@ def frostbox():
     <div class="pdp-thumbs" data-m-gallery>{models_js[0]["galleryHtml"]}</div>
   </div>
 
-  <div class="pdp-info">
+  <div class="pdp-info" data-sticky="frostbox." data-sticky-name-from="[data-m-name]" data-sticky-action="cart-try">
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="produkty.html?rad=frostbox">Chlad</a></div>
       <h1 class="pdp-title"><span data-m-name>{dot("frostbox.")}</span><span class="h1-kw">Ochladzovacia vaňa s chladičom</span></h1>
       <div class="pdp-tags label"><span>3–40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
-      <div class="price-row"><span class="price" data-m-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <p style="font-size:17px">Tri minúty vo vode s teplotou 3 °C. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
-      <div class="muted" data-m-desc>{m0["desc"]}</div>
+      <div class="price-row"><span class="price" data-m-price data-sticky-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
+      {delivery_note("frostbox")}
     </div>
     <fieldset>
-      <legend class="label">Rad frostbox.</legend>
-      <div class="swatches">{model_btns}</div>
+      <legend class="label">Rad frostbox. · 4 pevné modely + nafukovacia air</legend>
+      <div class="swatches">{model_btns}<a class="model-btn model-link" href="frostbox-air.html"><span class="box has-thumb"><img src="assets/img/frostbox-air-700.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>air <small>od 699 €</small></a></div>
     </fieldset>
     <fieldset data-color-field>
       <legend class="label">Farba — <span data-color-name>Biela</span></legend>
@@ -624,6 +622,11 @@ def frostbox():
         <li>{ICON_PIN}<span><b>Servis</b> zo Slovenska</span></li>
         <li>{ICON_CHECK}<span><b>Overené</b> v OFF. Studio</span></li>
       </ul>
+      {refs_for("frostbox.html?model=frostbox-pro", "frostbox.html?model=frostbox-steel-pro", "frostbox.html?model=frostbox-steel", label="Kde ich nájdeš")}
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px" class="pdp-about">
+      <p style="font-size:17px">Tri minúty vo vode s teplotou 3 °C. Chladič drží 3 °C aj v lete, takže nepotrebuješ ľad a vaňa je pripravená, kedykoľvek prídeš. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.</p>
+      <div class="muted" data-m-desc>{m0["desc"]}</div>
     </div>
     <div class="spec-tiles">
       <div class="spec-tile"><b>3 °C</b><span>Najnižšia teplota</span></div>
@@ -638,6 +641,23 @@ def frostbox():
       <details><summary>Doručenie a inštalácia<span class="pm">{PLUS}</span></summary><p>Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Termín dohodneme pri objednávke podľa toho, či je model skladom.</p></details>
     </div>
   </div>
+</section>
+
+<section class="fb-cmp" id="porovnanie">
+  <div class="prep-top">
+    <span class="label muted">Porovnanie</span>
+    <h2 class="h2">Ktorú vaňu vybrať<span class="dot">.</span></h2>
+    <p>Základná frostbox. stojí 4&nbsp;290 €, frostbox. pro 7&nbsp;390 €. Rozdiel robí hlavne chladič: samostatný Chiller Ultra stojí vedľa vane, integrovaný je schovaný v&nbsp;nej, takže zaberie menej miesta a&nbsp;nemáš hadice.</p>
+  </div>
+  <div class="fb-table" role="table" aria-label="Porovnanie modelov frostbox.">
+    <div class="fb-row fb-head" role="row"><span role="columnheader">Model</span><span role="columnheader">Chladič</span><span role="columnheader">Materiál</span><span role="columnheader">Rozmery vane (cm)</span><span role="columnheader">Miesto okolo</span><span role="columnheader">Cena s DPH</span></div>
+    <a class="fb-row" role="row" href="frostbox.html?model=frostbox"><b role="cell">frostbox<span class="dot">.</span></b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">200&nbsp;×&nbsp;80&nbsp;×&nbsp;66</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;290 €</b></a>
+    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-steel"><b role="cell">frostbox<span class="dot">.</span> steel</b><span role="cell" data-l="Chladič">Chiller Ultra vedľa vane, 71&nbsp;×&nbsp;40&nbsp;cm</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">150&nbsp;×&nbsp;77&nbsp;×&nbsp;61</span><span role="cell" data-l="Miesto okolo">chladič 50&nbsp;cm vpredu a&nbsp;vzadu, 20&nbsp;cm po bokoch</span><b role="cell" data-l="Cena">4&nbsp;890 €</b></a>
+    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-steel-pro"><b role="cell">frostbox<span class="dot">.</span> steel pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">nerez 304</span><span role="cell" data-l="Rozmery">113&nbsp;×&nbsp;78&nbsp;×&nbsp;183</span><span role="cell" data-l="Miesto okolo">100&nbsp;cm vpredu, 20&nbsp;cm po bokoch, len do interiéru</span><b role="cell" data-l="Cena">6&nbsp;090 €</b></a>
+    <a class="fb-row" role="row" href="frostbox.html?model=frostbox-pro"><b role="cell">frostbox<span class="dot">.</span> pro</b><span role="cell" data-l="Chladič">integrovaný vo vani</span><span role="cell" data-l="Materiál">kompozit, biela alebo čierna</span><span role="cell" data-l="Rozmery">195&nbsp;×&nbsp;80&nbsp;×&nbsp;71</span><span role="cell" data-l="Miesto okolo">upresníme podľa miesta</span><b role="cell" data-l="Cena">7&nbsp;390 €</b></a>
+    <a class="fb-row" role="row" href="frostbox-air.html"><b role="cell">frostbox<span class="dot">.</span> air</b><span role="cell" data-l="Chladič">bez chladiča, alebo set s Chiller Ultra</span><span role="cell" data-l="Materiál">drop-stitch PVC, nafukovacia</span><span role="cell" data-l="Rozmery">160&nbsp;×&nbsp;80&nbsp;×&nbsp;70</span><span role="cell" data-l="Miesto okolo">po použití ju zbalíš do tašky</span><b role="cell" data-l="Cena">699 € / set 2&nbsp;990 €</b></a>
+  </div>
+  <p class="cost-note">Všetky pevné modely: doprava, inštalácia, termokryt a&nbsp;logo na mieru, 12 filtrov a&nbsp;2 roky záruka v&nbsp;cene.</p>
 </section>
 
 <section class="detail-band">
@@ -750,7 +770,27 @@ def stock_badge(sku):
     return f'<span class="stock"><i></i>Skladom: {txt}</span>'
 
 
-def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, extra="", choices=None, img_photo=None):
+def delivery_note(sku):
+    """Krátky riadok o dodaní pod cenou."""
+    from data import STOCK
+    pr = SHOP["products"].get(sku or "", {})
+    if pr.get("delivery") == "install":
+        return '<p class="dlv">Dovoz a&nbsp;inštalácia v&nbsp;cene. Termín dohodneme po objednávke.</p>'
+    if STOCK.get(sku):
+        return '<p class="dlv">Odosielame do 2 pracovných dní. Packeta, kuriér alebo osobný odber v&nbsp;Banskej Bystrici.</p>'
+    return '<p class="dlv">Packeta, kuriér alebo osobný odber v&nbsp;Banskej Bystrici. Termín ti potvrdíme e-mailom.</p>'
+
+
+def refs_for(*hrefs, label="Používa"):
+    """Krátky riadok s realizáciami, ktoré majú presne tento model."""
+    rs = [r for r in REALIZACIE if r.get("href") in hrefs]
+    if not rs:
+        return ""
+    items = ", ".join(f'<a href="realizacie.html#{r["id"]}">{esc(r["pre"])}</a>' + (f' <span>({bdot(r["co"])})</span>' if len(hrefs) > 1 else "") for r in rs)
+    return f'<p class="ref-mini"><b>{label}:</b> {items}</p>'
+
+
+def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, extra="", choices=None, img_photo=None, h="h2", sticky_action="cart", crumbs="", h_kw="", refs=""):
     rows = [(k, v) for k, v in rows if "[" not in v]
     lis = "".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in rows)
     if "[" in price:
@@ -758,17 +798,21 @@ def variant(vid, kind, name, tag, text, rows, price, order_key, dark_img=False, 
     img = f'<div class="img">{art(kind)}</div>' if not dark_img else f'<div class="img" style="background:#1A1A1A">{art(kind, stroke="#FFFFFF", fill="#1A1A1A")}</div>'
     if img_photo:
         img = f'<div class="img has-photo">{photo(img_photo, re.sub("<[^>]+>", "", name) + " " + tag[:1].lower() + tag[1:], sizes="(max-width: 900px) 100vw, 60vw")}</div>'
-    return f'''<section class="variant" id="{vid}">
+    plain = re.sub("<[^>]+>", "", name)
+    return f'''<section class="variant" id="{vid}" data-sticky="{plain}" data-sticky-action="{sticky_action}">
   <div class="variant-in">
     {img}
     <div class="variant-txt">
+      {f'<div class="label crumbs">{crumbs}</div>' if crumbs else ''}
       <span class="label" style="color:#C9B39E">{tag}</span>
-      <h2 class="n">{name}</h2>
+      <{h} class="n">{name}{f'<span class="h1-kw">{h_kw}</span>' if h_kw else ''}</{h}>
+      <div class="price-row"><span class="price" data-sticky-price>{price}</span>{stock_badge(order_key)}</div>
+      {delivery_note(None if choices else order_key)}
+      {buy_block(sku=None if choices else order_key, choices=choices)}
+      {refs}
       {pts(text) if not isinstance(text, str) else f'<p style="margin:0;color:#D6D6D6">{text}</p>'}
       {extra}
       {"<ul>" + lis + "</ul>" if lis else ""}
-      <div class="price-row"><span class="price">{price}</span>{stock_badge(order_key)}</div>
-      {buy_block(sku=None if choices else order_key, choices=choices)}
     </div>
   </div>
 </section>
@@ -837,13 +881,7 @@ def ruby_item(it):
         tag = "Stojan na panel"
     cur = ' aria-current="page"'
     others = "".join(f'<a class="chip" href="{x["slug"]}"{cur if x is it else ""}>{x["name"]}</a>' for x in RUBY_ITEMS)
-    body = f'''<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / {it["name"]}</div>
-    <h1 class="h1">{_ruby_name(it)}</h1>
-  </div>
-</section>
-{variant("detail", it["kind"], _ruby_name(it), tag, it.get("long", it["use"]), rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"))}
+    body = f'''{variant("detail", it["kind"], _ruby_name(it), tag, it.get("long", it["use"]), rows, it["price"] + " s DPH", sku, extra=extra, img_photo=it.get("photo"), h="h1", refs=refs_for(it["slug"]), crumbs=f'<a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / {it["name"]}')}
 {panel_details(it) if it["kind"] == "panel" else ""}
 {wavelength_chart() if it["kind"] == "panel" else ""}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Ďalšie veľkosti</span><div>{others}</div></div></section>
@@ -928,23 +966,19 @@ def air_page():
                          ("frostbox-air-g3", "Vane frostbox. air v sprchách OFF. Studio"),
                          ("frostbox-air-set", "frostbox. air spolu s chladičom Chiller Ultra")])
     choose = buy_block(choices=["frostbox-air", "frostbox-air-set"], choice_label="Varianta")
-    body = f'''<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / frostbox. air</div>
-    <h1 class="h1">frostbox<span class="dot">.</span> air<span class="h1-kw">Nafukovacia ochladzovacia vaňa</span></h1>
-  </div>
-</section>
-<section class="variant" id="air">
+    body = f'''<section class="variant" id="air" data-sticky="frostbox. air" data-sticky-action="cart">
   <div class="variant-in">
-    <div class="img has-photo sq">{photo("frostbox-air", "Nafukovacia ochladzovacia vaňa frostbox. air", sizes="(max-width: 900px) 100vw, 60vw")}</div>
+    <div class="img has-photo sq">{photo("frostbox-air", "Nafukovacia ochladzovacia vaňa frostbox. air", sizes="(max-width: 900px) 100vw, 60vw", eager=True, priority=True)}</div>
     <div class="variant-txt">
+      <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / frostbox. air</div>
       <span class="label" style="color:#C9B39E">Nafukovacia vaňa</span>
-      <h2 class="n">frostbox<span class="dot">.</span> air</h2>
+      <h1 class="n">frostbox<span class="dot">.</span> air<span class="h1-kw">Nafukovacia ochladzovacia vaňa</span></h1>
+      <div class="price-row"><span class="price" data-sticky-price>699 € s DPH</span></div>
+      <p style="margin:0;color:#D6D6D6">Samotná vaňa 699 €, chladíš ľadom. Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a> za <b style="color:#fff">2 990 €</b> drží vodu od 3 °C sám, oproti kúpe zvlášť ušetríš 199 €.</p>
+      {delivery_note("frostbox-air")}
+      {choose}
       {pts(["**Nafúkneš ju do 8 minút** ručnou pumpou, po použití ju zbalíš do tašky", "**Pevné steny z drop-stitch materiálu**, dá sa o ne oprieť a vodu izolujú", "**Šikmá strana** slúži ako opierka chrbta", "**Do bytu, na chatu, do šatne aj na event**", "**Overená v Recovery Room by OFF.** na pretekoch a firemných akciách", "**S chladičom Chiller Ultra drží vodu od 3 °C sama**, inak chladíš ľadom"])}
       <ul>{"".join(f"<li><span>{k}</span><span>{v}</span></li>" for k, v in AIR_ROWS)}</ul>
-      <div class="price-row"><span class="price">699 € s DPH</span></div>
-      <p style="margin:0;color:#D6D6D6">Set s chladičom <a href="chiller-ultra.html">Chiller Ultra</a>: <b style="color:#fff">2 990 € s DPH</b>, oproti kúpe zvlášť ušetríš 199 €.</p>
-      {choose}
     </div>
   </div>
 </section>
@@ -972,13 +1006,7 @@ CHILLER_ROWS = [("Chladenie", "3 kW, kompresor 1 HP"), ("Ohrev", "4 kW"), ("Tepl
 
 def chiller_page():
     sizes = '<p class="size-note" style="margin:0">Hodí sa k vaniam frostbox., frostbox. steel a frostbox. air. K vlastnej vani nie je určený. Pripojíš ho hadicami, ktoré dodávame, do 5 minút.</p>'
-    body = f'''<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / Chiller Ultra</div>
-    <h1 class="h1">Chiller Ultra<span class="h1-kw">Chladič k ochladzovacej vani</span></h1>
-  </div>
-</section>
-{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Pripojíš ho do 5 minút** hadicami, ktoré dodávame", "**Ľad už nosiť nemusíš**, vodu schladí sám", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "**Filter a ozón** čistia vodu", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "**Dotykový displej** na nastavenie teploty"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra")}
+    body = f'''{variant("detail", "chiller", "Chiller Ultra", "Chladič a ohrev vody", ["**Pripojíš ho do 5 minút** hadicami, ktoré dodávame", "**Ľad už nosiť nemusíš**, vodu schladí sám", "**300 l vody z 20 na 3 °C za 3,5 hodiny**, potom teplotu drží sám", "**Vie aj ohrievať**, až na 40 °C", "**Filter a ozón** čistia vodu", "**Môže stáť vonku**: krytie IPX5, znesie slnko aj mráz do −10 °C", "**Dotykový displej** na nastavenie teploty"], CHILLER_ROWS, "2 490 € s DPH", "chiller-ultra", extra=sizes, img_photo="chiller-ultra", h="h1", crumbs='<a href="produkty.html">Produkty</a> / <a href="frostbox.html">Chlad</a> / Chiller Ultra')}
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Už máš vaňu<span class="dot">?</span> <span class="grey">Chladič k nej dovezieme, zapojíme a ukážeme ti, ako ho nastaviť.</span></p></div>
 </section>
@@ -1013,24 +1041,20 @@ def bed_page():
                          ("ruby-bed-g3", "Samotná posteľ ruby. bed bez horného panela"),
                          ("ruby-bed-g4", "ruby. bed s horným panelom, pohľad spredu")])
     rows = "".join(f"<li><span>{k}</span><span>{re.sub(r'(?<=\s)([aAiIkKoOsSuUvVzZ]) ', r'\1&nbsp;', v)}</span></li>" for k, v in BED_ROWS)
-    body = f'''<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. bed</div>
-    <h1 class="h1">ruby<span class="dot">.</span> bed<span class="h1-kw">Red light posteľ s horným panelom</span></h1>
-  </div>
-</section>
-<section class="variant" id="bed">
+    body = f'''<section class="variant" id="bed" data-sticky="ruby. bed" data-sticky-action="offer">
   <div class="variant-in">
     <div class="img has-photo sq">{photo("ruby-bed", "Red light posteľ ruby. bed s horným panelom", sizes="(max-width: 900px) 100vw, 60vw", eager=True, priority=True)}</div>
     <div class="variant-txt">
+      <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. bed</div>
       <span class="label" style="color:#C9B39E">Pre štúdiá, fitness a wellness</span>
-      <h2 class="n">ruby<span class="dot">.</span> bed</h2>
+      <h1 class="n">ruby<span class="dot">.</span> bed<span class="h1-kw">Red light posteľ s horným panelom</span></h1>
+      <div class="price-row"><span class="price" data-sticky-price>14 990 € s DPH</span><span class="muted" style="font-size:14px">bez DPH 12 186,99 €</span></div>
+      {delivery_note("ruby-bed")}
+      <a class="btn btn-white btn-lg btn-block" href="pre-firmy.html?produkt=ruby-bed&amp;farba=čierna#dopyt" data-offer-link>Vyžiadať ponuku pre firmu</a>
+      {buy_block(sku="ruby-bed")}
+      <p style="margin:0;color:#8A8A8A;font-size:14px">Ponuka na mieru: pôdorys miesta, doprava, montáž, zaškolenie personálu a&nbsp;servis.</p>
       {pts(["**Svetlo zospodu aj zhora**: posteľ svieti na chrbát, horný panel na hruď a nohy", "**Klient si ľahne a nič nedrží**, za jedno sedenie má svetlo na celom tele", "**9 vlnových dĺžok** od modrej 480&nbsp;nm po blízke infračervené 1060&nbsp;nm", "**Každú vlnovú dĺžku a pulz** nastavíš zvlášť, alebo zvolíš hotovú scénu", "**183,9 mW/cm² na povrchu postele**, najvyššia intenzita v rade ruby.", "**Posteľ aj panel spustíš naraz** z displeja, appky alebo diaľkovým ovládačom", "**Horný panel na stojane s kolieskami** odsunieš, keď posteľ používaš samostatne"])}
       <ul>{rows}</ul>
-      <div class="price-row"><span class="price">14 990 € s DPH</span></div>
-      <p style="margin:0;color:#8A8A8A;font-size:14px">Bez DPH 12 186,99 €. Pre firmy pripravíme ponuku na mieru aj s tréningom personálu.</p>
-      {buy_block(sku="ruby-bed")}
-      <a class="btn btn-beige btn-lg btn-block" href="mailto:daniel@offlab.sk?subject=Ponuka%20ruby.%20bed">Vyžiadať ponuku pre firmu</a>
     </div>
   </div>
 </section>
@@ -1077,13 +1101,7 @@ def bed_page():
 
 
 def glow_page():
-    body = f'''<section class="line-hero" style="padding-bottom:32px">
-  <div style="display:flex;flex-direction:column;gap:16px">
-    <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. glow</div>
-    <h1 class="h1">ruby<span class="dot">.</span> glow<span class="h1-kw">Red light maska na tvár</span></h1>
-  </div>
-</section>
-{variant("detail", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska", ["**Nasadíš, zapneš a oddychuješ**, ruky máš voľné", "**10 minút štyrikrát do týždňa**, podľa výrobcu", "**Bez kábla**, batéria na 40 minút"], [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow")}
+    body = f'''{variant("detail", "mask", 'ruby<span class="dot">.</span> glow', "Red light maska na tvár", ["**Nasadíš, zapneš a oddychuješ**, ruky máš voľné", "**10 minút štyrikrát do týždňa**, podľa výrobcu", "**Bez kábla**, batéria na 40 minút"], [("Vlnové dĺžky", "460, 665, 850 a 1064 nm"), ("Diódy", "236"), ("Režimy", "Glow Boost · Clear Skin"), ("Batéria", "40 min, nabíjanie cez USB 3,5 h"), ("Hmotnosť", "408 g, potravinársky silikón"), ("Ovládanie", "aj na diaľkovom ovládači")], "299 € s DPH", "ruby-glow", extra=GLOW_MODES, img_photo="ruby-glow", h="h1", crumbs='<a href="produkty.html">Produkty</a> / <a href="ruby.html">Svetlo</a> / ruby. glow')}
 <section class="variant"><div class="ruby-chips"><span class="label muted">Panely ruby.</span><div>{"".join(f'<a class="chip" href="{x["slug"]}">{x["name"]}</a>' for x in RUBY_ITEMS if x["kind"] == "panel")}</div></div></section>
 <section class="detail-band" style="padding-bottom:0">
   <div class="l"><p class="statement">Desať minút párkrát do týždňa<span class="dot">.</span> <span class="grey">Toľko zvládneš aj v najnabitejšom týždni.</span></p></div>
@@ -1109,7 +1127,7 @@ def tempo():
   <p>Kompresné nohavice a masážne pištole na doma. Keď máš po tréningu, zápase alebo dlhej ceste ťažké nohy a stuhnuté svaly.</p>
 </section>
 {variant("pro", "pants", 'tempo<span class="dot">.</span> pro', "Kompresné nohavice", ["**8 komôr**, ktoré sa postupne stláčajú od chodidla nahor", "**Jedna riadiaca jednotka** pre obe nohy, ľahneš si a zapneš program", "**Tlak 30 až 260 mmHg**, jednotlivé komory vypneš alebo zosilníš", "**6 programov** a čas od 10 do 90 minút", "**Dotykový displej aj appka** na ovládanie"], [("Komory", "8"), ("Tlak", "30 až 260 mmHg"), ("Programy", "6, čas 10 až 90 min"), ("Ovládanie", "jedna jednotka pre obe nohy, displej a appka"), ("Batéria", "8 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "619 € s DPH", "tempo-pro", dark_img=True, extra=sizes, img_photo="tempo-pro")}
-{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "**Farebný displej aj appka** na ovládanie"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air")}
+{variant("air", "pants_air", 'tempo<span class="dot">.</span> air', "Kompresné nohavice · bezdrôtové", ["**Bez hadíc a káblov**, voľne sa hýbeš, aj na gauči alebo na cestách", "**Vlastná jednotka na každej nohe** so 4 komorami, nastavíš ich zvlášť", "**Tlak 30 až 240 mmHg** a 5 programov", "**Tichý chod pod 45 dB**, pri nich pokojne pozeráš film", "**Farebný displej aj appka** na ovládanie"], [("Komory", "4 na každej nohe"), ("Tlak", "30 až 240 mmHg"), ("Programy", "5"), ("Ovládanie", "dve samostatné jednotky, displej a appka"), ("Hlučnosť", "pod 45 dB"), ("Batéria", "4 a viac sedení po 15 min"), ("Veľkosti", "M · L")], "549 € s DPH", "tempo-air", dark_img=True, extra=sizes, img_photo="tempo-air", refs=refs_for("tempo.html#air"))}
 {variant("beat", "gun", 'tempo<span class="dot">.</span> beat', "Masážna pištoľ · hot &amp; cold", ["**Hot &amp; cold hlavica**: teplo pred tréningom na rozohriatie, chlad po ňom na upokojenie svalu", "**Chlad 20, 15 alebo 10 °C**, modré svetlo na hlavici", "**Teplo 42, 46 alebo 50 °C**, červené svetlo na hlavici", "**Teplo, chlad aj vibrácie zapneš zvlášť** alebo spolu, každé sa po 15 minútach samo vypne", "**5 rýchlostí a 5 nadstavcov** na lýtka, stehná, chrbát aj chodidlá"], [("Chlad", "20 / 15 / 10 °C"), ("Teplo", "42 / 46 / 50 °C"), ("Rýchlosti", "5, 1 800 až 3 000 ot./min"), ("Nadstavce", "5 vrátane hot &amp; cold hlavice"), ("Výkon", "35 W, bezuhlíkový motor"), ("Batéria", "2 400 mAh: masáž 3 až 4 h, chlad 3 až 4 h, teplo 8 až 9 h"), ("Nabíjanie", "USB-C, 4 až 6 h"), ("Hmotnosť", "776 g"), ("Rozmery", "202 × 169 × 52 mm")], "219 € s DPH", "tempo-beat", dark_img=True, img_photo="tempo-beat")}
 {variant("beat-mini", "gun_mini", 'tempo<span class="dot">.</span> beat mini', "Masážna pištoľ · na cesty", ["**Kompaktná a bez kábla**, zmestí sa do tašky na tréning aj do kufra", "**Batéria až na 8 hodín** masáže, dva články po 2&nbsp;000&nbsp;mAh", "**Nabíjaš ju cez USB-C** ako telefón, netreba vlastnú nabíjačku", "**4 rýchlosti a 4 nadstavce** na lýtka, stehná, chrbát aj plecia", "**Bezuhlíkový motor** s amplitúdou 6&nbsp;mm"], [("Rýchlosti", "4"), ("Nadstavce", "4"), ("Amplitúda", "6 mm"), ("Motor", "bezuhlíkový"), ("Batéria", "2 × 2 000 mAh, 7,4 V, až 8 h"), ("Nabíjanie", "USB-C"), ("Hmotnosť", "840 g"), ("Farba", "čierna")], "119 € s DPH", "tempo-beat-mini", dark_img=True, img_photo="tempo-beat-mini")}
 <section class="detail-band" style="padding-bottom:0">

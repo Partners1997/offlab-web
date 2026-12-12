@@ -847,3 +847,71 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
   [iLen, iPrice, iN, iD].forEach(function(el){ el.addEventListener('input', calc); });
   calc();
 })();
+
+/* spodná lišta s cenou a nákupom, keď hlavné tlačidlo zmizne nad obrazovkou */
+(function(){
+  var blocks = [].slice.call(document.querySelectorAll('[data-sticky]')); if(!blocks.length) return;
+  var shop = (window.OFFLAB_SHOP || {}).products || {};
+  function eur(c){ var s = (c / 100).toFixed(2).replace('.', ','); s = s.replace(/,00$/, ''); return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €'; }
+  /* zmena variantu: cena a odkaz na ponuku */
+  blocks.forEach(function(b){
+    var price = b.querySelector('[data-sticky-price]');
+    b.querySelectorAll('select[data-sku]').forEach(function(sel){
+      sel.addEventListener('change', function(){ var p = shop[sel.value]; if(p && price) price.textContent = eur(p.price) + ' s DPH'; });
+    });
+    var offer = b.querySelector('[data-offer-link]');
+    var color = b.querySelector('select[data-opt="farba"]');
+    if(offer && color) color.addEventListener('change', function(){ offer.href = offer.href.replace(/farba=[^&#]*/, 'farba=' + encodeURIComponent(color.value)); });
+  });
+  var bar = document.createElement('div');
+  bar.className = 'sbar'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Rýchly nákup');
+  bar.innerHTML = '<div class="sbar-t"><b data-sb-name></b><span data-sb-price></span></div><div class="sbar-a" data-sb-actions></div>';
+  document.body.appendChild(bar);
+  var footer = document.querySelector('.site-footer'), cur = null, ticking = false;
+  function trigger(b){ return b.querySelector('[data-offer-link]') || b.querySelector('[data-add]'); }
+  function name(b){
+    var src = b.getAttribute('data-sticky-name-from'), n = src ? (document.querySelector(src) || {}).textContent : b.getAttribute('data-sticky');
+    var extra = [];
+    b.querySelectorAll('[data-buy] select').forEach(function(s){ var o = s.options[s.selectedIndex]; if(o) extra.push(o.textContent.split(' · ')[0]); });
+    var col = b.querySelector('[data-color][aria-pressed="true"]'); var cf = b.querySelector('[data-color-field]');
+    if(col && !(cf && cf.hidden)) extra.push(col.textContent.trim());
+    return (n || '').trim() + (extra.length ? ' · ' + extra.join(' · ') : '');
+  }
+  function actions(b){
+    var a = b.getAttribute('data-sticky-action') || 'cart', box = bar.querySelector('[data-sb-actions]'); box.innerHTML = '';
+    if(a === 'offer'){
+      var l = document.createElement('a'); l.className = 'btn btn-white'; l.textContent = 'Vyžiadať ponuku'; l.href = b.querySelector('[data-offer-link]').href; box.appendChild(l); return;
+    }
+    if(a === 'cart-try'){
+      var t = b.querySelector('a.btn-beige'); if(t){ var tl = document.createElement('a'); tl.className = 'btn btn-outline'; tl.textContent = 'Vyskúšať'; tl.href = t.href; tl.target = '_blank'; tl.rel = 'noopener'; box.appendChild(tl); }
+    }
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-white'; btn.textContent = 'Do košíka';
+    btn.addEventListener('click', function(){
+      var add = b.querySelector('[data-add]'); if(!add) return; add.click();
+      setTimeout(function(){ var m = b.querySelector('[data-buy-msg]'); if(m && m.textContent){ var p = bar.querySelector('[data-sb-price]'); var old = p.textContent; p.textContent = m.textContent; setTimeout(function(){ p.textContent = old; }, 2600); } }, 250);
+    });
+    box.appendChild(btn);
+  }
+  function update(){
+    ticking = false;
+    var vh = window.innerHeight, pick = null;
+    if(!(footer && footer.getBoundingClientRect().top < vh)){
+      blocks.forEach(function(b){
+        var t = trigger(b); if(!t) return;
+        var tr = t.getBoundingClientRect(), br = b.getBoundingClientRect();
+        if(tr.bottom < 0 && br.bottom > vh * 0.5) pick = b;
+      });
+    }
+    if(document.activeElement && document.activeElement.closest && document.activeElement.closest('form, select, input, textarea')) pick = null;
+    if(pick){
+      if(pick !== cur){ cur = pick; actions(pick); }
+      bar.querySelector('[data-sb-name]').textContent = name(pick);
+      var pr = pick.querySelector('[data-sticky-price]'); bar.querySelector('[data-sb-price]').textContent = pr ? pr.textContent.replace(' s DPH', '') + ' s DPH' : '';
+      if(bar.hidden){ bar.hidden = false; document.body.classList.add('has-sbar'); }
+    } else if(!bar.hidden){ bar.hidden = true; document.body.classList.remove('has-sbar'); cur = null; }
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive: true});
+  window.addEventListener('resize', update);
+  document.addEventListener('click', function(e){ if(e.target.closest && e.target.closest('[data-model],[data-color]')) setTimeout(function(){ cur = null; update(); }, 50); });
+  update();
+})();
