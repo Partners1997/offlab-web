@@ -172,17 +172,17 @@ export default {
    "note": "V cene. Termín dohodneme telefonicky."
   },
   "packeta-point": {
-   "name": "Packeta – výdajné miesto alebo Z-BOX",
+   "name": "Packeta: výdajné miesto alebo Z-BOX",
    "price": 390,
    "note": "Doručenie zvyčajne do 2 pracovných dní."
   },
   "packeta-home": {
-   "name": "Packeta – kuriér domov",
+   "name": "Packeta: kuriér domov",
    "price": 590,
    "note": "Doručenie zvyčajne do 2 pracovných dní."
   },
   "pickup": {
-   "name": "Osobný odber – OFF. Studio Banská Bystrica",
+   "name": "Osobný odber: OFF. Studio Banská Bystrica",
    "price": 0,
    "note": "Ozveme sa, keď bude tovar pripravený."
   }

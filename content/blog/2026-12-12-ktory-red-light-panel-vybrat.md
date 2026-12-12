@@ -29,7 +29,7 @@ Ceny sú s DPH. Panely RL PRO 1000 a väčšie dovezieme a nainštalujeme.
 
 **Chceš celé telo za jedno sedenie.** Od RL PRO 1000 vyššie stojíš pred panelom a svetlo ťa pokryje takmer celého. Rozdiel medzi 1000 a 1200 je v dĺžke: ak máš nad 180 cm alebo chceš svetlo aj na chodidlá, ber 1200. RL PRO 2000 je širší, osvieti aj ruky po stranách a hodí sa pre viac ľudí v domácnosti, fitko alebo štúdio.
 
-**Kedy sa oplatí priplatiť.** Väčší panel ti neskráti čas na jednu partiu, ale ušetrí otáčanie a sedenia navyše. Ak by si s menším panelom svietil postupne na chrbát, nohy a trup, väčší to zvládne naraz za 10 minút.
+Väčší panel jednu partiu nenasvieti rýchlejšie. Priplatíš si za to, že sa nemusíš otáčať. Kto by s menším panelom svietil postupne na chrbát, nohy a trup, s väčším to zvládne naraz za 10 minút.
 
 ## Stojan alebo stena
 

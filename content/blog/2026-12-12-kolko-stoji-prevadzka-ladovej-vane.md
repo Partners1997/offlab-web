@@ -6,15 +6,11 @@ description: Elektrina za čerpadlo a chladič, výmena filtrov a od čoho závi
 category: Otužovanie
 product: frostbox
 ---
-Pri ľadovej vani s chladičom sa ľudia najčastejšie pýtajú dve veci: koľko stojí a koľko ju potom stojí mať zapnutú. Druhá otázka je pri rozhodovaní dôležitejšia, ako sa zdá, lebo vaňu platíš raz, ale elektrinu a filtre každý mesiac. Nižšie je výpočet pre frostbox. s chladičom Chiller Ultra pri bežnom domácom používaní.
+Pri ľadovej vani s chladičom sa ľudia pýtajú hlavne na cenu vane. Vaňu ale platíš raz, elektrinu a filtre každý mesiac, preto sa oplatí vedieť aj to, koľko ťa stojí mať ju zapnutú. Nižšie je výpočet pre frostbox. s chladičom Chiller Ultra pri bežnom domácom používaní.
 
 ## Z čoho sa náklady skladajú
 
-Mesačnú prevádzku tvoria tri položky:
-
-- **Čerpadlo a filtrácia.** Čerpadlo poháňa vodu cez filter a beží nonstop. Má príkon približne 120 W.
-- **Chladenie.** Chladič beží, len kým vodu schladí na nastavenú teplotu. Pri chladení minie približne 1 kWh za hodinu.
-- **Filtre.** Papierový filter 20 µm meníš pri domácom používaní raz až dvakrát za mesiac. Jeden stojí 15,90 € s DPH.
+Mesačné náklady tvorí elektrina za čerpadlo a chladič a výmena filtrov. Čerpadlo s príkonom približne 120 W poháňa vodu cez filter a beží nonstop. Chladič sa zapína, len kým vodu schladí na nastavenú teplotu, a vtedy minie približne 1 kWh za hodinu. Papierový filter 20 µm pri domácom používaní meníš raz až dvakrát za mesiac a jeden stojí 15,90 € s DPH.
 
 Vodu do vane nenapúšťaš každý týždeň. Filter a ozón ju udržia čistú, takže väčšina domácností ju mení len niekoľkokrát do roka.
 
@@ -36,13 +32,13 @@ Ide o výpočet z príkonu zariadení, nie o meranie elektromerom. Skutočná sp
 
 ## Čo spotrebu zvyšuje a čo znižuje
 
-**Teplota okolia.** V lete na terase chladič beží dlhšie, v zime v pivnici alebo garáži kratšie. Vaňa v chladnej miestnosti má prirodzene nižšiu spotrebu.
+Najviac rozhoduje, kde vaňa stojí. V lete na terase chladič beží dlhšie, v pivnici alebo garáži v zime kratšie.
 
-**Termokryt.** Zakrytá vaňa drží chlad oveľa lepšie a do vody nepadá lístie ani prach. Kryt na mieru je v cene každej frostbox, používaj ho vždy, keď vo vani nie si.
+Veľa ušetrí termokryt. Zakrytá vaňa drží chlad oveľa lepšie a nepadá do nej lístie ani prach. Kryt na mieru je v cene každej frostbox, tak ho daj na vaňu vždy, keď v nej nie si.
 
-**Nastavená teplota.** Každý stupeň dole znamená dlhší chod chladiča. Ak ti stačí 8 °C, nenastavuj 3 °C.
+Každý stupeň dole znamená dlhší chod chladiča. Ak ti stačí 8 °C, nenastavuj 3 °C.
 
-**Počet ľudí.** Každé ponorenie vodu trochu ohreje. Doma je to zanedbateľné, vo fitku s desiatkami ľudí denne treba rátať s dlhším chladením.
+Spotrebu zvyšuje aj počet ľudí, lebo každé ponorenie vodu trochu ohreje. Doma je to zanedbateľné, vo fitku s desiatkami ľudí denne rátaj s dlhším chladením.
 
 ## Spočítaj si to sám
 

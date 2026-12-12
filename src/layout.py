@@ -107,7 +107,7 @@ def header(active=""):
       <a href="pre-firmy.html"{cur("firmy")}>Pre firmy</a>
       <a href="poukazy.html"{cur("poukazy")}>Poukazy</a>
     </nav>
-    <a class="logo" href="index.html" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"></a>
+    <a class="logo" href="index.html" aria-label="OFF. Lab, domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205"></a>
     <div class="header-right">
       <a class="btn btn-white cart-btn" href="kosik.html" aria-label="Košík, položiek: 0" data-cart-link>Košík <span class="cart-count" data-cart-count>0</span></a>
       <a class="link" href="ucet.html"{cur("ucet")}>Účet</a>
@@ -139,7 +139,7 @@ def header(active=""):
 </header>
 <div class="mobile-menu" id="mobilne-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-mobile>
   <div class="mobile-top">
-    <a class="logo" href="index.html" aria-label="OFF. Lab — domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205" style="height:28px;width:auto"></a>
+    <a class="logo" href="index.html" aria-label="OFF. Lab, domov"><img src="assets/img/logo-offlab.png" alt="OFF. Lab" width="750" height="205" style="height:28px;width:auto"></a>
     <button class="burger" style="display:inline-flex" type="button" aria-label="Zavrieť menu" data-mobile-close>{CLOSE}</button>
   </div>
   <div class="mobile-body">

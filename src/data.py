@@ -153,9 +153,9 @@ SHOP = {
     },
     "shipping": {
         "install":       {"name": "Dovoz a inštalácia", "price": 0,   "note": "V cene. Termín dohodneme telefonicky."},
-        "packeta-point": {"name": "Packeta – výdajné miesto alebo Z-BOX", "price": 390, "note": "Doručenie zvyčajne do 2 pracovných dní."},
-        "packeta-home":  {"name": "Packeta – kuriér domov", "price": 590, "note": "Doručenie zvyčajne do 2 pracovných dní."},
-        "pickup":        {"name": "Osobný odber – OFF. Studio Banská Bystrica", "price": 0, "note": "Ozveme sa, keď bude tovar pripravený."},
+        "packeta-point": {"name": "Packeta: výdajné miesto alebo Z-BOX", "price": 390, "note": "Doručenie zvyčajne do 2 pracovných dní."},
+        "packeta-home":  {"name": "Packeta: kuriér domov", "price": 590, "note": "Doručenie zvyčajne do 2 pracovných dní."},
+        "pickup":        {"name": "Osobný odber: OFF. Studio Banská Bystrica", "price": 0, "note": "Ozveme sa, keď bude tovar pripravený."},
     },
     "pickup_address": "Sládkovičova 27A, 974 05 Banská Bystrica",
     "packeta_api_key": "549916cd8e424ed6",   # verejný kľúč pre výber výdajného miesta

@@ -569,7 +569,7 @@ def from_blog(product):
     return f'<section class="from-blog"><div style="padding:0 var(--pad)"><span class="label muted">Z blogu</span></div><div class="post-list">{links}</div></section>\n'
 
 
-FAQ_FROSTBOX_LD = '<script type="application/ld+json">' + '{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ako vybrať ochladzovaciu vaňu domov?", "acceptedAnswer": {"@type": "Answer", "text": "Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití."}}, {"@type": "Question", "name": "Aký je rozdiel medzi modelmi frostbox.?", "acceptedAnswer": {"@type": "Answer", "text": "frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery každého modelu nájdeš vyššie pri výbere."}}, {"@type": "Question", "name": "Potrebujem na vaňu niečo špeciálne?", "acceptedAnswer": {"@type": "Answer", "text": "Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene."}}, {"@type": "Question", "name": "Aká teplota je na otužovanie najlepšia?", "acceptedAnswer": {"@type": "Answer", "text": "Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku Ako začať s ľadovou vaňou."}}, {"@type": "Question", "name": "Aká je záruka a dá sa vaňa vyskúšať?", "acceptedAnswer": {"@type": "Answer", "text": "Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň."}}]}' + '</script>\n'
+FAQ_FROSTBOX_LD = '<script type="application/ld+json">' + '{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Ako vybrať ochladzovaciu vaňu domov?", "acceptedAnswer": {"@type": "Answer", "text": "Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití."}}, {"@type": "Question", "name": "Aký je rozdiel medzi modelmi frostbox.?", "acceptedAnswer": {"@type": "Answer", "text": "frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery a cenu každého modelu nájdeš vyššie v porovnaní."}}, {"@type": "Question", "name": "Potrebujem na vaňu niečo špeciálne?", "acceptedAnswer": {"@type": "Answer", "text": "Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene."}}, {"@type": "Question", "name": "Aká teplota je na otužovanie najlepšia?", "acceptedAnswer": {"@type": "Answer", "text": "Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku Ako začať s ľadovou vaňou."}}, {"@type": "Question", "name": "Aká je záruka a dá sa vaňa vyskúšať?", "acceptedAnswer": {"@type": "Answer", "text": "Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň."}}]}' + '</script>\n'
 
 FB_META = {
     "frostbox": ("Ochladzovacia vaňa s chladičom frostbox. | OFF. Lab", "frostbox. drží 3 °C aj v lete. Ochladzovacia vaňa s chladičom, filtráciou a ozónom. 4 pevné modely a nafukovacia air. Používa ju OFF. Studio aj slovenská futbalová reprezentácia.", "Ochladzovacia vaňa s chladičom"),
@@ -608,7 +608,7 @@ def frostbox(mid="frostbox"):
     <div style="display:flex;flex-direction:column;gap:14px">
       <div class="label crumbs"><a href="produkty.html">Produkty</a> / <a href="produkty.html?rad=frostbox">Chlad</a></div>
       <h1 class="pdp-title"><span data-m-name>{m0js["nameHtml"]}</span><span class="h1-kw">{FB_META[mid][2]}</span></h1>
-      <div class="pdp-tags label"><span>3–40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
+      <div class="pdp-tags label"><span>3 až 40 °C</span><span aria-hidden="true">•</span><span>s chladičom</span></div>
       <div class="price-row"><span class="price" data-m-price data-sticky-price>{m0["price"]}</span><span class="muted" style="font-size:14px" data-m-price-note>{m0["price_note"]}</span></div>
       {delivery_note("frostbox")}
     </div>
@@ -617,7 +617,7 @@ def frostbox(mid="frostbox"):
       <div class="swatches">{model_btns}<a class="model-btn model-link" href="frostbox-air.html"><span class="box has-thumb"><img src="assets/img/frostbox-air-700.webp" alt="" width="96" height="96" loading="lazy" decoding="async"></span>air <small>od 699 €</small></a></div>
     </fieldset>
     <fieldset data-color-field>
-      <legend class="label">Farba — <span data-color-name>Biela</span></legend>
+      <legend class="label">Farba: <span data-color-name>Biela</span></legend>
       <div class="swatches" style="gap:8px">
         <button type="button" class="chip" data-color="biela" aria-pressed="true"><span class="sw" style="background:#fff;color:#000" aria-hidden="true"></span>Biela</button>
         <button type="button" class="chip" data-color="cierna" aria-pressed="false"><span class="sw" style="background:#000" aria-hidden="true"></span>Čierna</button>
@@ -675,7 +675,6 @@ def frostbox(mid="frostbox"):
 
 <section class="detail-band">
   <div class="l">
-    <p class="statement">Chlad bez príprav<span class="dot">.</span> <span class="grey">Chladič drží nastavenú teplotu sám, ty len vojdeš do vody. Po troch minútach máš čistú hlavu.</span></p>
     <p class="warn">Pri ochoreniach srdca, vysokom tlaku alebo v tehotenstve sa pred použitím poraď s lekárom. Produkty nie sú zdravotnícke pomôcky.</p>
   </div>
   <div class="r">
@@ -747,7 +746,7 @@ def frostbox(mid="frostbox"):
   <div class="list" style="padding-top:0">
     <h2 class="h2" style="width:100%;max-width:500px">Stavaný na každý deň<span class="dot">.</span></h2>
     {feature(fill("studio", "Ochladzovacia vaňa frostbox. a infrasauna v OFF. Studio", 900, 1600, 1600, 1067), ICON_CHECK, "Overené v štúdiu", "To isté vybavenie používame v OFF. Studio každý deň.")}
-    {feature(fill("frostbox-g3", "frostbox. s termokrytom nainštalovaná v záhradnom domčeku"), ICON_PIN, "Dovezieme a nainštalujeme", "Doručenie, inštalácia a servis zo Slovenska. Ty riešiš len to, kde bude stáť.")}
+    {feature(fill("frostbox-g3", "frostbox. s termokrytom nainštalovaná v záhradnom domčeku"), ICON_PIN, "Dovezieme a nainštalujeme", "Vaňu privezieme, zapojíme a ukážeme ti nastavenie. Servis máš zo Slovenska.")}
   </div>
 </section>
 
@@ -764,7 +763,7 @@ def frostbox(mid="frostbox"):
     <h2 class="h2-xl">Ochladzovacia vaňa s chladičom domov<span class="dot">.</span></h2>
     <p>Ochladzovacia vaňa je vaňa na otužovanie, v ktorej sa ponoríš po krk do studenej vody. Rozdiel medzi lacným sudom a vaňou na roky robí chladič. Bez neho voda v lete hreje a v zime zamŕza a ty nosíš ľad. frostbox. drží nastavenú teplotu od 3 do 40 °C celý rok, vodu čistí filter a ozón a vaňa je pripravená vždy, keď prídeš. Rovnaké vane používame v OFF. Studio a stoja aj pri slovenskej futbalovej a hokejovej reprezentácii.</p>
   </div>
-  <div class="acc"><details><summary>Ako vybrať ochladzovaciu vaňu domov?<span class="pm">{PLUS}</span></summary><p>Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití.</p></details><details><summary>Aký je rozdiel medzi modelmi frostbox.?<span class="pm">{PLUS}</span></summary><p>frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery každého modelu nájdeš vyššie pri výbere.</p></details><details><summary>Potrebujem na vaňu niečo špeciálne?<span class="pm">{PLUS}</span></summary><p>Stačí rovná plocha a bežná zásuvka. Vaňu dovezieme, zapojíme a ukážeme ti, ako ju používať. Dovoz a inštalácia sú v cene.</p></details><details><summary>Aká teplota je na otužovanie najlepšia?<span class="pm">{PLUS}</span></summary><p>Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku <a href="ako-zacat-s-ladovou-vanou.html">Ako začať s ľadovou vaňou</a>.</p></details><details><summary>Aká je záruka a dá sa vaňa vyskúšať?<span class="pm">{PLUS}</span></summary><p>Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio, kde ju používame každý deň.</p></details></div>
+  <div class="acc"><details><summary>Ako vybrať ochladzovaciu vaňu domov?<span class="pm">{PLUS}</span></summary><p>Rozhodujú tri veci: chladič, filtrácia a miesto. Vaňa bez chladiča je len sud, do ktorého musíš nosiť ľad a v lete sa ti ohreje. Všetky modely frostbox. majú chladič, ktorý drží vodu od 3 do 40 °C, a filtráciu s ozónom, takže vodu nemeníš po každom použití.</p></details><details><summary>Aký je rozdiel medzi modelmi frostbox.?<span class="pm">{PLUS}</span></summary><p>frostbox. a frostbox. steel majú samostatný chladič Chiller Ultra vedľa vane. frostbox. pro a frostbox. steel pro majú chladič zabudovaný. Kompozitné modely sú biele alebo čierne, steel modely sú z nerezu. Rozmery a cenu každého modelu nájdeš vyššie v porovnaní.</p></details><details><summary>Potrebujem na vaňu niečo špeciálne?<span class="pm">{PLUS}</span></summary><p>Rovnú a pevnú plochu a zásuvku 230 V, 16 A s uzemnením a prúdovým chráničom. Ostatné nájdeš vyššie v časti Kam ju postavíš. Dovoz a inštalácia sú v cene.</p></details><details><summary>Aká teplota je na otužovanie najlepšia?<span class="pm">{PLUS}</span></summary><p>Začiatočníkom odporúčame 12 až 15 °C na 1 až 2 minúty a postupne pridávať. Podrobný postup na prvý mesiac nájdeš v článku <a href="ako-zacat-s-ladovou-vanou.html">Ako začať s ľadovou vaňou</a>.</p></details><details><summary>Aká je záruka a dá sa vaňa vyskúšať?<span class="pm">{PLUS}</span></summary><p>Záruka je 2 roky. Vaňu si môžeš vyskúšať v OFF. Studio v Banskej Bystrici.</p></details></div>
 </section>
 {from_blog("frostbox")}{cta_band()}
 '''
@@ -882,11 +881,11 @@ def ruby_item(it):
     delivery = "Dovoz a inštalácia v cene" if install else "Packeta alebo osobný odber v Banskej Bystrici"
     if it["kind"] == "panel":
         sp = RUBY_SPECS[sku]
-        rows = [("Rozmer", sp["dims"]), ("Počet LED", f'{sp["leds"]:,}'.replace(",", " ")), ("Intenzita", f'≥ {sp["irr"]} mW/cm² na 15 cm'), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "displej, appka, ovládač"), ("Záruka", "2 roky"), ("Doručenie", delivery)]
+        rows = [("Rozmer", sp["dims"]), ("Počet LED", f'{sp["leds"]:,}'.replace(",", " ")), ("Intenzita", f'≥ {sp["irr"]} mW/cm² na 15 cm'), ("Vlnové dĺžky", "8, od 630 do 1060 nm"), ("Ovládanie", "displej, appka, ovládač"), ("Záruka", "2 roky")]
         st = next(x for x in RUBY_ITEMS if x["sku"] == it["stand"])
         both = eur(SHOP["products"][sku]["price"] + SHOP["products"][st["sku"]]["price"])
-        extra = f'''<div class="combo"><p style="margin:0;color:#BDBDBD">Panel so stojanom <a href="{st["slug"]}">{st["name"]}</a> ({st["price"]}) spolu <b style="color:#fff">{both} s DPH</b>.</p>
-      <div class="buy buy-card" data-buy data-sku="{st["sku"]}"><button class="btn btn-outline" type="button" data-add>Pridať aj stojan {st["name"]}</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>'''
+        extra = f'''<div class="combo"><p style="margin:0;color:#BDBDBD">Panel so stojanom <a href="{st["slug"]}">{st["name"].replace("Stojan ", "")}</a> ({st["price"]}) spolu <b style="color:#fff">{both} s DPH</b>.</p>
+      <div class="buy buy-card" data-buy data-sku="{st["sku"]}"><button class="btn btn-outline" type="button" data-add>Pridať aj stojan {st["name"].replace("Stojan ", "")}</button><p class="buy-msg" role="status" aria-live="polite" data-buy-msg></p></div></div>'''
         tag = "Red light panel"
     else:
         rows = [("Určený", it["size"]), ("Poloha panelu", "zvislo aj vodorovne, otáčanie o 360°"), ("Výška", "elektricky, ovládačom" if sku == "ms-300-pro" else "nastaviteľná ručne"), ("Doručenie", delivery)]
@@ -1487,11 +1486,11 @@ def privacy():
   <p>Meno, e-mail, telefón, mesto a text poznámky. Používame ich len na odpoveď na tvoj dopyt. Ak sa nedohodneme na kúpe, údaje vymažeme najneskôr do 12 mesiacov.</p>
   <h2>Kto sa k údajom dostane</h2>
   <ul>
-    <li>Stripe Payments Europe, Limited (Írsko) – spracúva platby a posiela potvrdenia a faktúry. Údaje o karte vidí len Stripe, my nie.</li>
-    <li>Packeta Slovakia s. r. o. – ak zvolíš doručenie cez Packetu, dostane meno, telefón, e-mail a adresu alebo výdajné miesto.</li>
-    <li>Sendinblue SAS / Brevo (Francúzsko) – posiela e-maily k objednávke (potvrdenie, zmena stavu, odoslanie), kódy darčekových poukazov, potvrdenie o odstúpení od zmluvy, prihlasovacie odkazy do klientskej zóny a novinky tým, ktorí s nimi súhlasili.</li>
-    <li>PostHog Cloud EU (servery v Nemecku) – anonymné meranie návštevnosti webu bez cookies. Nezbiera meno, e-mail ani telefón a IP adresu neukladá.</li>
-    <li>Netlify, Inc. (USA) – prevádzkuje web a ukladá záznamy objednávok, dopytov a odstúpení od zmluvy. Prenos do USA prebieha na základe rámca ochrany osobných údajov EÚ – USA a štandardných zmluvných doložiek.</li>
+    <li>Stripe Payments Europe, Limited (Írsko): spracúva platby a posiela potvrdenia a faktúry. Údaje o karte vidí len Stripe, my nie.</li>
+    <li>Packeta Slovakia s. r. o.: ak zvolíš doručenie cez Packetu, dostane meno, telefón, e-mail a adresu alebo výdajné miesto.</li>
+    <li>Sendinblue SAS / Brevo (Francúzsko): posiela e-maily k objednávke (potvrdenie, zmena stavu, odoslanie), kódy darčekových poukazov, potvrdenie o odstúpení od zmluvy, prihlasovacie odkazy do klientskej zóny a novinky tým, ktorí s nimi súhlasili.</li>
+    <li>PostHog Cloud EU (servery v Nemecku): anonymné meranie návštevnosti webu bez cookies. Nezbiera meno, e-mail ani telefón a IP adresu neukladá.</li>
+    <li>Netlify, Inc. (USA): prevádzkuje web a ukladá záznamy objednávok, dopytov a odstúpení od zmluvy. Prenos do USA prebieha na základe rámca ochrany osobných údajov EÚ – USA a štandardných zmluvných doložiek.</li>
   </ul>
   <p>Údaje nepredávame a nepoužívame na reklamu.</p>
   <h2>Tvoje práva</h2>
@@ -1817,15 +1816,15 @@ def about():
   <div class="about-text">
     <span class="label muted">O nás</span>
     <h1 class="h2-xl">Najprv štúdio. Potom domov<span class="dot">.</span></h1>
-    <p>Na Slovensku sme rozbehli sieť štúdií kontrastnej terapie OFF. Ľudia k nám chodili na chlad, teplo a svetlo a čoraz častejšie sa pýtali, či sa to dá mať aj doma. Chceli to robiť pravidelne, nie len keď sa im podarí prísť.</p>
-    <p>Tak vznikol OFF. Lab. Od roku 2023 predávame to isté vybavenie, ktoré používame v štúdiách každý deň: ochladzovacie vane frostbox., red light panely ruby. a regeneráciu tempo. Nič, čo by sme sami neskúsili na sebe a na klientoch.</p>
+    <p>Na Slovensku sme rozbehli sieť štúdií kontrastnej terapie OFF. Ľudia k nám chodili na chlad, teplo a svetlo a čoraz častejšie sa pýtali, či sa to dá mať aj doma. Chceli to robiť pravidelne, aj v týždňoch, keď do štúdia neprídu.</p>
+    <p>Tak vznikol OFF. Lab. Od roku 2023 predávame to isté vybavenie, ktoré používame v štúdiách každý deň: ochladzovacie vane frostbox., red light panely ruby. a regeneráciu tempo. Predávame len to, čo sme vyskúšali na sebe a na klientoch.</p>
   </div>
   <div class="about-photo"><picture class="photo"><source type="image/webp" srcset="assets/img/studio-900.webp 900w, assets/img/studio-1600.webp 1600w" sizes="(max-width: 900px) 100vw, 45vw"><img src="assets/img/studio-1600.jpg" srcset="assets/img/studio-900.jpg 900w, assets/img/studio-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 45vw" alt="Interiér OFF. Studio" width="1600" height="1067" fetchpriority="high" decoding="async"></picture></div>
 </section>
 <section class="about-block">
   <span class="label muted">Kto za tým stojí</span>
   <h2 class="h2-xl">Sme športovci<span class="dot">.</span></h2>
-  <p class="muted" style="max-width:640px">Všetci traja sme vyrástli vo futbale. Regenerácia bola pre nás súčasť práce dávno predtým, než sa z nej stala móda. Dnes sa štúdiám aj OFF. Lab venujeme všetci aktívne a rovnaký prístup dávame do všetkého, čo predávame.</p>
+  <p class="muted" style="max-width:640px">Všetci traja sme vyrástli vo futbale. Regenerácia bola pre nás súčasť práce dávno predtým, než sa z nej stala móda. Dnes všetci traja pracujeme v štúdiách aj v OFF. Lab.</p>
   <div class="team-grid">{cards}</div>
 </section>
 <section class="about-block">
@@ -1834,7 +1833,7 @@ def about():
     <div><h3>Overené v štúdiu</h3><p>Každý produkt najprv beží v OFF. Studio pod dennou záťažou. Až potom ho ponúkneme domov.</p></div>
     <div><h3>Vyskúšaj pred kúpou</h3><p>Vaňu aj red light si môžeš vyskúšať v štúdiu. Poradíme ti s modelom, veľkosťou aj miestom.</p></div>
     <div><h3>Pre domov aj kluby</h3><p>Naše vybavenie používajú domácnosti, fitness centrá, kluby aj slovenská futbalová a hokejová reprezentácia. <a href="realizacie.html">Pozri realizácie</a>.</p></div>
-    <div><h3>Vysvetľujeme podľa štúdií</h3><p>Na <a href="blog.html">blogu</a> píšeme, čo hovorí výskum a čo vidíme v praxi. Bez sľubov, ktoré veda nepodporuje.</p></div>
+    <div><h3>Vysvetľujeme podľa štúdií</h3><p>Na <a href="blog.html">blogu</a> píšeme, čo hovorí výskum a čo vidíme v praxi, a nesľubujeme viac, než štúdie ukazujú.</p></div>
   </div>
 </section>
 <section class="about-block about-company">
