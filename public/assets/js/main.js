@@ -250,6 +250,16 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
     if (p.get('model')) extra.push('Model: ' + p.get('model'));
     if (p.get('farba')) extra.push('Farba: ' + p.get('farba'));
     if (note && extra.length && !note.value) note.value = extra.join(', ') + '\n';
+    var names = {'ruby-bed': 'ruby. bed', 'frostbox': 'frostbox.', 'ruby': 'ruby. panel', 'ruby-glow': 'ruby. glow', 'tempo-pro': 'tempo. pro', 'tempo-air': 'tempo. air', 'tempo-beat': 'tempo. beat', 'tempo-beat-mini': 'tempo. beat mini'};
+    var hp = form.querySelector('[data-prefill-product]');
+    if (hp && prod && prod !== 'firma') {
+      var label = (names[prod] || prod) + (p.get('model') ? ' · ' + p.get('model') : '') + (p.get('farba') ? ' · ' + p.get('farba') : '');
+      hp.value = label;
+      var sh = form.querySelector('[data-prefill-show]'); if (sh) { sh.textContent = 'Dopyt na: ' + label; sh.hidden = false; }
+    }
+    var typSel = form.querySelector('[data-prefill-typ]');
+    if (typSel && p.get('typ')) typSel.value = p.get('typ');
+    window.__setTyp = function (v) { if (typSel && !typSel.value) typSel.value = v; };
 
     var err = form.querySelector('[data-form-error]');
     form.addEventListener('submit', function (e) {
@@ -259,6 +269,7 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
       var msg = '';
       if (!email.value && !phone.value) msg = 'Napíš nám e-mail alebo telefón, nech sa ti vieme ozvať.';
       else if (email.value && !email.checkValidity()) msg = 'Skontroluj, prosím, e-mail.';
+      else if (form.querySelector('select[name="typ"]') && !form.querySelector('select[name="typ"]').value) msg = 'Vyber typ prevádzky, nech vieme, čo navrhnúť.';
       else if (consent && !consent.checked) msg = 'Potvrď, prosím, súhlas so spracovaním údajov.';
       if (msg) {
         e.preventDefault();
@@ -268,16 +279,18 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
       /* Netlify Forms: odoslanie bez opustenia stránky, inak bežné odoslanie */
       if (window.fetch && location.protocol !== 'file:') {
         e.preventDefault();
-        var data = new URLSearchParams(new FormData(form)).toString();
+        var fd = new FormData(form), file = form.querySelector('input[type="file"]');
+        var hasFile = file && file.files && file.files.length;
         var btn = form.querySelector('button[type="submit"]');
+        var btnText = btn ? btn.textContent : '';
         if (btn) { btn.disabled = true; btn.textContent = 'Odosielam…'; }
-        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data })
+        fetch('/', hasFile ? { method: 'POST', body: fd } : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
           .then(function (r) {
             if (!r.ok) throw new Error(r.status);
             window.location.href = form.getAttribute('action') || 'dakujeme.html';
           })
           .catch(function () {
-            if (btn) { btn.disabled = false; btn.textContent = 'Chcem nezáväznú ponuku'; }
+            if (btn) { btn.disabled = false; btn.textContent = btnText; }
             if (err) { err.textContent = 'Nepodarilo sa odoslať. Skús to znova alebo zavolaj na ' + (form.getAttribute('data-phone') || 'náš telefón') + '.'; err.hidden = false; }
           });
       }
@@ -954,4 +967,16 @@ function track(name, props) { try { if (window.posthog && window.posthog.capture
     render();
   });
   render();
+})();
+
+/* pre firmy: výber prevádzky filtruje realizácie */
+(function(){
+  var box = document.querySelector('[data-fpick]'); if(!box) return;
+  box.addEventListener('click', function(e){
+    var c = e.target.closest('[data-f]'); if(!c) return;
+    box.querySelectorAll('[data-f]').forEach(function(x){ x.setAttribute('aria-pressed', x === c ? 'true' : 'false'); });
+    var f = c.getAttribute('data-f');
+    box.querySelectorAll('[data-fkat]').forEach(function(r){ r.hidden = f !== 'all' && r.getAttribute('data-fkat') !== f; });
+    if(c.getAttribute('data-typ') && window.__setTyp) window.__setTyp(c.getAttribute('data-typ'));
+  });
 })();

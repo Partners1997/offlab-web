@@ -1094,3 +1094,29 @@ a.fb-row:hover{background:rgba(255,255,255,.03)}
   .adv-card{flex-direction:row;align-items:flex-start}
   .adv-card img{width:96px;flex:none}
 }
+/* pre firmy */
+.fsteps{padding:24px var(--pad) 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fsteps>div{background:var(--panel);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.fsteps h3{margin:0;font-size:18px}.fsteps p{margin:0;color:#BDBDBD;font-size:14px;line-height:1.5}
+.fpick,.fsets,.fcase{padding:72px var(--pad) 0;display:flex;flex-direction:column;gap:20px}
+.frefs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fref{display:flex;flex-direction:column;gap:10px;color:#fff;text-decoration:none}
+.fref[hidden]{display:none}
+.fref .ref-photo,.fref .ref-ph{aspect-ratio:3/4;overflow:hidden;border-radius:12px;display:block}
+.fref .ref-photo img{width:100%;height:100%;object-fit:cover}
+.fref>span{display:flex;flex-direction:column;gap:2px}.fref small{color:var(--muted-2);font-size:13px}
+.fset-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fset{background:var(--panel);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.fset h3{margin:0;font-family:var(--display);font-size:26px}
+.fset ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fset li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fset li a{color:#fff}
+.fset-sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto}.fset-sum b{font-family:var(--display);font-size:28px}
+.fcase .fset{max-width:640px}
+.firm-form{padding:72px var(--pad)}
+.firm-form .order-l{max-width:760px;display:flex;flex-direction:column;gap:20px}
+.prefill{margin:0;padding:12px 16px;border:1px solid var(--beige);border-radius:10px;color:var(--beige-light);font-weight:600}
+.opt-fields summary{cursor:pointer;font-size:14px;color:#D6D6D6;padding:6px 0}.opt-fields .grid{margin-top:12px}
+.firm-form select{background:#0B0B0B;border:1px solid #333;border-radius:8px;color:#fff;padding:12px;font:inherit;width:100%}
+@media (max-width:900px){.fsteps,.fset-grid{grid-template-columns:1fr 1fr}.frefs{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.fsteps,.fset-grid{grid-template-columns:1fr}}

@@ -306,7 +306,7 @@ def home():
       <span class="round">{ARROW}</span>
     </div>
   </a>
-  <a class="duo-card light" href="objednavka.html?produkt=firma">
+  <a class="duo-card light" href="pre-firmy.html">
     <span class="label" style="color:#5C5C5C">Pre firmy</span>
     <div class="bottom">
       <div style="display:flex;flex-direction:column;gap:8px"><span class="t">Fitness centrá, športové kluby, hotely a wellness<span class="dot">.</span></span><span style="color:#5C5C5C">Recovery zóna na kľúč: návrh, dovoz, inštalácia a servis</span></div>
@@ -1243,7 +1243,7 @@ def compare():
             cells = cells + ["–"]
         tds = "".join(f"<td>{c}</td>" for c in cells)
         trs += f'<tr><th scope="row">{label}</th>{tds}</tr>'
-    trs += f'<tr><th scope="row">Fitness centrá, športové kluby, hotely a wellness</th><td colspan="3" class="zone">{a("objednavka.html?produkt=firma", "Zóna na mieru")} Navrhneme ju, dovezieme a nainštalujeme.</td></tr>'
+    trs += f'<tr><th scope="row">Fitness centrá, športové kluby, hotely a wellness</th><td colspan="3" class="zone">{a("pre-firmy.html", "Zóna na mieru")} Navrhneme ju, dovezieme a nainštalujeme.</td></tr>'
     body = f'''<section class="compare">
   <div class="compare-head">
     <h1 class="h2-xl">Čo je pre mňa?</h1>
@@ -1297,12 +1297,105 @@ def compare():
                 "co-je-pre-mna.html", "", body, adv_js)
 
 
+def firm_form(title="Vyžiadať ponuku", lead="Stačí kontakt, mesto a typ prevádzky. Ozveme sa čo najskôr s návrhom zostavy a cenou."):
+    return f'''<section class="firm-form" id="dopyt">
+  <div class="order-l">
+    <span class="label" style="color:#C9B39E">Nezáväzný dopyt</span>
+    <h2 class="h2-xl">{title}<span class="dot">.</span></h2>
+    <p class="lead">{lead} Nič neplatíš vopred.</p>
+    <form class="form" name="firmy" method="POST" action="dakujeme.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="firma-web" data-order-form data-phone="{SITE["phone"]}" novalidate>
+      <input type="hidden" name="form-name" value="firmy">
+      <input type="hidden" name="produkt" value="" data-prefill-product>
+      <p hidden><label>Nevypĺňaj: <input name="firma-web"></label></p>
+      <p class="prefill" data-prefill-show hidden></p>
+      <div class="grid">
+        <label class="field"><span class="label">Meno</span><input type="text" name="meno" autocomplete="name"></label>
+        <label class="field"><span class="label">E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email"></label>
+        <label class="field"><span class="label">Telefón</span><input type="tel" name="telefon" autocomplete="tel" inputmode="tel"></label>
+        <label class="field"><span class="label">Mesto</span><input type="text" name="mesto" autocomplete="address-level2"></label>
+      </div>
+      <label class="field"><span class="label">Typ prevádzky</span><select name="typ" required data-prefill-typ>
+        <option value="">Vyber</option><option value="klub">Športový klub</option><option value="fitness">Fitness centrum</option><option value="hotel">Hotel alebo wellness</option><option value="studio">Štúdio, fyzioterapia</option><option value="firma">Firma, kancelária</option><option value="domacnost">Domácnosť</option></select></label>
+      <details class="opt-fields"><summary>Doplniť plochu, fotku, termín a rozpočet <span class="opt">nepovinné</span></summary>
+        <div class="grid">
+          <label class="field"><span class="label">Plocha miestnosti</span><input type="text" name="plocha" placeholder="napríklad 20 m²"></label>
+          <label class="field"><span class="label">Termín</span><input type="text" name="termin" placeholder="napríklad marec 2027"></label>
+          <label class="field"><span class="label">Rozpočet</span><input type="text" name="rozpocet" placeholder="napríklad do 10 000 €"></label>
+          <label class="field"><span class="label">Fotka priestoru</span><input type="file" name="fotka" accept="image/*"></label>
+        </div>
+      </details>
+      <label class="field"><span class="label">Poznámka <span class="opt">čo chceš ponúkať, koľko ľudí denne</span></span><textarea name="poznamka" rows="3"></textarea></label>
+      <label class="consent"><input type="checkbox" name="suhlas" value="ano" required><span>Súhlasím so spracovaním údajov na účel odpovede na dopyt. <a href="ochrana-sukromia.html">Ochrana súkromia</a></span></label>
+      <p class="form-error" role="alert" hidden data-form-error></p>
+      <button class="btn btn-white btn-lg" type="submit" style="align-self:flex-start">Odoslať nezáväzný dopyt</button>
+      <p class="size-note" style="margin:0">Radšej e-mail alebo telefón? <a href="mailto:{SITE["email"]}">{SITE["email"]}</a> · <a href="tel:{SITE["phone_href"]}">{SITE["phone"]}</a></p>
+    </form>
+  </div>
+</section>'''
+
+
+FIRM_SETS = [
+    ("Malá regenerácia", "Šatňa klubu alebo fitko", [("2×", "tempo. pro", "tempo-pro.html", 61900), ("2×", "tempo. beat", "tempo-beat.html", 21900)]),
+    ("Chlad, svetlo, kompresia", "Fitko alebo menšie štúdio", [("1×", "frostbox. air + Chiller Ultra", "frostbox-air.html", 299000), ("1×", "tempo. pro", "tempo-pro.html", 61900), ("1×", "ruby. RL PRO 600", "ruby-rl-pro-600.html", 159000)]),
+    ("Regeneračná zóna", "Klub, hotel, wellness", [("1×", "frostbox. steel pro", "frostbox.html?model=frostbox-steel-pro", 609000), ("1×", "ruby. RL PRO 1200", "ruby-rl-pro-1200.html", 299000), ("1×", "stojan MS 300 PRO", "ruby-stojan-ms-300-pro.html", 73900), ("2×", "tempo. pro", "tempo-pro.html", 61900)]),
+]
+
+
+def pre_firmy():
+    sets = ""
+    for name, who, items in FIRM_SETS:
+        total = sum(int(q[0]) * c for q, n, h, c in items)
+        lis = "".join(f'<li><span>{q} <a href="{h}">{bdot(n)}</a></span><span>{eur(int(q[0]) * c)}</span></li>' for q, n, h, c in items)
+        sets += f'<div class="fset"><span class="label muted">{who}</span><h3>{name}</h3><ul>{lis}</ul><div class="fset-sum"><span>Spolu s DPH</span><b>{eur(total)}</b></div></div>'
+    case_items = [("1×", "frostbox. pro", 739000), ("1×", "ruby. bed", 1499000), ("4×", "tempo. pro", 61900)]
+    case_total = sum(int(q[0]) * c for q, n, c in case_items)
+    case_lis = "".join(f'<li><span>{q} {bdot(n)}</span><span>{eur(int(q[0]) * c)}</span></li>' for q, n, c in case_items)
+    kat_map = {"klub": ["sport"], "fitness": ["fitness"], "hotel": ["studio"], "firma": ["sport", "studio"]}
+    refs = "".join(f'<a class="fref" href="realizacie.html#{r["id"]}" data-fkat="{r["kat"]}">{_ref_media(r, "(max-width: 760px) 50vw, 25vw")}<span><b>{esc(r["pre"])}</b><small>{bdot(r["co"])}</small></span></a>' for r in REALIZACIE if r["kat"] != "domov" and r.get("photo"))
+    body = f'''<section class="line-hero">
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="label crumbs"><a href="index.html">Domov</a> / Pre firmy</div>
+    <h1 class="h2-xl" style="max-width:900px">Vytvoríme vám vlastnú regeneračnú zónu<span class="dot">.</span></h1>
+  </div>
+  <p>Pre športové kluby, fitness centrá, hotely, wellness aj firmy. Navrhneme zostavu podľa priestoru a počtu ľudí, dovezieme ju, zapojíme, zaškolíme personál a postaráme sa o servis.</p>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-white btn-lg" href="#dopyt">Vyžiadať ponuku</a><a class="btn btn-outline btn-lg" href="#zostavy">Pozrieť zostavy</a></div>
+</section>
+<section class="fsteps">
+  <div><span class="prep-n">01</span><h3>Návrh</h3><p>Z fotky a rozmerov priestoru navrhneme zostavu a rozloženie. Povieme, čo treba na elektrinu a podlahu.</p></div>
+  <div><span class="prep-n">02</span><h3>Dodanie</h3><p>Vane a postele dovezieme sami, menšie produkty pošleme. Termín dohodneme podľa skladu.</p></div>
+  <div><span class="prep-n">03</span><h3>Inštalácia a zaškolenie</h3><p>Zapojíme, nastavíme a ukážeme personálu, ako s vybavením pracovať a čo hovoriť klientom.</p></div>
+  <div><span class="prep-n">04</span><h3>Servis</h3><p>Záruka 2 roky a servis zo Slovenska. Filtre a spotrebný materiál doobjednáš u nás.</p></div>
+</section>
+<section class="fpick" data-fpick>
+  <span class="label muted">Kde nás už nájdeš</span>
+  <h2 class="h2">Aká je vaša prevádzka<span class="dot">?</span></h2>
+  <div class="adv-c"><button type="button" class="chip" aria-pressed="true" data-f="all">Všetko</button><button type="button" class="chip" aria-pressed="false" data-f="sport" data-typ="klub">Klub</button><button type="button" class="chip" aria-pressed="false" data-f="fitness" data-typ="fitness">Fitness centrum</button><button type="button" class="chip" aria-pressed="false" data-f="studio" data-typ="hotel">Hotel, wellness, štúdio</button></div>
+  <div class="frefs">{refs}</div>
+</section>
+<section class="fsets" id="zostavy">
+  <div class="prep-top"><span class="label muted">Príklady zostáv</span><h2 class="h2">S čím začať<span class="dot">.</span></h2><p>Súčet katalógových cien s DPH. Pre firmy pripravíme ponuku na mieru podľa priestoru a počtu kusov.</p></div>
+  <div class="fset-grid">{sets}</div>
+</section>
+<section class="fcase">
+  <div class="prep-top"><span class="label muted">Príkladová zostava</span><h2 class="h2">Recovery štúdio na kľúč<span class="dot">.</span></h2>
+  <p>Ľadová vaňa, red light posteľ a štyri kompresné nohavice. Klienti sa striedajú a jeden človek obslúži celú miestnosť. Koľko zarobí samotná posteľ, si spočítaš na <a href="ruby-bed.html#navratnost">stránke ruby. bed</a>.</p></div>
+  <div class="fset"><ul>{case_lis}</ul><div class="fset-sum"><span>Vybavenie spolu s DPH</span><b>{eur(case_total)}</b></div>
+  <p class="cost-note">Bez stavebných úprav a elektroinštalácie. Tie zabezpečuje prevádzka, rozsah ti povieme pri návrhu.</p></div>
+</section>
+{firm_form()}
+{cta_band()}
+'''
+    return page("Regeneračná zóna pre firmy, kluby a fitness | OFF. Lab",
+                "Regeneračná zóna na kľúč pre športové kluby, fitness centrá, hotely a wellness: ľadové vane, red light a kompresia. Návrh, dodanie, inštalácia a servis.",
+                "pre-firmy.html", "firmy", body)
+
+
 # ---------------------------------------------------------------- objednávka
 def order():
     checks = "".join(f'<label class="check"><input type="checkbox" name="zaujem" value="{v}"><span>{t}</span></label>' for v, t in ORDER_OPTIONS)
     body = f'''<section class="order">
   <div class="order-l">
-    <span class="label" style="color:#C9B39E">Objednávka</span>
+    <span class="label" style="color:#C9B39E" id="dopyt">Nezáväzný dopyt</span>
     <h1 class="h2-xl">Povedz nám svoju predstavu<span class="dot">.</span></h1>
     <p class="lead">Vyplň formulár a ozveme sa čo najskôr. Spolu dohodneme model, termín a doručenie. Nič neplatíš vopred.</p>
     <form class="form" name="objednavka" method="POST" action="dakujeme.html" data-netlify="true" netlify-honeypot="firma-web" data-order-form data-phone="{SITE["phone"]}" novalidate>
@@ -1339,7 +1432,7 @@ def order():
   </div>
 </section>
 '''
-    return page("Objednávka a kontakt | OFF. Lab",
+    return page("Nezáväzný dopyt a kontakt | OFF. Lab",
                 "Napíš nám, o čo máš záujem. Ozveme sa a dohodneme model, termín, doručenie a inštaláciu. Firmám pripravíme ponuku na mieru.",
                 "objednavka.html", "", body)
 
@@ -1817,6 +1910,7 @@ if __name__ == "__main__":
         write(f"tempo-{_k}.html", tempo_detail(_k))
     write("co-je-pre-mna.html", compare())
     write("objednavka.html", order())
+    write("pre-firmy.html", pre_firmy())
     write("dakujeme.html", thanks())
     write("404.html", not_found())
     write("ochrana-sukromia.html", privacy())
