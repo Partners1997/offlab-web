@@ -7,7 +7,7 @@ Fronta tém:
 1. Ako vybrať ochladzovaciu vaňu domov: chladič, filtrácia, miesto (frostbox) – hlavné kľúčové slovo: ochladzovacia vaňa, ochladzovacia vaňa s chladičom, cena; odkaz na frostbox.html [hotovo 2026-12-07]
 2. Ľadová vaňa vs. kryoterapia: čo je rozdiel (frostbox) [hotovo 2026-12-10]
 3. Kontrastná terapia: sauna a chlad, protokol (frostbox) [hotovo 2026-12-14]
-4. Kompresné nohavice po tréningu: fungujú? (tempo)
+4. Kompresné nohavice po tréningu: fungujú? (tempo) [hotovo 2026-12-17]
 5. Masážna pištoľ: ako a kedy ju použiť (tempo)
 6. Ako vybrať veľkosť red light panelu (ruby)
 7. Red light na pleť: maska vs. panel (ruby)
